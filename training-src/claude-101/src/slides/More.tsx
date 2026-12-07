@@ -58,54 +58,174 @@ export function RightTool() {
   );
 }
 
-const SOURCES: { id: string; icon: IconName; name: string; what: string; fresh: string; check: string }[] = [
-  { id: "files", icon: "clip", name: "Files you attach", what: "Only the files in this chat.", fresh: "As current as the file you attached.", check: "Is this the latest version?" },
-  { id: "project", icon: "projects", name: "Project files", what: "Everything saved in the Project.", fresh: "As current as the last upload.", check: "Did someone replace last month's file?" },
-  { id: "connectors", icon: "plug", name: "Connectors", what: "Email, calendar, drive and company systems you've connected.", fresh: "Live, or as current as the system's own sync. Some update overnight.", check: "When was this system last updated?" },
-  { id: "web", icon: "globe", name: "Web search", what: "Public pages, when web search is on.", fresh: "Whatever the page says, and some pages are old.", check: "Who published it, and when?" },
-  { id: "memory", icon: "brain", name: "Memory and instructions", what: "What you've told Claude about you and how you work.", fresh: "As current as you keep it.", check: "Is anything Claude remembers out of date?" },
+type Answer = { ask: string; lines?: string[]; table?: { head: string[]; rows: string[][] }; from: string[]; check: string };
+
+const SOURCES: { id: string; icon: IconName; name: string; reads: string; ans: Answer }[] = [
+  {
+    id: "files",
+    icon: "clip",
+    name: "Files you attach",
+    reads: "files in this chat",
+    ans: {
+      ask: "What changed between the old supplier agreement and this new draft?",
+      lines: ["Payment terms move from 30 to 45 days (section 4.2).", "Late-delivery credit drops from 5% to 2% (section 7.1).", "Renewal is now automatic unless cancelled 90 days ahead (section 12)."],
+      from: ["Supplier agreement v3.docx", "Supplier agreement v4.docx"],
+      check: "Are these the latest versions?",
+    },
+  },
+  {
+    id: "project",
+    icon: "projects",
+    name: "Project files",
+    reads: "the Project's files",
+    ans: {
+      ask: "Draft a quote for 200 units of the standard shelving kit.",
+      lines: ["200 × $84.50 list price = $16,900.", "Volume discount (150+ units): 8%, so $15,548.", "Freight to Zone 2: $420. Quote total: $15,968, valid 30 days."],
+      from: ["Price list 2026.pdf", "Discount policy.docx", "Freight zones.xlsx"],
+      check: "Did someone replace last month's price list?",
+    },
+  },
+  {
+    id: "connectors",
+    icon: "plug",
+    name: "Connectors",
+    reads: "your connected apps",
+    ans: {
+      ask: "What did I promise customers this week, and what's still open?",
+      table: {
+        head: ["Customer", "Promise", "Status"],
+        rows: [
+          ["Harbor Foods", "Revised quote by Friday", "Open"],
+          ["Pine Ridge Co.", "Delivery date confirmed", "Done"],
+          ["Mill Street Cafe", "Sample kit shipped", "Open"],
+          ["Westgate Retail", "Call back about returns", "Overdue"],
+        ],
+      },
+      from: ["Email · 14 threads", "Calendar · 6 meetings", "Drive · 2 files"],
+      check: "When did each system last update?",
+    },
+  },
+  {
+    id: "web",
+    icon: "globe",
+    name: "Web search",
+    reads: "public web pages",
+    ans: {
+      ask: "What do the new packaging labelling rules mean for our products?",
+      lines: ["Recycling symbols become required on retail packaging from July 2027.", "Our shelving kits are affected; bulk pallets are exempt.", "Suppliers must show compliance by the first renewal after that date."],
+      from: ["Government guidance page · updated Oct 2026", "Industry association summary"],
+      check: "Who published it, and when?",
+    },
+  },
+  {
+    id: "memory",
+    icon: "brain",
+    name: "Memory and instructions",
+    reads: "what you've told it",
+    ans: {
+      ask: "Draft my weekly update.",
+      lines: ["Sales: 42 orders, up 6% on last week.", "Risk: two late deliveries from one supplier; follow-up booked Tuesday.", "Next week: finish the Harbor Foods quote and the Q1 price review."],
+      from: ["Memory · your weekly update format", "Instructions · numbers first, under 150 words"],
+      check: "Is anything Claude remembers out of date?",
+    },
+  },
 ];
 
 export function Sources() {
   const [id, setId] = useState("connectors");
-  const s = SOURCES.find((x) => x.id === id)!;
+  const idx = SOURCES.findIndex((x) => x.id === id);
+  const s = SOURCES[idx];
+  const n = SOURCES.length;
   return (
     <div>
       <Head title="Where Claude's answers come from" />
-      <div className={m.sourceWrap}>
-        <div className={m.sourceList} role="tablist" aria-orientation="vertical">
-          {SOURCES.map((x) => (
-            <button key={x.id} type="button" role="tab" aria-selected={id === x.id} className={m.source} onClick={() => setId(x.id)}>
-              <Icon name={x.icon} size={18} />
-              {x.name}
-              <Icon name="arrowRight" size={16} className={m.sourceArrow} />
-            </button>
-          ))}
+      <div className={m.ragWrap}>
+        <div className={m.ragCol}>
+          <span className={m.ragLabel}>Your sources</span>
+          <div className={m.sourceList} role="tablist" aria-orientation="vertical">
+            {SOURCES.map((x) => (
+              <div key={x.id} className={m.sourceCell}>
+                <button type="button" role="tab" aria-selected={id === x.id} className={m.source} onClick={() => setId(x.id)}>
+                  <Icon name={x.icon} size={18} />
+                  {x.name}
+                </button>
+              </div>
+            ))}
+          </div>
         </div>
-        <div className={m.sourceHub}>
-          <span className={m.hubMark}>
-            <Icon name="sparkle" size={28} />
-          </span>
-          <strong>Claude</strong>
-          <span>Sees only what you are allowed to see</span>
+        <svg className={m.ragLines} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          {SOURCES.map((x, i) => {
+            const y = ((i + 0.5) / n) * 100;
+            const on = i === idx;
+            return <path key={x.id} d={`M0 ${y} C 55 ${y}, 45 50, 100 50`} className={on ? m.lineOn : m.lineOff} vectorEffect="non-scaling-stroke" />;
+          })}
+        </svg>
+        <div className={m.ragMid}>
+          <div className={m.sourceHub}>
+            <span className={m.hubMark}>
+              <Icon name="sparkle" size={28} />
+            </span>
+            <strong>Claude</strong>
+            <span>Reads {s.reads}</span>
+          </div>
+          <span className={m.hubNote}>Only what you can already access</span>
         </div>
-        <motion.div key={id} className={u.detail} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.18 }}>
-          <h2 className={u.detailTitle}>{s.name}</h2>
-          <dl className={m.facts}>
-            <div>
-              <dt>What it reads</dt>
-              <dd>{s.what}</dd>
+        <svg className={m.ragOut} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 50 L 100 50" className={m.lineOn} vectorEffect="non-scaling-stroke" />
+        </svg>
+        <div className={m.ragCol}>
+          <span className={m.ragLabel}>What you get back</span>
+          <motion.div key={id} className={m.answer} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.2 }}>
+            <div className={m.ansAsk}>
+              <Icon name="user" size={14} />
+              {s.ans.ask}
             </div>
-            <div>
-              <dt>How fresh</dt>
-              <dd>{s.fresh}</dd>
+            <div className={m.ansBody}>
+              {s.ans.lines && (
+                <ul className={m.ansLines}>
+                  {s.ans.lines.map((l) => (
+                    <li key={l}>{l}</li>
+                  ))}
+                </ul>
+              )}
+              {s.ans.table && (
+                <table className={m.ansTable}>
+                  <thead>
+                    <tr>
+                      {s.ans.table.head.map((h) => (
+                        <th key={h}>{h}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {s.ans.table.rows.map((r) => (
+                      <tr key={r[0]}>
+                        {r.map((c, j) => (
+                          <td key={j} data-status={j === 2 ? c : undefined}>
+                            {c}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              )}
             </div>
-            <div>
-              <dt>Ask yourself</dt>
-              <dd>{s.check}</dd>
+            <div className={m.ansFrom}>
+              <span>Pulled from</span>
+              {s.ans.from.map((f) => (
+                <span key={f} className={m.chip}>
+                  <Icon name={s.icon} size={12} />
+                  {f}
+                </span>
+              ))}
             </div>
-          </dl>
-        </motion.div>
+            <div className={m.ansCheck}>
+              <Icon name="check" size={14} />
+              Before you use it: {s.ans.check}
+            </div>
+          </motion.div>
+        </div>
       </div>
       <TryIt items={[{ label: "After any answer", text: "Where did each part of that answer come from? List the file, system or page, and how current it is." }]} />
     </div>
