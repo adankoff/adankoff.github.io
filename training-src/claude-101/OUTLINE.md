@@ -18,7 +18,7 @@ Fictional example company used throughout: **Lakeshore Supply Co.** (a mid-size 
 | Slide | Interaction |
 |---|---|
 | Welcome: what you'll be able to do | 5 section cards, resume where you left off |
-| Six words you'll hear: Chat, Project, Skill, Artifact, Connector, Memory | Flip cards: what it is + a one-line example |
+| Nine words you'll hear: Prompt, Context, Model, Chat, Project, Skill, Artifact, Connector, Hallucination | Cards: what it is + a one-line example |
 
 ## 1 · Find your way around the Claude desktop app
 

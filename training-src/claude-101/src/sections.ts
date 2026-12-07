@@ -12,10 +12,10 @@ export const SECTIONS: SectionDef[] = [
     id: "start",
     num: "0",
     title: "Start here",
-    blurb: "What you'll learn, and six words you'll hear all day.",
+    blurb: "What you'll learn, and nine words you'll hear all day.",
     slides: [
       { id: "welcome", title: "Welcome", Component: Welcome },
-      { id: "words", title: "Six words to know", Component: Words },
+      { id: "words", title: "Nine words to know", Component: Words },
     ],
   },
   {

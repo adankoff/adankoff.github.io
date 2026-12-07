@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { sectionProgress, useDeck } from "../deck";
 import { Head } from "../components/Kit";
@@ -68,51 +67,32 @@ export function Welcome() {
   );
 }
 
-const WORDS: { word: string; tag: string; what: string; example: string }[] = [
-  { word: "Chat", tag: "The conversation", what: "Where you ask, analyze, draft and refine. Start a new chat when you change topics.", example: "“Summarize this vendor contract in five bullets.”" },
-  { word: "Project", tag: "The workspace", what: "A home for related chats, reference files and instructions you want every time for recurring work.", example: "A Project for monthly reporting, with last month's report and the template inside." },
-  { word: "Skill", tag: "The repeatable method", what: "A saved set of steps Claude follows so a task comes out the same way every time, for everyone.", example: "A “weekly status report” Skill your whole team runs." },
-  { word: "Artifact", tag: "The usable output", what: "Something Claude builds beside the chat that you can view, change and share: a document, table, chart or small app.", example: "An interactive tracker for this quarter's vendor renewals." },
-  { word: "Connector", tag: "The data connection", what: "An approved link to another tool, such as your email, calendar or file storage. It respects the access you already have.", example: "Find last week's meeting notes in your shared drive." },
-  { word: "Context", tag: "What makes answers relevant", what: "The background Claude needs: your goal, your role, the documents, the constraints and what a good answer looks like.", example: "“I'm in procurement, renewing this contract. List the dates and cite the clauses.”" },
+const WORDS: { word: string; what: string; example: string }[] = [
+  { word: "Prompt", what: "What you type to Claude: the request, plus anything it needs to do it well.", example: "“Summarize this vendor contract in five bullets.”" },
+  { word: "Context", what: "The background Claude needs: your goal, your role, the documents and what a good answer looks like.", example: "“I'm in procurement, renewing this contract. List the dates and cite the clauses.”" },
+  { word: "Model", what: "The version of Claude that answers. Faster ones for quick jobs, more capable ones for hard problems.", example: "A fast model to fix spelling, the most capable one to compare three years of budgets." },
+  { word: "Chat", what: "One conversation, where you ask, draft and refine. Start a new one when you change topics.", example: "A chat to draft this week's email to suppliers." },
+  { word: "Project", what: "A home for related chats, with the files and instructions you want every time.", example: "A Project for monthly reporting, with the template and last month's report inside." },
+  { word: "Skill", what: "A saved set of steps Claude follows, so a task comes out the same way for everyone.", example: "A “vendor renewal check” Skill the whole team runs." },
+  { word: "Artifact", what: "Something Claude builds beside the chat that you can use, change and share.", example: "A tracker for this quarter's vendor renewals." },
+  { word: "Connector", what: "An approved link to another tool, such as email, calendar or file storage. It keeps the access you already have.", example: "“Find last week's meeting notes in our shared drive.”" },
+  { word: "Hallucination", what: "A confident answer that is made up: a date, a number or a source that isn't real.", example: "A contract clause Claude quotes that isn't in the file. Ask it to cite the page." },
 ];
 
 export function Words() {
-  const [flipped, setFlipped] = useState<Set<string>>(new Set());
-  const flip = (w: string) =>
-    setFlipped((prev) => {
-      const n = new Set(prev);
-      if (n.has(w)) n.delete(w);
-      else n.add(w);
-      return n;
-    });
   return (
     <div>
-      <Head title="Six words you'll hear all day" />
-      <div className={st.words}>
-        {WORDS.map((w, i) => {
-          const on = flipped.has(w.word);
-          return (
-            <button key={w.word} type="button" className={st.flip} onClick={() => flip(w.word)} aria-pressed={on}>
-              <motion.span className={st.flipInner} animate={{ rotateY: on ? 180 : 0 }} transition={{ duration: 0.45, ease: [0.2, 0.8, 0.2, 1] }}>
-                <span className={st.face}>
-                  <span className={st.wordNum}>{i + 1}</span>
-                  <span className={st.wordTag}>{w.tag}</span>
-                  <span className={st.word}>{w.word}</span>
-                  <span className={st.wordWhat}>{w.what}</span>
-                  <span className={st.flipHint}>Example →</span>
-                </span>
-                <span className={`${st.face} ${st.back}`}>
-                  <span className={st.wordTag}>Example</span>
-                  <span className={st.wordBackTitle}>{w.word}</span>
-                  <span className={st.example}>{w.example}</span>
-                  <span className={st.flipHint}>← Back</span>
-                </span>
-              </motion.span>
-            </button>
-          );
-        })}
-      </div>
+      <Head title="Nine words you'll hear all day" />
+      <ol className={st.words}>
+        {WORDS.map((w, i) => (
+          <li key={w.word} className={st.wordCard}>
+            <span className={st.wordNum}>{i + 1}</span>
+            <span className={st.word}>{w.word}</span>
+            <span className={st.wordWhat}>{w.what}</span>
+            <span className={st.example}>{w.example}</span>
+          </li>
+        ))}
+      </ol>
     </div>
   );
 }

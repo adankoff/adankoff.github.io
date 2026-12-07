@@ -45,39 +45,21 @@
 .bar span { display: block; height: 100%; background: var(--accent); }
 .soon { font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; font-size: 10px; }
 
-/* Flip cards */
-.words { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--s-4); }
-.flip {
-  perspective: 1000px;
-  border: 0;
-  padding: 0;
-  background: none;
-  height: 230px;
-  cursor: pointer;
-  text-align: left;
-  border-radius: var(--r-card);
-}
-.flipInner { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d; }
-.face {
-  position: absolute;
-  inset: 0;
+/* Word cards */
+.words { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-3); }
+@media (max-width: 900px) { .words { grid-template-columns: 1fr; } }
+.wordCard {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: var(--s-1);
-  padding: var(--s-6);
+  padding: var(--s-4) var(--s-6);
   border-radius: var(--r-card);
   border: 1px solid var(--line);
   background: var(--key);
   box-shadow: var(--card-shadow);
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
 }
-.flip:hover .face { border-color: var(--accent); }
-.back { transform: rotateY(180deg); background: var(--accent-soft); border-color: var(--accent); }
 .wordNum { position: absolute; top: var(--s-4); right: var(--s-6); font-family: var(--font-mono); font-size: var(--fs-12); color: var(--ink-muted); }
-.wordTag { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-ink); }
-.word { font-family: var(--font-display); font-size: 32px; line-height: 1.1; margin-bottom: var(--s-2); }
+.word { font-family: var(--font-display); font-size: 28px; line-height: 1.1; margin-bottom: var(--s-1); }
 .wordWhat { font-size: var(--fs-14); color: var(--ink-muted); }
-.wordBackTitle { font-family: var(--font-display); font-size: var(--fs-20); margin-bottom: var(--s-2); }
-.example { font-family: var(--font-display); font-size: 19px; line-height: 1.35; font-style: italic; }
-.flipHint { margin-top: auto; font-size: var(--fs-12); color: var(--ink-muted); }
+.example { margin-top: auto; padding-top: var(--s-2); font-family: var(--font-display); font-size: 15px; line-height: 1.35; font-style: italic; color: var(--accent-ink); }
