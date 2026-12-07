@@ -1,223 +1,10 @@
-import { useState } from "react";
 import { Head, Prompt } from "../components/Kit";
 import { Icon, type IconName } from "../components/Icon";
 import { sectionProgress, useDeck } from "../deck";
 import u from "./slides.module.css";
 import w from "./Wrap.module.css";
 
-/* ---------------- 6.1 Ideas by role ---------------- */
-
-type Tool = "Prompt" | "Project" | "Skill" | "Artifact";
-type UseCase = { tool: Tool; title: string; claude: string; you: string; prompt: string };
-
-const ROLES: { id: string; label: string; icon: IconName; cases: UseCase[] }[] = [
-  {
-    id: "ops",
-    label: "Operations",
-    icon: "gauge",
-    cases: [
-      {
-        tool: "Prompt",
-        title: "Sort supplier delays",
-        claude: "Pulls every delay out of a week of emails.",
-        you: "Decide which customers to call.",
-        prompt: "Here are this week's supplier emails. List every delayed order in a table: supplier, order number, new date, reason. Flag any without a new date.",
-      },
-      {
-        tool: "Project",
-        title: "Answer SOP questions",
-        claude: "Answers from the SOP files, with the page.",
-        you: "Confirm before changing how the floor works.",
-        prompt: "Using only the SOP files in this Project, how do we handle a damaged pallet on receipt? Quote the page.",
-      },
-      {
-        tool: "Artifact",
-        title: "Delivery tracker",
-        claude: "Builds a tracker from the spreadsheet.",
-        you: "Own the numbers you report.",
-        prompt: "Build a tracker from this spreadsheet showing on-time deliveries by route and week. Highlight routes under 90%.",
-      },
-    ],
-  },
-  {
-    id: "finance",
-    label: "Finance",
-    icon: "sliders",
-    cases: [
-      {
-        tool: "Prompt",
-        title: "Explain a variance",
-        claude: "Finds the biggest changes and suggests causes.",
-        you: "Confirm the cause with the budget owner.",
-        prompt: "Compare October and November in the attached expense report. List the five biggest changes by department, with a likely reason for each marked as a guess.",
-      },
-      {
-        tool: "Prompt",
-        title: "Check an invoice",
-        claude: "Compares each line to the contract.",
-        you: "Decide whether to dispute it.",
-        prompt: "Compare this invoice to the attached contract. List any line where the rate or quantity doesn't match, with the contract clause.",
-      },
-      {
-        tool: "Skill",
-        title: "Month-end commentary",
-        claude: "Writes the commentary the same way every month.",
-        you: "Sign off before it goes to leadership.",
-        prompt: "Run the Month-end commentary Skill on the attached trial balance.",
-      },
-    ],
-  },
-  {
-    id: "sales",
-    label: "Sales",
-    icon: "globe",
-    cases: [
-      {
-        tool: "Prompt",
-        title: "Prep for a call",
-        claude: "Turns account notes into a one-page brief.",
-        you: "Choose what to raise.",
-        prompt: "From these account notes, write a one-page brief for tomorrow's call with Northgate: open orders, recent issues, renewal date and three questions to ask.",
-      },
-      {
-        tool: "Project",
-        title: "Draft a proposal",
-        claude: "Drafts in house style from the product sheets.",
-        you: "Set the price and terms.",
-        prompt: "Draft a proposal for Harbor Fleet for 40 pallets a month, using the product sheets and proposal template in this Project. Leave pricing as [TBD].",
-      },
-      {
-        tool: "Prompt",
-        title: "Write the follow-up",
-        claude: "Drafts the email from your call notes.",
-        you: "Read it and send it yourself.",
-        prompt: "Turn my call notes into a follow-up email to Cedar Pallet: what we agreed, next steps and dates. Friendly, under 150 words.",
-      },
-    ],
-  },
-  {
-    id: "people",
-    label: "People and HR",
-    icon: "user",
-    cases: [
-      {
-        tool: "Prompt",
-        title: "Write a job posting",
-        claude: "Drafts the posting from your notes.",
-        you: "Check it's accurate and fair.",
-        prompt: "Write a job posting for a warehouse shift lead from these notes. Plain language. List must-haves apart from nice-to-haves.",
-      },
-      {
-        tool: "Project",
-        title: "Answer policy questions",
-        claude: "Answers from the handbook, with the section.",
-        you: "Handle anything personal yourself.",
-        prompt: "Using only the employee handbook in this Project, how many days of bereavement leave do we offer? Cite the section.",
-      },
-      {
-        tool: "Skill",
-        title: "Onboarding plan",
-        claude: "Builds a first-two-weeks plan the same way each time.",
-        you: "Adjust it for the person.",
-        prompt: "Run the Onboarding plan Skill for a new inside-sales rep starting Monday.",
-      },
-    ],
-  },
-  {
-    id: "marketing",
-    label: "Marketing",
-    icon: "palette",
-    cases: [
-      {
-        tool: "Prompt",
-        title: "Rewrite for customers",
-        claude: "Rewrites a staff update for customers.",
-        you: "Approve every claim.",
-        prompt: "Rewrite this product update for customers instead of staff. Under 120 words, no internal jargon.",
-      },
-      {
-        tool: "Prompt",
-        title: "Subject lines",
-        claude: "Offers options in different styles.",
-        you: "Pick one and test it.",
-        prompt: "Give me ten subject lines for this newsletter in three styles: plain, curious and urgent. Mark your favourite and say why.",
-      },
-      {
-        tool: "Artifact",
-        title: "Campaign calendar",
-        claude: "Lays the plan out week by week.",
-        you: "Own the dates and budget.",
-        prompt: "Build a calendar for the spring campaign from this plan: channels as rows, weeks as columns.",
-      },
-    ],
-  },
-  {
-    id: "managers",
-    label: "Managers",
-    icon: "book",
-    cases: [
-      {
-        tool: "Prompt",
-        title: "Notes to actions",
-        claude: "Pulls decisions and actions from meeting notes.",
-        you: "Confirm the owners and dates.",
-        prompt: "From these meeting notes, list the decisions, the actions with owner and due date, and the open questions.",
-      },
-      {
-        tool: "Project",
-        title: "Weekly summary",
-        claude: "Drafts your update from the team's notes.",
-        you: "Decide what gets shared upward.",
-        prompt: "Using this week's team updates in this Project, draft my Friday summary for my director: wins, risks and asks. Under 200 words.",
-      },
-      {
-        tool: "Prompt",
-        title: "Prepare feedback",
-        claude: "Helps you structure what to say.",
-        you: "Have the conversation.",
-        prompt: "Help me structure feedback for a team member who missed two deadlines: what happened, the impact and what I need next. Specific and kind.",
-      },
-    ],
-  },
-];
-
-export function Roles() {
-  const [r, setR] = useState(ROLES[0].id);
-  const role = ROLES.find((x) => x.id === r)!;
-  return (
-    <div>
-      <Head title="Ideas for your role" live />
-      <div className={w.roles} role="tablist">
-        {ROLES.map((x) => (
-          <button key={x.id} type="button" role="tab" aria-selected={r === x.id} className={w.roleTab} onClick={() => setR(x.id)}>
-            <Icon name={x.icon} size={18} /> {x.label}
-          </button>
-        ))}
-      </div>
-      <ul className={w.cases} role="tabpanel">
-        {role.cases.map((c) => (
-          <li key={c.title} className={w.case}>
-            <span className={w.caseTool}>{c.tool}</span>
-            <span className={w.caseTitle}>{c.title}</span>
-            <dl className={w.split2}>
-              <div>
-                <dt>Claude</dt>
-                <dd>{c.claude}</dd>
-              </div>
-              <div>
-                <dt>You</dt>
-                <dd>{c.you}</dd>
-              </div>
-            </dl>
-            <Prompt text={c.prompt} compact label="Try" />
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
-/* ---------------- 6.2 Quick reference ---------------- */
+/* ---------------- 6.1 Quick reference ---------------- */
 
 const REF: { title: string; items: [string, string][] }[] = [
   {
@@ -269,13 +56,6 @@ const REF: { title: string; items: [string, string][] }[] = [
   },
 ];
 
-const FOUR_D: [string, string][] = [
-  ["Delegate", "Decide what Claude does and what stays with you."],
-  ["Describe", "Say what you want, with context and an example."],
-  ["Discern", "Judge what comes back before you trust it."],
-  ["Diligence", "Own what you share, and be open about using AI."],
-];
-
 export function QuickRef() {
   return (
     <div>
@@ -302,21 +82,12 @@ export function QuickRef() {
             </section>
           ))}
         </div>
-        <div className={w.fourD}>
-          <strong className={w.fourDTitle}>Four habits</strong>
-          {FOUR_D.map(([k, v]) => (
-            <p key={k}>
-              <b>{k}.</b> {v}
-            </p>
-          ))}
-          <small className={w.credit}>From the AI Fluency framework by Rick Dakan and Joseph Feller.</small>
-        </div>
       </div>
     </div>
   );
 }
 
-/* ---------------- 6.3 Glossary ---------------- */
+/* ---------------- 6.2 Glossary ---------------- */
 
 const GLOSSARY: [string, string][] = [
   ["Artifact", "Something Claude builds beside the chat: a document, table, chart, diagram or small app."],
@@ -352,7 +123,7 @@ export function Glossary() {
   );
 }
 
-/* ---------------- 6.4 The next level ---------------- */
+/* ---------------- 6.3 The next level ---------------- */
 
 const LEVELS: { icon: IconName; title: string; body: string; prompt: string }[] = [
   {
@@ -398,7 +169,7 @@ export function NextLevel() {
   );
 }
 
-/* ---------------- 6.5 Done ---------------- */
+/* ---------------- 6.4 Done ---------------- */
 
 export function Done() {
   const { sections, seen, goTo } = useDeck();

@@ -5,7 +5,7 @@ import { TwoPrompts, Anatomy, Missing, Steer, Documents, Checks, YourTurn } from
 import { Holds, Build, InOut, Loop, Library } from "./slides/Projects";
 import { WhatSkill, WorthIt, MakeSkill, SkillAnatomy, RunCheck, Sort } from "./slides/Skills";
 import { WhatArtifact, FromPrompt, Gallery, ChangeIt, Sharing } from "./slides/Artifacts";
-import { Roles, QuickRef, Glossary, NextLevel, Done } from "./slides/Wrap";
+import { QuickRef, Glossary, NextLevel, Done } from "./slides/Wrap";
 
 export const SECTIONS: SectionDef[] = [
   {
@@ -90,9 +90,8 @@ export const SECTIONS: SectionDef[] = [
     id: "wrap",
     num: "6",
     title: "Wrap-up",
-    blurb: "Ideas for your role, a quick-reference card, a glossary and where to go next.",
+    blurb: "A quick-reference card, a glossary and where to go next.",
     slides: [
-      { id: "roles", title: "Ideas for your role", Component: Roles },
       { id: "reference", title: "Quick reference", Component: QuickRef },
       { id: "glossary", title: "Glossary", Component: Glossary },
       { id: "next", title: "The next level", Component: NextLevel },
