@@ -2,177 +2,277 @@ import { useState, type ReactNode } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Head, Prompt, renderParts } from "../components/Kit";
 import { Claude, MiniTable, Reply, Thread, You } from "../components/Chat";
-import { Icon, type IconName } from "../components/Icon";
+import { Icon } from "../components/Icon";
 import u from "./slides.module.css";
 import j from "./Projects.module.css";
 
-const NAME = "Operations: weekly reporting and vendors";
-const DESC = "Monday status report for leadership, plus vendor contract questions.";
+const NAME = "Weekly ops reporting";
 const INSTRUCTIONS =
   "Act as an operations analyst at Lakeshore Supply Co. The weekly status report goes to the leadership team every Monday. Follow the template and match the tone of past reports. Keep reports to one page. Say which file each number comes from and flag anything missing.";
-const FILES: { name: string; kind: string }[] = [
-  { name: "Weekly status template.docx", kind: "Template" },
-  { name: "Status reports, last 4 weeks.pdf", kind: "Examples" },
-  { name: "Vendor list 2027.xlsx", kind: "Reference" },
-  { name: "Brightline service agreement.pdf", kind: "Contract" },
+const FILES: { name: string; ext: string; size: string }[] = [
+  { name: "Weekly status template", ext: "DOCX", size: "24 kB" },
+  { name: "Status reports, last 4 weeks", ext: "PDF", size: "310 kB" },
+  { name: "Vendor list 2027", ext: "XLSX", size: "48 kB" },
+  { name: "Brightline service agreement", ext: "PDF", size: "190 kB" },
 ];
-const CHATS = ["Status report: week of Mar 3", "Brightline: late-delivery credits", "Email to DC managers about dock hours", "Status report: week of Mar 10", "Compare two forklift quotes"];
+const CHATS: [string, string][] = [
+  ["Status report: week of Mar 10", "Mar 10"],
+  ["Compare two forklift quotes", "Mar 7"],
+  ["Email to DC managers about dock hours", "Mar 5"],
+  ["Brightline: late-delivery credits", "Mar 4"],
+  ["Status report: week of Mar 3", "Mar 3"],
+];
+
+type Zone = "instr" | "context" | "chats" | "composer" | "title" | null;
+
+/** A drawing of the real Project page: breadcrumb bar, title, chat box, Recents, and the side list. */
+function ProjectScreen({
+  hl,
+  onZone,
+  instr = true,
+  files = true,
+  chats = CHATS.length,
+  typed,
+  overlay,
+}: {
+  hl: Zone;
+  onZone?: (z: Exclude<Zone, null>) => void;
+  instr?: boolean;
+  files?: boolean;
+  chats?: number;
+  typed?: string;
+  overlay?: ReactNode;
+}) {
+  const click = (z: Exclude<Zone, null>) => (onZone ? { onClick: () => onZone(z), role: "button", tabIndex: 0, "data-click": true } : {});
+  return (
+    <div className={j.app} role="group" aria-label="Drawing of a Project page in Claude">
+      <div className={j.appBar}>
+        <span className={j.appCrumb}>
+          Projects <span className={j.dim}>/</span> {NAME} <Icon name="chevron" size={12} />
+        </span>
+        <span className={j.appBarRight}>
+          <Icon name="search" size={14} />
+          <Icon name="pin" size={14} />
+          <span className={j.shareBtn}>Share</span>
+        </span>
+      </div>
+      <div className={j.appBody}>
+        <div className={j.appMain}>
+          <h3 className={j.appTitle} data-hl={hl === "title" || undefined}>
+            {NAME}
+          </h3>
+          <div className={j.appComposer} data-hl={hl === "composer" || undefined}>
+            <span className={typed ? undefined : j.dim}>{typed ?? `New session in ${NAME}`}</span>
+            <div className={j.composerRow}>
+              <Icon name="plus" size={14} />
+              <span className={j.composerRight}>
+                <Icon name="mic" size={13} />
+                <Icon name="wave" size={13} />
+              </span>
+            </div>
+          </div>
+          <div className={j.modelRow}>
+            Opus 5.5 <span className={j.dim}>Medium</span>
+          </div>
+          <div className={j.recents} data-hl={hl === "chats" || undefined} {...click("chats")}>
+            <span className={j.recentsHead}>Recents</span>
+            {chats === 0 && <span className={j.dim}>No chats yet</span>}
+            {CHATS.slice(0, chats).map(([c, d]) => (
+              <div key={c} className={j.recentRow}>
+                <span>{c}</span>
+                <span className={j.dim}>{d}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className={j.appSide}>
+          <div className={j.sideRow} data-hl={hl === "instr" || undefined} {...click("instr")}>
+            <Icon name="sliders" size={14} />
+            <span>Instructions</span>
+            <span className={j.sideAct}>{instr ? "Edit" : "Add"}</span>
+          </div>
+          <div className={j.sideRow} data-hl={hl === "context" || undefined} {...click("context")}>
+            <Icon name="artifacts" size={14} />
+            <span>
+              Context {files && <span className={j.dim}>{FILES.length} files</span>}
+            </span>
+            <span className={j.sideAct}>Add</span>
+          </div>
+          <div className={j.sideRow}>
+            <Icon name="brain" size={14} />
+            <span>Memory</span>
+            <span className={j.sideAct}>View</span>
+          </div>
+          <div className={j.sideRow}>
+            <Icon name="clock" size={14} />
+            <span>Scheduled</span>
+            <span className={j.sideAct}>Add</span>
+          </div>
+          <span className={j.private}>Private</span>
+        </div>
+      </div>
+      <AnimatePresence>
+        {overlay && (
+          <motion.div className={j.scrim} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }}>
+            {overlay}
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
 
 /* ---------------- 3.1 What a Project holds ---------------- */
 
-const HOLDS: { id: string; icon: IconName; title: string; body: string; tip: string }[] = [
+const HOLDS: { id: "instr" | "context" | "chats"; title: string; body: string; tip: string }[] = [
   {
     id: "instr",
-    icon: "sliders",
     title: "Instructions",
     body: "A paragraph Claude reads at the start of every chat in this Project: the role to play, the audience, the format, the rules.",
     tip: "Your Settings instructions apply everywhere. Project instructions apply only inside this Project.",
   },
   {
-    id: "files",
-    icon: "doc",
-    title: "Files",
-    body: "Templates, examples, policies and reference sheets. Upload them once and every chat can use them. No more re-attaching.",
+    id: "context",
+    title: "Context",
+    body: "The files the Project keeps: templates, examples, policies and reference sheets. Upload them once and every chat can use them.",
     tip: "Add a past example of good work. Claude copies its structure and tone.",
   },
   {
     id: "chats",
-    icon: "chat",
-    title: "Chats",
-    body: "Every conversation you start inside the Project. Each one begins with the same instructions and files, so you can keep each chat to one topic.",
+    title: "Recents",
+    body: "Every chat you start from the box at the top of the Project. Each one begins with the same instructions and files, so you can keep each chat to one topic.",
     tip: "One Project, many short chats: one per report, question or draft.",
   },
 ];
 
 export function Holds() {
-  const [id, setId] = useState("instr");
+  const [id, setId] = useState<"instr" | "context" | "chats">("instr");
   const h = HOLDS.find((x) => x.id === id)!;
   return (
     <div>
-      <Head
-        title="A Project is a home for work you repeat"
-      />
-      <div className={u.split}>
-        <div className={j.box} role="group" aria-label="Drawing of a Project">
-          <div className={j.boxHead}>
-            <Icon name="projects" size={18} />
-            <span className={j.boxName}>{NAME}</span>
+      <Head title="A Project is a home for work you repeat" />
+      <div className={j.wideSplit}>
+        <ProjectScreen hl={id} onZone={(z) => (z === "instr" || z === "context" || z === "chats") && setId(z)} />
+        <div className={u.stack}>
+          <div className={j.holdTabs} role="tablist">
+            {HOLDS.map((x) => (
+              <button key={x.id} type="button" role="tab" aria-selected={id === x.id} className={j.holdTab} onClick={() => setId(x.id)}>
+                {x.title}
+              </button>
+            ))}
           </div>
-          <div className={j.boxGrid}>
-            <Zone id="instr" on={id} set={setId} title="Instructions">
-              <p className={j.instrSnip}>{INSTRUCTIONS}</p>
-            </Zone>
-            <Zone id="files" on={id} set={setId} title="Files">
-              <ul className={j.fileList}>
-                {FILES.map((f) => (
-                  <li key={f.name}>
-                    <Icon name="doc" size={14} /> {f.name}
-                  </li>
-                ))}
-              </ul>
-            </Zone>
-            <Zone id="chats" on={id} set={setId} title="Chats" wide>
-              <ul className={j.chatList}>
-                {CHATS.map((c, i) => (
-                  <motion.li key={c} initial={{ opacity: 0, x: -6 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.1 + i * 0.06 }}>
-                    <Icon name="chat" size={14} /> {c}
-                    <span className={j.inherits}>instructions + files</span>
-                  </motion.li>
-                ))}
-              </ul>
-            </Zone>
-          </div>
+          <AnimatePresence mode="wait">
+            <motion.div key={id} className={u.detail} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.18 }}>
+              <h2 className={u.detailTitle}>{h.title}</h2>
+              <p>{h.body}</p>
+              <div className={u.tip}>
+                <Icon name="sparkle" /> {h.tip}
+              </div>
+            </motion.div>
+          </AnimatePresence>
         </div>
-        <AnimatePresence mode="wait">
-          <motion.div key={id} className={u.detail} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.18 }}>
-            <span className={u.detailKicker}>Inside the Project</span>
-            <h2 className={u.detailTitle}>{h.title}</h2>
-            <p>{h.body}</p>
-            <div className={u.tip}>
-              <Icon name="sparkle" /> {h.tip}
-            </div>
-          </motion.div>
-        </AnimatePresence>
       </div>
     </div>
-  );
-}
-
-function Zone({ id, on, set, title, wide, children }: { id: string; on: string; set: (id: string) => void; title: string; wide?: boolean; children: ReactNode }) {
-  return (
-    <button type="button" className={j.zone} data-wide={wide || undefined} aria-pressed={on === id} onClick={() => set(id)}>
-      <span className={j.zoneTitle}>{title}</span>
-      {children}
-    </button>
   );
 }
 
 /* ---------------- 3.2 Build one, step by step ---------------- */
 
 const STEPS: { title: string; body: string; prompt?: string }[] = [
-  { title: "Create it", body: "Sidebar → Projects → New project. Name it after the work, not a date, and add one line on what it's for." },
-  { title: "Add instructions", body: "Who Claude should be, who reads the output, the format and the rules. Write it once here instead of in every prompt.", prompt: INSTRUCTIONS },
-  { title: "Add files", body: "Upload the template, a few good past examples and the reference sheets you check against." },
-  { title: "Chat inside it", body: "Start each new chat from the Project page. The prompt can now be short, because the Project carries the context." },
+  { title: "Create it", body: "Sidebar → Projects → New project. Name it after the work, not a date. The other fields are optional." },
+  { title: "Add instructions", body: "Next to Instructions, click Add. Say who Claude should be, who reads the output, the format and the rules.", prompt: INSTRUCTIONS },
+  { title: "Add files", body: "Next to Context, click Add. Upload the template, a few good past examples and the reference sheets you check against." },
+  { title: "Chat inside it", body: "Type in the box at the top of the Project page. The prompt can be short, because the Project carries the context." },
 ];
+
+function NewProjectModal() {
+  return (
+    <div className={j.modal}>
+      <div className={j.modalHead}>
+        New project <Icon name="x" size={14} />
+      </div>
+      <label className={j.modalLabel}>Name</label>
+      <div className={j.modalInput} data-hl>
+        <Icon name="projects" size={13} /> {NAME}
+      </div>
+      <label className={j.modalLabel}>
+        What do you want to work on? <span className={j.dim}>(optional)</span>
+      </label>
+      <div className={j.modalArea}>Monday status report for the leadership team</div>
+      <div className={j.modalBox}>
+        <span>
+          Context <span className={j.dim}>(optional)</span>
+        </span>
+        <Icon name="plus" size={13} />
+      </div>
+      <div className={j.modalFoot}>
+        <span className={j.ghostBtn}>Cancel</span>
+        <span className={j.darkBtn}>Create project</span>
+      </div>
+    </div>
+  );
+}
+
+function InstructionsModal() {
+  return (
+    <div className={j.modal} data-wide>
+      <div className={j.modalHead}>Set project instructions</div>
+      <p className={j.modalSub}>Provide Claude with relevant instructions and information for chats within {NAME}.</p>
+      <div className={j.modalArea} data-tall data-hl>
+        {INSTRUCTIONS}
+      </div>
+      <div className={j.modalFoot}>
+        <span className={j.ghostBtn}>Cancel</span>
+        <span className={j.darkBtn}>Save instructions</span>
+      </div>
+    </div>
+  );
+}
+
+function ContextModal() {
+  return (
+    <div className={j.modal} data-wide>
+      <div className={j.modalHead}>
+        Context
+        <span className={j.modalTools}>
+          <Icon name="search" size={13} /> Select <b>Add</b> <Icon name="x" size={13} />
+        </span>
+      </div>
+      <div className={j.fileHead}>
+        <span>Name</span>
+        <span>Size</span>
+      </div>
+      {FILES.map((f, i) => (
+        <motion.div key={f.name} className={j.fileRow} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.08 }}>
+          <span>
+            <Icon name="doc" size={13} /> {f.name} <span className={j.dim}>{f.ext}</span>
+          </span>
+          <span className={j.dim}>{f.size}</span>
+        </motion.div>
+      ))}
+      <div className={j.capacity}>
+        <span />
+      </div>
+      <span className={j.dim}>{FILES.length} files · 1% of project capacity used</span>
+    </div>
+  );
+}
 
 export function Build() {
   const [step, setStep] = useState(0);
+  const overlay = step === 0 ? <NewProjectModal /> : step === 1 ? <InstructionsModal /> : step === 2 ? <ContextModal /> : null;
   return (
     <div>
       <Head title="Build one in four steps" />
-      <div className={u.split}>
-        <div className={j.page} role="group" aria-label="Drawing of the Project page">
-          <div className={j.pageMain}>
-            <span className={j.crumb}>
-              <Icon name="projects" size={14} /> Projects /
-            </span>
-            <h3 className={j.pageTitle} data-hl={step === 0 || undefined}>
-              {NAME}
-            </h3>
-            <p className={j.pageDesc}>{DESC}</p>
-            <div className={j.composer} data-hl={step === 3 || undefined}>
-              {step >= 3 ? <span>Draft this week's status report from the notes below.</span> : <span className={j.dim}>Start a chat in this project…</span>}
-            </div>
-            {step >= 3 && (
-              <ul className={j.pageChats}>
-                {CHATS.slice(0, 3).map((c) => (
-                  <li key={c}>
-                    <Icon name="chat" size={14} /> {c}
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
-          <div className={j.pageSide}>
-            <div className={j.panel} data-hl={step === 1 || undefined} data-empty={step < 1 || undefined}>
-              <div className={j.panelHead}>
-                Instructions <Icon name="plus" size={14} />
-              </div>
-              <AnimatePresence>
-                {step >= 1 && (
-                  <motion.p className={j.panelText} initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }}>
-                    {INSTRUCTIONS}
-                  </motion.p>
-                )}
-              </AnimatePresence>
-            </div>
-            <div className={j.panel} data-hl={step === 2 || undefined} data-empty={step < 2 || undefined}>
-              <div className={j.panelHead}>
-                Files <Icon name="plus" size={14} />
-              </div>
-              {step >= 2 && (
-                <ul className={j.fileList}>
-                  {FILES.map((f, i) => (
-                    <motion.li key={f.name} initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.08 }}>
-                      <Icon name="doc" size={14} /> {f.name}
-                    </motion.li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          </div>
-        </div>
+      <div className={j.wideSplit}>
+        <ProjectScreen
+          hl={step === 1 ? "instr" : step === 2 ? "context" : step === 3 ? "composer" : null}
+          instr={step >= 2}
+          files={step >= 3}
+          chats={step >= 3 ? 3 : 0}
+          typed={step >= 3 ? "Draft this week's status report from the notes below." : undefined}
+          overlay={overlay}
+        />
         <div className={u.stack}>
           <ol className={u.steps}>
             {STEPS.map((s, i) => (
@@ -187,7 +287,6 @@ export function Build() {
               </li>
             ))}
           </ol>
-          {STEPS[step].prompt && <Prompt text={STEPS[step].prompt!} label="Sample instructions" compact />}
           {step < 3 && (
             <button type="button" className={u.btn} onClick={() => setStep(step + 1)}>
               Next step <Icon name="arrowRight" />

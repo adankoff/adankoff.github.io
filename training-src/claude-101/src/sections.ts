@@ -1,7 +1,7 @@
 import type { SectionDef } from "./deck";
 import { Welcome, Words } from "./slides/Start";
 import { Tour, PlusButton, Models, SetUp, Usage } from "./slides/Desktop";
-import { TwoPrompts, Anatomy, Missing, Steer, Documents, Checks, YourTurn } from "./slides/Prompts";
+import { TwoPrompts, Anatomy, Steer, Documents, Checks, YourTurn } from "./slides/Prompts";
 import { Holds, Build, InOut, Loop, Library } from "./slides/Projects";
 import { WhatSkill, WorthIt, MakeSkill, SkillAnatomy, RunCheck, Sort } from "./slides/Skills";
 import { WhatArtifact, FromPrompt, Gallery, ChangeIt, Sharing } from "./slides/Artifacts";
@@ -42,7 +42,6 @@ export const SECTIONS: SectionDef[] = [
     slides: [
       { id: "two", title: "Same file, two prompts", Component: TwoPrompts },
       { id: "anatomy", title: "Anatomy of a strong prompt", Component: Anatomy },
-      { id: "missing", title: "What each prompt forgot", Component: Missing },
       { id: "steer", title: "Steer the answer", Component: Steer },
       { id: "documents", title: "Working with documents", Component: Documents },
       { id: "checks", title: "The four checks", Component: Checks },

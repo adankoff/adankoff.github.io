@@ -1,6 +1,7 @@
 /** Small original line icons (24px grid, 1.6 stroke). */
 const PATHS: Record<string, string> = {
   plus: "M12 5v14M5 12h14",
+  pin: "M9 4h6l-1 6 3 3H7l3-3zM12 13v7",
   search: "M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4",
   projects: "M4 7.5h16M5.5 4.5h13M4 10.5h16v9H4z",
   artifacts: "M8 4h8a2 2 0 0 1 2 2v8M6 8h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2z",
