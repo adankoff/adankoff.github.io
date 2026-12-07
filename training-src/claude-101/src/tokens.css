@@ -1,0 +1,156 @@
+/* Design tokens — light + dark. Every colour, type, spacing and motion value lives here. */
+
+:root {
+  color-scheme: light;
+
+  /* Colour */
+  --bg: #faf9f5;
+  --surface: #f0eee6;
+  --key: #ffffff;
+  --key-edge: #dedcd1;
+  --ink: #141413;
+  --ink-muted: #6b6a64; /* spec #73726C darkened so it clears 4.5:1 on --surface */
+  --accent: #d97757;
+  --accent-ink: #a84b29; /* accent used as small text: clears 4.5:1 on --bg, --surface, --key */
+  --accent-soft: #f5ddd3;
+  --on-accent: #ffffff;
+  --button-bg: #b5532f; /* clay, one step deeper so white button text clears 4.5:1 */
+  --button-fg: #ffffff;
+  --line: #e5e3da;
+  --cat-chat: #6a9bcc;
+  --cat-code: #788c5d;
+  --cat-system: #b59a6a;
+  --overlay: rgba(20, 20, 19, 0.32);
+  --grain-opacity: 0.03;
+
+  /* Type */
+  --font-display: "Fraunces", "Source Serif 4", Georgia, serif;
+  --font-ui: "Inter", "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --fs-12: 12px;
+  --fs-14: 14px;
+  --fs-16: 16px;
+  --fs-20: 20px;
+  --fs-28: 28px;
+  --fs-44: 44px;
+  --tracking-display: -0.01em;
+  --lh-tight: 1.15;
+  --lh-body: 1.5;
+
+  /* Spacing (4px grid) */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-6: 24px;
+  --s-8: 32px;
+  --s-12: 48px;
+
+  /* Radius */
+  --r-key: 8px;
+  --r-card: 12px;
+  --r-modal: 16px;
+  --r-chip: 999px;
+
+  /* Depth */
+  --key-shadow: 0 2px 0 var(--key-edge);
+  --key-shadow-pressed: 0 0 0 var(--key-edge);
+  --card-shadow: 0 1px 2px rgba(20, 20, 19, 0.04), 0 4px 16px rgba(20, 20, 19, 0.04);
+  --glow: radial-gradient(var(--accent-soft), transparent 70%);
+  --focus-ring: 2px solid var(--accent);
+  --focus-offset: 2px;
+
+  /* Motion */
+  --dur-hover: 120ms;
+  --dur-press: 200ms;
+  --dur-modal: 320ms;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --stagger: 40ms;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #1f1e1d;
+    --surface: #262624;
+    --key: #30302e;
+    --key-edge: #141413;
+    --ink: #f5f4ee;
+    --ink-muted: #a3a19a;
+    --accent: #e08a6d;
+    --accent-ink: #e8957a;
+    --accent-soft: #4a2e25;
+    --on-accent: #1f1e1d;
+    --button-bg: #e08a6d;
+    --button-fg: #1f1e1d;
+    --line: #3a3936;
+    --cat-chat: #7faedb;
+    --cat-code: #93a877;
+    --cat-system: #c9ae7e;
+    --overlay: rgba(0, 0, 0, 0.5);
+    --grain-opacity: 0.04;
+    --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 16px rgba(0, 0, 0, 0.2);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #1f1e1d;
+  --surface: #262624;
+  --key: #30302e;
+  --key-edge: #141413;
+  --ink: #f5f4ee;
+  --ink-muted: #a3a19a;
+  --accent: #e08a6d;
+  --accent-ink: #e8957a;
+  --accent-soft: #4a2e25;
+  --on-accent: #1f1e1d;
+  --button-bg: #e08a6d;
+  --button-fg: #1f1e1d;
+  --line: #3a3936;
+  --cat-chat: #7faedb;
+  --cat-code: #93a877;
+  --cat-system: #c9ae7e;
+  --overlay: rgba(0, 0, 0, 0.5);
+  --grain-opacity: 0.04;
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-hover: 120ms;
+    --dur-press: 120ms;
+    --stagger: 0ms;
+  }
+}
+
+/* Prompt-part colours (Context · Task · Sources · Output · Checks) */
+:root {
+  --part-ctx: #6a9bcc;
+  --part-task: #d97757;
+  --part-src: #788c5d;
+  --part-out: #b59a6a;
+  --part-chk: #9a7fb8;
+  --ok: #4f7a3a;
+  --bad: #b3412b;
+}
+:root[data-theme="dark"] {
+  --part-ctx: #7faedb;
+  --part-task: #e08a6d;
+  --part-src: #93a877;
+  --part-out: #c9ae7e;
+  --part-chk: #b59ad3;
+  --ok: #8fbf72;
+  --bad: #ec8f7a;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --part-ctx: #7faedb;
+    --part-task: #e08a6d;
+    --part-src: #93a877;
+    --part-out: #c9ae7e;
+    --part-chk: #b59ad3;
+    --ok: #8fbf72;
+    --bad: #ec8f7a;
+  }
+}

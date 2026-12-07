@@ -1,0 +1,85 @@
+import type { SectionDef } from "./deck";
+import { Welcome, Words } from "./slides/Start";
+import { Tour, PlusButton, Models, SetUp, Usage, WhereCheck } from "./slides/Desktop";
+import { makeComing } from "./slides/Coming";
+
+export const SECTIONS: SectionDef[] = [
+  {
+    id: "start",
+    num: "0",
+    title: "Start here",
+    blurb: "What you'll learn, and six words you'll hear all day.",
+    slides: [
+      { id: "welcome", title: "Welcome", Component: Welcome },
+      { id: "words", title: "Six words to know", Component: Words },
+    ],
+  },
+  {
+    id: "desktop",
+    num: "1",
+    title: "The desktop app",
+    blurb: "Where everything is, the + button, models and your settings.",
+    slides: [
+      { id: "tour", title: "Tour the window", Component: Tour },
+      { id: "plus", title: "The + button", Component: PlusButton },
+      { id: "models", title: "Pick a model", Component: Models },
+      { id: "setup", title: "Instructions and memory", Component: SetUp },
+      { id: "usage", title: "Habits that save usage", Component: Usage },
+      { id: "check", title: "Where would you click?", Component: WhereCheck },
+    ],
+  },
+  {
+    id: "prompts",
+    num: "2",
+    title: "Good prompts, bad prompts",
+    blurb: "What separates a vague request from one that gets a usable answer.",
+    soon: true,
+    slides: [
+      {
+        id: "soon",
+        title: "Coming soon",
+        Component: makeComing([
+          "Same request, two prompts",
+          "Anatomy: context, task, sources, output, checks",
+          "Spot what's missing",
+          "Steer an answer that isn't right yet",
+          "Working with documents",
+          "The four checks",
+          "Your turn: rewrite a weak prompt",
+        ]),
+      },
+    ],
+  },
+  {
+    id: "projects",
+    num: "3",
+    title: "Prompts in a Project",
+    blurb: "Keep instructions and files in one place for work you repeat.",
+    soon: true,
+    slides: [{ id: "soon", title: "Coming soon", Component: makeComing(["What a Project holds", "Build one, step by step", "Same task, in and out of a Project", "Plan, question, build", "Prompts to keep"]) }],
+  },
+  {
+    id: "skills",
+    num: "4",
+    title: "From prompt to Skill",
+    blurb: "Turn the chat that worked into a playbook anyone can run.",
+    soon: true,
+    slides: [{ id: "soon", title: "Coming soon", Component: makeComing(["What a Skill is", "When it's worth one", "Turn a chat into a Skill", "Anatomy of a good Skill", "Prompt, Project or Skill?"]) }],
+  },
+  {
+    id: "artifacts",
+    num: "5",
+    title: "Artifacts",
+    blurb: "Ask for a document, dashboard or small app, and change it by asking.",
+    soon: true,
+    slides: [{ id: "soon", title: "Coming soon", Component: makeComing(["What an Artifact is", "From prompt to Artifact", "What you can make", "Change it by asking", "Sharing safely"]) }],
+  },
+  {
+    id: "wrap",
+    num: "6",
+    title: "Wrap-up",
+    blurb: "A quick-reference card and where to go next.",
+    soon: true,
+    slides: [{ id: "soon", title: "Coming soon", Component: makeComing(["Quick reference", "The next level", "Done"]) }],
+  },
+];
