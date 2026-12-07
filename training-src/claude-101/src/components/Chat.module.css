@@ -1,4 +1,7 @@
 .thread {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
   border: 1px solid var(--line);
   border-radius: var(--r-modal);
   background: var(--key);
@@ -12,7 +15,7 @@
   font-weight: 600;
   background: var(--surface);
 }
-.messages { display: flex; flex-direction: column; gap: var(--s-4); padding: var(--s-4); }
+.messages { flex: 1; display: flex; flex-direction: column; gap: var(--s-4); padding: var(--s-4); }
 .youRow { display: flex; flex-direction: column; align-items: flex-end; gap: var(--s-2); }
 .you {
   max-width: 88%;
@@ -57,3 +60,5 @@
 .table th { text-align: left; font-weight: 600; padding: 6px 8px; border-bottom: 1.5px solid var(--line); background: var(--surface); }
 .table td { padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
 .table tr[data-flag] td { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.replyBox { position: relative; }
+.replyTyping { position: absolute; top: 0; left: 0; }

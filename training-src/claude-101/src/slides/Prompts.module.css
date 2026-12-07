@@ -5,7 +5,9 @@
 [data-part="chk"] { --pc: var(--part-chk); }
 
 /* 2.1 */
-.versus { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: var(--s-6); align-items: start; }
+.versus { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: var(--s-6); align-items: stretch; }
+.versus > div { display: flex; flex-direction: column; }
+.versus .verdict { align-self: flex-start; }
 .verdict {
   display: inline-flex;
   align-items: center;
@@ -35,7 +37,7 @@
 }
 
 /* 2.2 */
-.anatomy { display: grid; grid-template-columns: minmax(280px, 0.9fr) minmax(0, 1.3fr); gap: var(--s-8); align-items: start; }
+.anatomy { display: grid; grid-template-columns: minmax(280px, 0.9fr) minmax(0, 1.3fr); gap: var(--s-8); align-items: stretch; }
 @media (max-width: 1000px) { .anatomy { grid-template-columns: 1fr; } }
 .partRow {
   display: grid;

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import { Icon } from "./Icon";
 import { Mark } from "./Mark";
 import c from "./Chat.module.css";
@@ -46,7 +46,10 @@ function Typing() {
   );
 }
 
-/** Shows a "writing…" pause, then the answer. Changing `version` replays it. */
+/**
+ * Shows a "writing…" pause, then the answer. Changing `version` replays it.
+ * The answer is laid out (invisibly) from the start, so the chat never grows when it appears.
+ */
 export function Reply({ children, version, delay = 700 }: { children: ReactNode; version: string | number; delay?: number }) {
   const [ready, setReady] = useState(false);
   const first = useRef(true);
@@ -62,17 +65,18 @@ export function Reply({ children, version, delay = 700 }: { children: ReactNode;
     return () => window.clearTimeout(t);
   }, [version, delay]);
   return (
-    <AnimatePresence mode="wait">
-      {ready ? (
-        <motion.div key={`a-${version}`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.25 }}>
-          <Claude>{children}</Claude>
+    <Claude>
+      <div className={c.replyBox}>
+        <motion.div key={version} initial={false} animate={{ opacity: ready ? 1 : 0 }} transition={{ duration: 0.25 }} style={{ visibility: ready ? "visible" : "hidden" }} aria-hidden={!ready}>
+          {children}
         </motion.div>
-      ) : (
-        <motion.div key={`t-${version}`} exit={{ opacity: 0 }}>
-          <Claude typing />
-        </motion.div>
-      )}
-    </AnimatePresence>
+        {!ready && (
+          <span className={c.replyTyping}>
+            <Typing />
+          </span>
+        )}
+      </div>
+    </Claude>
   );
 }
 
