@@ -17,7 +17,7 @@
 .glossary dd { margin: 2px 0 0; font-size: var(--fs-14); color: var(--ink-muted); }
 
 /* 6.3 */
-.levels { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4); }
+.levels { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-4); }
 @media (max-width: 1100px) { .levels { grid-template-columns: 1fr; } }
 .level { display: flex; flex-direction: column; gap: var(--s-2); padding: var(--s-6); border-radius: var(--r-card); border: 1px solid var(--line); background: var(--key); box-shadow: var(--card-shadow); }
 .levelTop { display: flex; justify-content: space-between; align-items: center; }

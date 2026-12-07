@@ -6,6 +6,7 @@ import { Holds, Build, InOut, Loop, Library } from "./slides/Projects";
 import { WhatSkill, WorthIt, MakeSkill, SkillAnatomy, RunCheck, Sort } from "./slides/Skills";
 import { WhatArtifact, FromPrompt, Gallery, ChangeIt, Sharing } from "./slides/Artifacts";
 import { QuickRef, Glossary, NextLevel, Done } from "./slides/Wrap";
+import { RightTool, Sources, HandOff, Schedule, Workbook, ExcelCheck, Further, FiveThings, YourDay, BiggerIdeas } from "./slides/More";
 
 export const SECTIONS: SectionDef[] = [
   {
@@ -22,13 +23,15 @@ export const SECTIONS: SectionDef[] = [
     id: "desktop",
     num: "1",
     title: "The desktop app",
-    blurb: "Where everything is, the + button, models and your settings.",
+    blurb: "Where everything is, your settings, and when to use Claude.",
     slides: [
       { id: "tour", title: "Tour the window", Component: Tour },
       { id: "plus", title: "The + button", Component: PlusButton },
       { id: "models", title: "Pick a model", Component: Models },
       { id: "setup", title: "Instructions and memory", Component: SetUp },
       { id: "usage", title: "Habits that save usage", Component: Usage },
+      { id: "tool", title: "The right tool", Component: RightTool },
+      { id: "sources", title: "Where answers come from", Component: Sources },
     ],
   },
   {
@@ -87,14 +90,38 @@ export const SECTIONS: SectionDef[] = [
     ],
   },
   {
-    id: "wrap",
+    id: "automate",
     num: "6",
+    title: "Automate and review",
+    blurb: "Hand Claude a multi-step task, put it on a schedule, and keep checking.",
+    slides: [
+      { id: "handoff", title: "Ask, or hand it off", Component: HandOff },
+      { id: "schedule", title: "Put it on a schedule", Component: Schedule },
+      { id: "workbook", title: "Contract to workbook", Component: Workbook },
+      { id: "excel", title: "Check a figure in Excel", Component: ExcelCheck },
+    ],
+  },
+  {
+    id: "possible",
+    num: "7",
+    title: "Art of the possible",
+    blurb: "A few steps further: what Claude can do, and how to get there.",
+    slides: [
+      { id: "further", title: "One step further", Component: Further },
+      { id: "five", title: "Five things to try", Component: FiveThings },
+      { id: "day", title: "Your calendar and your day", Component: YourDay },
+      { id: "ideas", title: "Bigger ideas", Component: BiggerIdeas },
+      { id: "next", title: "The next level", Component: NextLevel },
+    ],
+  },
+  {
+    id: "wrap",
+    num: "8",
     title: "Wrap-up",
-    blurb: "A quick-reference card, a glossary and where to go next.",
+    blurb: "A quick-reference card and a glossary.",
     slides: [
       { id: "reference", title: "Quick reference", Component: QuickRef },
       { id: "glossary", title: "Glossary", Component: Glossary },
-      { id: "next", title: "The next level", Component: NextLevel },
       { id: "done", title: "Done", Component: Done },
     ],
   },
