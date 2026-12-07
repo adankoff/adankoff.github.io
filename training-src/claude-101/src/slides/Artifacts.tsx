@@ -208,7 +208,7 @@ export function FromPrompt() {
   }, [run]);
   return (
     <div>
-      <Head title="Ask for it, and it builds beside the chat" live />
+      <Head title="Ask for it, and it builds beside the chat" />
       <div className={u.split}>
         <div className={a.window}>
           <MiniChat>
@@ -338,7 +338,7 @@ export function Gallery() {
   const kind = KINDS.find((x) => x.id === k)!;
   return (
     <div>
-      <Head title="What you can make" live />
+      <Head title="What you can make" />
       <div className={a.kinds} role="tablist">
         {KINDS.map((x) => (
           <button key={x.id} type="button" role="tab" aria-selected={k === x.id} className={a.kind} onClick={() => setK(x.id)}>

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { AppWindow, PLUS_ITEMS, type Region } from "../components/AppWindow";
-import { Head, Prompt } from "../components/Kit";
+import { Head, Prompt, TryIt } from "../components/Kit";
 import { Icon, type IconName } from "../components/Icon";
 import u from "./slides.module.css";
 import d from "./Desktop.module.css";
@@ -163,7 +163,12 @@ export function Models() {
           )}
         </div>
       </div>
-
+      <TryIt
+        items={[
+          { label: "Send on a fast model", text: "Rewrite this for a customer: friendly, plain words, under 80 words. [paste a paragraph]" },
+          { label: "Switch to the most capable model, send again", text: "Rewrite this for a customer: friendly, plain words, under 80 words. [paste a paragraph]" },
+        ]}
+      />
     </div>
   );
 }
@@ -213,7 +218,6 @@ export function SetUp() {
     <div>
       <Head
         title="Set Claude up once: instructions and memory"
-        live
       />
       <div className={u.split}>
         <div>
@@ -279,6 +283,11 @@ export function SetUp() {
           {has("role") && has("short") && has("style") && <Prompt label="Your instructions, to adapt" text={text} compact />}
         </div>
       </div>
+      <TryIt
+        items={[
+          { label: "See what Claude remembers", text: "What do you remember about me and how I like my answers? List it so I can correct anything wrong." },
+        ]}
+      />
     </div>
   );
 }
@@ -322,41 +331,82 @@ function Toggle({ label, sub, on, onChange }: { label: string; sub: string; on: 
 
 /* ---------------- 1.5 Usage ---------------- */
 
-const HABITS: { icon: IconName; title: string; why: string }[] = [
-  { icon: "newChat", title: "Start a new chat for each new topic", why: "Claude re-reads the whole conversation with every message. A long chat about three topics costs more and gives muddier answers." },
-  { icon: "search", title: "Ask about the part you need", why: "“What does section 7 say about termination?” reads far less than “Summarize this 80-page contract” when you only need one clause." },
-  { icon: "projects", title: "Don't re-upload the same big file", why: "Put files you use every week in a Project once. Every chat in it can use them." },
-  { icon: "gauge", title: "Match the model to the job", why: "Quick rewrites don't need the most capable model. Save it for the hard problems." },
-  { icon: "lock", title: "Keep work in your work account", why: "Company documents belong in the Claude account your organization provides, never in a personal AI tool." },
+const HABITS: { icon: IconName; title: string; why: string; instead: string; better: string }[] = [
+  {
+    icon: "newChat",
+    title: "New topic, new chat",
+    why: "Claude re-reads the whole conversation with every message. A long chat about three topics costs more and gives muddier answers.",
+    instead: "One chat open all week for the contract, the budget and a team email.",
+    better: "A new chat for each topic. Paste the one fact you need from the old one.",
+  },
+  {
+    icon: "search",
+    title: "Ask about the part you need",
+    why: "Claude reads less when you point it at one section, and the answer is more precise.",
+    instead: "“Summarize this 80-page contract.”",
+    better: "“What does section 7 say about termination? Quote it.”",
+  },
+  {
+    icon: "projects",
+    title: "Upload big files once",
+    why: "Files you use every week belong in a Project. Every chat in it can use them without uploading again.",
+    instead: "Attaching the same 40-page policy to every new chat.",
+    better: "Put the policy in a Project once, then ask in any chat inside it.",
+  },
+  {
+    icon: "gauge",
+    title: "Match the model to the job",
+    why: "Quick rewrites don't need the most capable model. Save it for hard, multi-step problems.",
+    instead: "The most capable model to fix the tone of a two-line email.",
+    better: "A fast model for the email; the most capable one for the contract comparison.",
+  },
+  {
+    icon: "lock",
+    title: "Keep work in your work account",
+    why: "Company documents belong in the Claude account your organization provides, never in a personal AI tool.",
+    instead: "Pasting a client contract into a personal account on your phone.",
+    better: "Sign in with your work account, where your company's rules apply.",
+  },
 ];
 
 export function Usage() {
-  const [open, setOpen] = useState(0);
+  const [sel, setSel] = useState(0);
+  const h = HABITS[sel];
   return (
     <div>
-      <Head
-        title="Five habits that save your usage"
-      />
-      <ul className={d.habits}>
-        {HABITS.map((h, n) => (
-          <li key={h.title}>
-            <button type="button" className={d.habit} aria-expanded={open === n} onClick={() => setOpen(open === n ? -1 : n)}>
+      <Head title="Five habits that save your usage" />
+      <div className={d.habitWrap}>
+        <div className={d.habits} role="tablist" aria-orientation="vertical">
+          {HABITS.map((x, n) => (
+            <button key={x.title} type="button" role="tab" aria-selected={sel === n} className={d.habit} onClick={() => setSel(n)}>
               <span className={d.habitIcon}>
-                <Icon name={h.icon} size={22} />
+                <Icon name={x.icon} size={20} />
               </span>
-              <span className={d.habitTitle}>{h.title}</span>
-              <Icon name="chevron" className={d.habitChev} />
+              <span className={d.habitTitle}>{x.title}</span>
             </button>
-            <AnimatePresence initial={false}>
-              {open === n && (
-                <motion.p className={d.habitWhy} initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.22 }}>
-                  {h.why}
-                </motion.p>
-              )}
-            </AnimatePresence>
-          </li>
-        ))}
-      </ul>
+          ))}
+        </div>
+        <div className={d.habitPanel} role="tabpanel">
+          <motion.div key={sel} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.18 }}>
+            <h2 className={d.habitHead}>{h.title}</h2>
+            <p className={d.habitWhy}>{h.why}</p>
+            <div className={d.habitPair}>
+              <div data-kind="bad">
+                <span>
+                  <Icon name="x" size={14} /> Instead of
+                </span>
+                <p>{h.instead}</p>
+              </div>
+              <div data-kind="good">
+                <span>
+                  <Icon name="check" size={14} /> Do this
+                </span>
+                <p>{h.better}</p>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      </div>
     </div>
   );
 }

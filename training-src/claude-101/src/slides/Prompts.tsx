@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Head, Prompt, renderParts } from "../components/Kit";
+import { Head, Prompt, TryIt, renderParts } from "../components/Kit";
 import { Claude, MiniTable, Reply, Thread, You } from "../components/Chat";
 import { Icon, type IconName } from "../components/Icon";
 import u from "./slides.module.css";
@@ -58,6 +58,10 @@ const TERMS: { term: string; says: string; sec: string }[] = [
 ];
 
 /* ---------------- 2.1 Same request, two prompts ---------------- */
+
+const TRY_WEAK = "Summarize this.";
+const TRY_STRONG =
+  "I'm [your role], deciding [what] by [when]. List the terms that matter: dates, notice, price changes and how we can exit. Use only the attached document. Give me a table with the term, what it says and the section. Flag anything unclear or missing instead of guessing.";
 
 const STRONG_TEXT = PARTS.map((x) => `[[${x.id}:${x.text}]]`).join(" ");
 
@@ -122,6 +126,12 @@ export function TwoPrompts() {
           ))}
         </span>
       </div>
+      <TryIt
+        items={[
+          { label: "Attach a contract, send", text: TRY_WEAK },
+          { label: "New chat, same file, send", text: TRY_STRONG },
+        ]}
+      />
     </div>
   );
 }
@@ -188,6 +198,12 @@ export function Anatomy() {
           </Thread>
         </div>
       </div>
+      <TryIt
+        items={[
+          { label: "Context only, no task", text: "I'm in operations, deciding by next month whether to renew a supplier contract. It's attached." },
+          { label: "All five parts", text: TRY_STRONG },
+        ]}
+      />
     </div>
   );
 }
@@ -321,16 +337,15 @@ const FOLLOWUPS: { id: string; text: string; good: boolean; verdict: string }[] 
   },
 ];
 
-const MOVES: { icon: IconName; title: string; when: string; prompt?: string }[] = [
+const MOVES: { icon: IconName; title: string; when: string }[] = [
   { icon: "sparkle", title: "Say what to change", when: "The answer is close. Name the column, the length, the tone." },
   { icon: "refresh", title: "Edit your own message", when: "Your first prompt was the problem. Fix it and resend, instead of piling corrections on top." },
   { icon: "newChat", title: "Start fresh", when: "The chat has drifted or Claude keeps repeating a mistake. Open a new chat and paste your improved prompt." },
-  { icon: "search", title: "Ask it to show its work", when: "You need to trust the answer.", prompt: "Which part of the document is that from? What are you least sure about?" },
+  { icon: "search", title: "Ask it to show its work", when: "You need to trust the answer. Ask where each point came from." },
   {
     icon: "chat",
     title: "Ask Claude how to ask",
     when: "You're not sure how to phrase the request.",
-    prompt: "I want to [goal]. Before you start, ask me the questions you need answered to do this well. Then write the prompt you'd want me to send.",
   },
 ];
 
@@ -396,10 +411,17 @@ export function Steer() {
             </span>
             <span className={p.moveTitle}>{m.title}</span>
             <span className={p.moveWhen}>{m.when}</span>
-            {m.prompt && <Prompt text={m.prompt} compact label="Try" />}
           </div>
         ))}
       </div>
+      <TryIt
+        items={[
+          { label: "Paste meeting notes, send", text: "List the action items from these notes." },
+          { label: "Then say what to change", text: "Make this a table with the owner and due date, sorted by date. Mark anything with no owner." },
+          { label: "Ask it to show its work", text: "Which part of the notes is each item from? What are you least sure about?" },
+          { label: "Ask Claude how to ask", text: "I want to [goal]. Before you start, ask me the questions you need answered to do this well. Then write the prompt you'd want me to send." },
+        ]}
+      />
     </div>
   );
 }
@@ -412,7 +434,7 @@ const DOC_MOVES: { id: string; icon: IconName; title: string; body: string; prom
     icon: "clip",
     title: "Bring them in",
     body: "Attach with the + button, drag files into the message box, or pull them in through a connector. Tell Claude what each file is.",
-    prompt: "I've attached our current travel policy (v3) and last year's (v2). Read both before answering. I'll ask questions next.",
+    prompt: "I've attached [two versions of a policy]. Read both before answering. I'll ask questions next.",
     tip: "Files you use every week belong in a Project, so you attach them once.",
   },
   {
@@ -420,7 +442,7 @@ const DOC_MOVES: { id: string; icon: IconName; title: string; body: string; prom
     icon: "book",
     title: "Long documents",
     body: "Ask about one topic at a time, and ask where each answer comes from. Narrow questions get precise answers.",
-    prompt: "In the attached agreement, what are our obligations if a delivery is late? Quote the section numbers.",
+    prompt: "In the attached [contract], what are our obligations if [a delivery is late]? Quote the section numbers.",
     tip: "If an answer has no section number, ask for one before you rely on it.",
   },
   {
@@ -428,7 +450,7 @@ const DOC_MOVES: { id: string; icon: IconName; title: string; body: string; prom
     icon: "artifacts",
     title: "Compare two",
     body: "Say which is the old version and which is the new, and ask for real changes only, not rewording.",
-    prompt: "Compare travel policy v3 with v2. Table: topic, v2, v3, what changes for employees. List only real changes, not rewording.",
+    prompt: "Compare [the new version] with [the old version]. Table: topic, old, new, what changes for people. List only real changes, not rewording.",
     tip: "Ask “Did anything get removed?” Missing clauses are easy to overlook.",
   },
   {
@@ -446,7 +468,7 @@ export function Documents() {
   const m = DOC_MOVES.find((x) => x.id === id)!;
   return (
     <div>
-      <Head title="Working with documents" live />
+      <Head title="Working with documents" />
       <div className={p.docTabs} role="tablist">
         {DOC_MOVES.map((x) => (
           <button key={x.id} type="button" role="tab" aria-selected={id === x.id} className={p.docTab} onClick={() => setId(x.id)}>
@@ -464,9 +486,9 @@ export function Documents() {
               <Icon name="sparkle" /> {m.tip}
             </div>
           </div>
-          <Prompt text={m.prompt} />
         </motion.div>
       </AnimatePresence>
+      <TryIt items={DOC_MOVES.map((x) => ({ label: x.title, text: x.prompt }))} />
     </div>
   );
 }
@@ -512,6 +534,13 @@ export function Checks() {
           );
         })}
       </div>
+      <TryIt
+        items={[
+          { label: "Reason", text: "Which section or sentence supports that? Quote it." },
+          { label: "Challenge", text: "What did you assume? What would change your answer?" },
+          { label: "Argue the other side", text: "Argue against your own recommendation. What would a skeptical manager say?" },
+        ]}
+      />
     </div>
   );
 }

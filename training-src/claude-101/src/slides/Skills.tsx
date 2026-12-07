@@ -143,7 +143,7 @@ export function MakeSkill() {
   const [made, setMade] = useState(false);
   return (
     <div>
-      <Head title="Turn the chat that worked into a Skill" live />
+      <Head title="Turn the chat that worked into a Skill" />
       <div className={u.split}>
         <LayoutGroup>
           <div className={k.makeStage}>

@@ -1,4 +1,4 @@
-import { Head, Prompt } from "../components/Kit";
+import { Head, TryIt } from "../components/Kit";
 import { Icon, type IconName } from "../components/Icon";
 import { sectionProgress, useDeck } from "../deck";
 import u from "./slides.module.css";
@@ -149,7 +149,7 @@ const LEVELS: { icon: IconName; title: string; body: string; prompt: string }[] 
 export function NextLevel() {
   return (
     <div>
-      <Head title="The next level" live />
+      <Head title="The next level" />
       <ol className={w.levels}>
         {LEVELS.map((l, i) => (
           <li key={l.title} className={w.level}>
@@ -161,10 +161,10 @@ export function NextLevel() {
             </span>
             <span className={w.levelTitle}>{l.title}</span>
             <span className={w.levelBody}>{l.body}</span>
-            <Prompt text={l.prompt} compact label="Try" />
           </li>
         ))}
       </ol>
+      <TryIt items={LEVELS.map((l) => ({ label: l.title, text: l.prompt }))} />
     </div>
   );
 }

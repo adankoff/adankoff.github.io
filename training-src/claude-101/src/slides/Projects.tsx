@@ -120,7 +120,7 @@ export function Build() {
   const [step, setStep] = useState(0);
   return (
     <div>
-      <Head title="Build one in four steps" live />
+      <Head title="Build one in four steps" />
       <div className={u.split}>
         <div className={j.page} role="group" aria-label="Drawing of the Project page">
           <div className={j.pageMain}>
@@ -382,7 +382,7 @@ export function Library() {
   const items = LIBRARY.filter((x) => kind === "All" || x.kind === kind);
   return (
     <div>
-      <Head title="Prompts to keep" live />
+      <Head title="Prompts to keep" />
       <div className={u.chips} role="group" aria-label="Filter prompts" style={{ marginBottom: "var(--s-6)" }}>
         {KINDS.map((k) => (
           <button key={k} type="button" className={u.chip} aria-pressed={kind === k} onClick={() => setKind(k)}>
