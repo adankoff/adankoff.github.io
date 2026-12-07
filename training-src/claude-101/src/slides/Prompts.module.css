@@ -38,6 +38,8 @@
 
 /* 2.2 */
 .anatomy { display: grid; grid-template-columns: minmax(280px, 0.9fr) minmax(0, 1.3fr); gap: var(--s-8); align-items: stretch; }
+/* Tall enough for the longest answer, so toggling never changes the slide's height. */
+@media (min-width: 1001px) { .anatomy { min-height: 770px; } }
 @media (max-width: 1000px) { .anatomy { grid-template-columns: 1fr; } }
 .partRow {
   display: grid;
