@@ -36,7 +36,7 @@ Lakeshore Supply Co. is moving 40 staff in purchasing, customer service and fina
 
 | Slide | What it shows | Interaction | Prompt to copy |
 |---|---|---|---|
-| Personal account vs work account | Two drawn app windows side by side: same chat, different owner and rules | Toggle personal/work; panel shows who owns the chat, who can see it, which terms apply (VERIFY wording per plan) | — |
+| Personal account vs organization account | Two drawn app windows side by side: same chat, different owner and rules | Toggle personal/work; panel shows who owns the chat, who can see it, which terms apply. Checked Dec 2026: "Personal account: yours, consumer terms. Organization account: your company's Team or Enterprise plan, managed by its Owners, commercial terms." Sources: support.claude.com/en/articles/9265372; privacy.claude.com/en/articles/7996885 | — |
 | Four classes of data | Public · Internal · Confidential · Personal information, each with Lakeshore examples (catalogue page, staff memo, Brightline prices, staff salaries) | Click a class → where it may go: personal account / work account / work account with approval / never | — |
 | Where each Lakeshore file may go | Eight Lakeshore items laid on the four classes | Click an item → it slides into its class with the reason (worked example, unscored) | — |
 | Strip it before you paste | Northgate complaint email before/after: names, phone, account number replaced with placeholders | Before/after toggle | "Before I use this text, list every name, contact detail, account number and price in it, then give me a copy with each one replaced by a placeholder like [CUSTOMER 1]. Change nothing else." |
@@ -54,24 +54,24 @@ Lakeshore Supply Co. is moving 40 staff in purchasing, customer service and fina
 | Questions to ask before you sign | Checklist for IT/procurement: training, retention, data location, sub-processors, audit logs, SSO, incident notice | Copyable checklist | "I'm reviewing [vendor]'s AI plan for a 40-person team handling customer prices and staff records. From the attached terms and privacy documents, answer: is our data used for training, how long is it kept, where is it stored, who are the sub-processors, and what notice do we get after a breach. Quote the section for each answer and say plainly where the documents don't settle it." |
 | Habit card: Diligence | "Read the terms once, write down the answers, link them in the policy" | — | — |
 
-> VERIFY: Team/Enterprise are not used for model training by default under commercial terms; current consumer training setting and retention periods (opt-in/out wording, 30-day vs longer retention); whether feedback (thumbs up/down) is kept separately.
-> VERIFY: which of SSO, SCIM, audit logs, custom retention and data-residency choices are Enterprise-only vs also on Team.
-> VERIFY: whether admins (Owners) can view members' chats or export them, and on which plan.
+> Checked Dec 2026: Team and Enterprise chats are not used for training (unless the org joins the Development Partner Program or someone sends feedback). Personal plans: each person chooses in privacy settings; data kept up to 5 years if on. Deleted chats leave back-end storage within 30 days. A thumbs up/down sends that whole chat to Anthropic, kept 5 years. Not found: the default of the personal setting, so the slide says "check your setting". Sources: privacy.claude.com/en/articles/7996885, /10023580, /10023548, /7996866
+> Checked Dec 2026: SSO on Team and Enterprise. SCIM, audit logs, custom retention (minimum 30 days), the Compliance API, role-based access and IP allowlisting are Enterprise only. Data residency isn't a claude.ai plan feature (only US-only inference on some Enterprise plans), so the slide says "ask your account team". Sources: claude.com/pricing, support.claude.com/en/articles/10440198
+> Checked Dec 2026: only the Primary Owner can export all of the organization's chats (Team and Enterprise). Owners can let members export their own. No source says admins can browse chats in the app, so the slide claims only the export. Slide note: "Your Primary Owner can export all chats, including yours." Sources: support.claude.com/en/articles/13346720, /9265372
 
 ## 3 · Admin settings that matter
 
 | Slide | What it shows | Interaction | Prompt to copy |
 |---|---|---|---|
 | Tour the admin console | Drawn org-settings screen with numbered hotspots: Members, Roles, Connectors, Sharing, Data and privacy, Billing | Click a number → highlight + what it controls | — |
-| Members and roles | Owner / Admin / Member; who can invite, remove, change settings | Click a role → its powers | — |
+| People and roles | User / Admin / Owner / Primary Owner; who can invite, remove, change settings | Click a role → its powers | — |
 | Connectors: on, off, or per team | Drive, email, calendar, custom connectors; org-wide switch vs user turns it on | Toggle a connector → which Lakeshore data becomes reachable | — |
 | Sharing and Artifacts | Who can share Projects, who can share Artifact links, whether links can leave the organization | Toggles; preview shows who a link from a rep could reach | — |
 | Lakeshore's settings, two ways | "Start small" vs "Regulated team" presets side by side | Toggle preset → every setting flips with a one-line reason | — |
 | Habit card: Describe | Sam creates team Projects (Purchasing, Customer service, Finance) with the rules in the instructions | — | "Write Project instructions for Lakeshore's customer-service team. Rules: never include another customer's prices or contact details in a reply; mark every customer-facing draft 'DRAFT – needs review'; ask before using any file not in this Project. Keep it under 150 words." |
 
-> VERIFY: exact names of roles (Owner / Admin / Member; Primary Owner) and where each setting sits in the current admin console.
-> VERIFY: whether admins can restrict Artifact link sharing or publishing to inside the organization, and on which plan.
-> VERIFY: org-level connector controls (allow-list, disable per connector, custom connectors) on Team vs Enterprise.
+> Checked Dec 2026: the roles are User, Admin, Owner and Primary Owner (one per organization), plus Custom roles on Enterprise. "Member" is not a role. Settings live under Organization settings (Connectors, Artifacts, Capabilities, Data and Privacy, Billing for Owners). Only Owners invite Admins and Owners, and only Owners see Billing. Sources: support.claude.com/en/articles/9267276, /13930458
+> Checked Dec 2026: yes, Team and Enterprise. In Organization settings → Artifacts an Owner can turn off public links, turn off invitations outside the organization, or turn Artifacts off. Outside invitations are on by default for Team and off for Enterprise. Enterprise roles can limit who publishes. Source: support.claude.com/en/articles/16994751
+> Checked Dec 2026: an Owner adds each connector in Organization settings → Connectors and sets each tool to Always allow, Needs approval or Blocked. File transfers stay off until turned on. Enterprise can set this per role. There is no separate "allow-list". Sources: support.claude.com/en/articles/11176164, /13930458
 
 ## 4 · Review by risk, and saying AI helped
 
@@ -106,7 +106,7 @@ Lakeshore Supply Co. is moving 40 staff in purchasing, customer service and fina
 | Fix the system, not the person | Blameless review: what made it easy (link sharing open outside the org, no review step) → setting changed, policy line added | Before/after of settings and policy | "From these notes on the incident, write a blameless review: timeline, what made the mistake easy, and up to three changes to settings or process. No names." |
 | Habit card: Diligence | "Every team knows the first-hour steps before they need them" | — | — |
 
-> VERIFY: whether unsharing an Artifact link revokes access immediately and whether the recipient could have copied it; whether admins see a log of shared links.
+> Checked Dec 2026: removing a person's access takes effect right away, and turning off outside sharing stops existing links. Copies people already made stay. There is no shared-link log: admins see a Published artifacts list, and Enterprise has the Compliance API. Not found: how fast a plain link unshare takes effect. Slide note: "Unsharing stops new access; copies already made stay." Sources: support.claude.com/en/articles/9547008, /16994751
 
 ## Wrap-up
 
@@ -121,7 +121,7 @@ Lakeshore Supply Co. is moving 40 staff in purchasing, customer service and fina
 
 - **AccountSwitch:** two app windows toggled personal/work, with an ownership side panel.
 - **DataClassBoard:** four columns; items animate into a column on click with a reason.
-- **PlanCompare:** three-column table with a plan toggle and per-cell VERIFY/"check your agreement" tags.
+- **PlanCompare:** three-column table with a plan toggle and per-cell "check your agreement" tags where a fact is plan-dependent.
 - **AdminConsole:** drawn org-settings window with hotspots and working toggles; presets flip all toggles.
 - **ReviewGrid:** output type × risk matrix with clickable cells.
 - **PolicyPage:** annotated one-page document with hover notes; doubles as the printable template.
@@ -130,7 +130,7 @@ Lakeshore Supply Co. is moving 40 staff in purchasing, customer service and fina
 
 ## Open questions for Alex
 
-1. Plan facts (training default, retention, roles, artifact-sharing controls, admin access to chats): check each VERIFY yourself, or should a session research current Anthropic docs and cite them?
+1. Plan facts were checked against Anthropic's help center on 2026-12-07 (see the "Checked Dec 2026" notes). Two remain unconfirmed: the default of the personal training setting, and how fast unsharing a link takes effect.
 2. Disclosure: recommend a default rule (always disclose to customers) or show options and let each team choose?
 3. Ship a downloadable policy template (Markdown/Word) alongside the slide, or slide only?
 4. Incident section: include a "your legal team decides" note only, or add a slide on privacy-law notice timelines (jurisdiction-specific)?

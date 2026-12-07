@@ -18,7 +18,7 @@ Drafts for Alex's review. Each follows `BRIEF.md` and builds on the Claude 101 s
 - **101 examples reused:** the Brightline agreement and Vendor renewal check Skill come back where natural (103, 201).
 
 ## Open decisions for Alex (the rest are in each file)
-1. **VERIFY flags (28 in total):** feature facts to check against Anthropic's current docs before building. A research pass can resolve them in one go.
+1. **Facts checked 2026-12-07:** all 26 flags were checked against Anthropic's help center and replaced with "Checked Dec 2026" notes and sources. Recheck before each build; these features change often.
 2. **Plan level:** assume Team or Enterprise features in 201–203? Sharing and admin controls differ.
-3. **Cowork in 201:** a full section, or 3 slides while it's a preview?
+3. **Cowork in 201:** out of preview and on by default for Team and Enterprise, so a full section is justified. Keep it?
 4. **Slide counts:** 201 has 42 slides (101 has 34). Trim the role tabs to 4?

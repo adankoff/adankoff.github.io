@@ -53,7 +53,7 @@ You own what an automation sends, even when you weren't watching it run. In this
 | When it runs, and where results land | Timeline: scheduled time, computer asleep, catch-up run, result file, notification | Step-through of one Monday | — |
 | Run now, pause, edit, history | Drawn run-history list: ran, skipped, needs attention | Click a run to see its output; first three runs flagged "check by hand" (Diligence) | — |
 
-> VERIFY: scheduled tasks in the Claude desktop app (where they live in the sidebar, whether they need the computer awake and the app open, catch-up behaviour, which plans have them). Slide note: "your admin may need to turn this on."
+> Checked Dec 2026: "Scheduled" in the left sidebar; paid plans; admins control Cowork access. Tasks run in the cloud, even with the laptop asleep or the app closed. Only a task tied to a local folder needs the computer awake and the app open. Catch-up for missed runs isn't documented for these tasks, so the course doesn't promise it. Source: support.claude.com/en/articles/13854387
 
 ## 3 · Reach the right files and mail
 
@@ -65,7 +65,7 @@ You own what an automation sends, even when you weren't watching it run. In this
 | Worked example: the Monday digest | Scheduled task + mail + drive: reads vendor mail, checks the PO file, saves a digest, writes a draft reply | Step-through, 5 steps, each showing what was read and written | — |
 | What it can't see | It uses your access: a folder you can't open, an expired connection, an attachment it can't read | Click each case to see how the run reports it | "If you can't open a file or mailbox you need, don't guess. List what you couldn't reach at the top of the result." |
 
-> VERIFY: which connectors can create drafts vs send (mail), and whether scheduled tasks can use connectors on every plan.
+> Checked Dec 2026: scheduled tasks use the same connectors as other Cowork tasks. A tool set to "Always ask", or one that needs org approval, pauses the run or is skipped. Gmail can send, so "draft, don't send" is an instruction in the Skill. Microsoft 365 sends only once an admin turns on write tools. Sources: support.claude.com/en/articles/13854387, /10166901, /12542951
 
 ## 4 · Multi-step workflows
 

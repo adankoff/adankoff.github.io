@@ -65,7 +65,7 @@ Role starter content (shown in tabs; all Lakeshore-flavoured):
 | From my Project to our Project | 101's personal Project beside the team Vendor desk: what changes (instructions for strangers, shared files, an owner, permissions) | Toggle Personal / Team on one drawn Project; the panels relabel | — |
 | Instructions written for a team | Before: "Keep it short, you know the vendors." After: who uses it, what it's for, sources to trust, answer format, cite the clause, hand-back rule ("contract changes or disputes → say so and name the ops lead") | Before/after toggle; colour-coded parts reuse 101's anatomy colours | Team instructions template |
 | What goes in the files, what stays out | Two columns. In: signed contracts, rate cards, vendor policy, a FAQ of past answers. Out: drafts, personal notes, pay or HR files, anything not everyone on the team may see | Drag-free: click a file to see why it's in or out | — |
-| Who can use it, who can change it | Drawn share dialog: team members, "can use" vs "can edit"; one named owner | Click each permission to see what that person can do | — |
+| Who can use it, who can change it | Drawn share dialog: team members, "Can view" vs "Can edit"; one named owner | Click each permission to see what that person can do | — |
 | Test it with a teammate's first questions | Five real questions a new buyer would ask; Claude's answers with the clause cited; one answer that should hand back ("Can we skip the Q3 price increase?") | Step through the five; the hand-back one is highlighted | Test-questions prompt |
 | Keep it current | Monthly owner routine: replace expired contracts, add new FAQ answers, re-run the five test questions; a "Changes" note file inside the Project | Timeline of one month | — |
 
@@ -73,7 +73,7 @@ Team instructions template: "This Project is for Lakeshore's operations team ans
 
 Test-questions prompt: "Act as a new buyer on this team. Ask me the 5 questions you'd most likely ask in your first week, then answer each from this Project's files with the clause cited. Mark any you couldn't answer from the files."
 
-> VERIFY: Project sharing and the "can use / can edit" permission names on Team and Enterprise plans; whether Projects are shareable on Pro. Slide note: "Sharing depends on your plan and admin settings."
+> Checked Dec 2026: the permissions are "Can view" and "Can edit". Project sharing is Team and Enterprise only (not Pro). Owners can turn sharing off; Enterprise can also share with groups. Slide note: "Share as Can view or Can edit. Your admin can turn sharing off." Source: support.claude.com/en/articles/9519189
 
 ## 3 · A Skill others will run
 
@@ -90,7 +90,7 @@ Ask-Claude-to-write-it prompt: "Turn this chat into a Skill a teammate can run w
 
 Test-case prompt: "Here are three test cases for the 'Late-delivery credit claim' Skill with the result I expect for each. Run the Skill on each one and show expected vs actual in a table. Flag every mismatch and suggest the smallest change to the Skill that fixes it."
 
-> VERIFY: how custom Skills are shared on Team/Enterprise (admin-provisioned org Skills vs each person uploading), plan requirements, and that code execution must be on. Slide note: "Your admin may need to turn Skills on and share this one."
+> Checked Dec 2026: Skills are on all plans and need code execution on. Upload in Customize → Skills; share with colleagues (view-only) or "Publish to org" if policy allows. On Team and Enterprise, Owners turn Skills on in Organization settings → Plugins & skills and can provision a Skill to everyone. Slide note: "Your admin may need to turn Skills on. Share it from Customize → Skills → Share." Sources: support.claude.com/en/articles/12512180, /13119606
 
 ## 4 · Shared Artifact tools
 
@@ -109,7 +109,7 @@ Tracker build prompt: "Build a vendor renewal tracker: vendor, contract end date
 
 Change prompt: "Replace the rate table with the one below, keep everything else the same, and change the footer to 'v3 · rates as of [date]'."
 
-> VERIFY: org-only sharing of Artifacts on Team/Enterprise, "customize/remix" naming, AI-powered Artifacts billing to each viewer's own usage, and whether shared Artifacts can store data between visits. Slide note: "What a shared link can reach depends on your admin settings."
+> Checked Dec 2026: on Team and Enterprise, Artifacts stay inside the organization unless an Owner allows outside sharing. There is no "Remix" or "Customize" button; invited people can duplicate an Artifact. AI-powered Artifacts use each viewer's own limits. Storage can be personal or shared (paid plans). Slide note: "Viewers use their own Claude limits. Check whether it uses shared storage before typing anything sensitive." Sources: support.claude.com/en/articles/9547008, /9487310, /16994751
 
 ## 5 · Cowork for multi-step work on files
 
@@ -126,7 +126,7 @@ Month-end Cowork prompt: "In this folder are November's Harbor Fleet invoices an
 
 Spot-check prompt: "Pick 3 rows from the sheet at random, including one exception, and show me the source invoice line and PO line for each so I can check them."
 
-> VERIFY: Cowork's current availability (research preview? which plans, macOS/Windows), folder-permission flow, approval prompts before destructive actions, and plugin availability by plan. Slide note: "Cowork may need to be turned on by your admin."
+> Checked Dec 2026: Cowork is out of preview. Paid plans, Claude Desktop on Mac and Windows (Linux beta). On by default for Team and Enterprise; Owners can turn it off. Claude works only in folders you connect and asks before permanently deleting files. Slide note: "On by default for Team and Enterprise; your admin can turn it off." Sources: support.claude.com/en/articles/13345190, /13455879
 
 ## 6 · Own it and roll it out
 
@@ -167,7 +167,7 @@ Review prompt: "Here are this month's problem notes and usage counts for our Pro
 ## Open questions for Alex
 
 1. Which plan should the course assume (Team or Enterprise)? Sharing for Projects, Skills and Artifacts differs; I've used "your admin may need to…" notes.
-2. Cowork: keep a full section given it may still be a research preview, or cut to 3 slides and merge into section 4?
+2. Cowork is out of preview (checked Dec 2026): keep the full section, or cut to 3 slides and merge into section 4?
 3. Role plugins (finance, sales, marketing…): mention them, or keep to features every plan has?
 4. Should 201 reuse 101's "Vendor renewal check" Skill, or keep the new "Late-delivery credit claim" so the examples don't repeat?
 5. Is 42 slides (~75 min) right, or trim section 1's role tabs to 4 roles?

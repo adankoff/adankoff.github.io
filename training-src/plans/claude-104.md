@@ -38,10 +38,10 @@ Every section works on one of these. The same delay message carries through sect
 | Why drafts sound generic | Same ask, no voice info vs Dana's voice: "I hope this finds you well…" vs her short, direct reply | Toggle between the two drafts | — |
 | Collect your samples | 3–5 of your own sent emails (varied: a yes, a no, an update); strip client names first | Drawn sent-folder; tick samples, a "remove names" pass highlights what to strip | — |
 | Ask Claude to write your style guide | Chat: samples in, one-page guide out (sentence length, greetings, sign-off, words you never use, how you say no) | Reply animates in; guide items colour-coded | "Here are 4 emails I wrote. Describe my writing style as a short style guide another writer could follow: greetings and sign-offs, sentence length, how direct I am, how I say no, words and phrases I use and ones I never use. Bullets only. Don't copy any client details." |
-| Where to keep it | Three homes: profile instructions (every chat) · a Style (pick per message) · a Project (one kind of work, e.g. "Customer replies") | Click each home; drawn mock of where it lives and what it affects | — |
+| Where to keep it | Three homes: profile instructions (every chat) · a Skill built from your samples (Styles are moving to Skills) · a Project (one kind of work, e.g. "Customer replies") | Click each home; drawn mock of where it lives and what it affects | — |
 | Same ask, with your guide | Prompt shrinks; reply now sounds like Dana | Before/after toggle | "Reply to Brightline about the one-week delay. Use my style guide." |
 
-> VERIFY: Styles (custom style from writing samples) name, location in the app, and plan availability.
+> Checked Dec 2026: Anthropic is moving Styles to Skills: custom styles become Skills under Customize → Skills, and the Styles menu goes away. So the course keeps the guide in instructions, a Project or a Skill, never a Style. Source: support.claude.com/en/articles/10181068 (now offline), /12512176
 
 ## 2 · Tone and length
 
@@ -63,7 +63,7 @@ Every section works on one of these. The same delay message carries through sect
 | The hard reply: saying no | Northgate discount: no, plus what Dana can offer; three drafts from firm to soft | Firmness slider | "Draft a reply to Northgate declining the 5% discount. I can offer net-45 terms instead. Firm but friendly; no promises beyond net-45." |
 | The send check | Five checks on the Brightline draft: facts · numbers & dates · names & recipients · promises · tone. Ties to 101's Risk/Review | Click each check; matching words highlight in the draft; one deliberate error (wrong PO) to find | "Before I send this: list every fact, date, number and commitment in it so I can check each one." |
 
-> VERIFY: whether the Gmail / Microsoft 365 connectors can create drafts or only read, and which plans include them. The course never shows Claude sending mail.
+> Checked Dec 2026: Gmail can draft and also send, reply and forward (Claude asks first by default). Microsoft 365 is read-only unless an admin turns on write tools. Both on all plans; on Team and Enterprise the Owner enables them. The course still never shows Claude sending. Sources: support.claude.com/en/articles/10166901, /12542951
 
 ## 4 · Meeting notes to decisions and actions
 
