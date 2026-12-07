@@ -579,19 +579,15 @@
       letter-spacing: 0.02em;
     }
 
-    /* ===== Situations + path ===== */
-    .t-work { background: var(--t-cream-2); border-top: 1px solid var(--t-border); border-bottom: 1px solid var(--t-border); }
-    .t-work .t-archive__grid { grid-template-columns: repeat(2, 1fr); }
-    .t-work .t-archive__card h3 { font-size: 1.35rem; }
-    .t-fam__go { display: inline-block; text-decoration: none; opacity: 0.9; color: var(--t-orange-2); }
-    .t-fam__go:hover { text-decoration: underline; }
+    /* ===== Path band ===== */
+    .t-path { background: var(--t-cream-2); border-top: 1px solid var(--t-border); border-bottom: 1px solid var(--t-border); }
     .t-path .t-teach__grid { grid-template-columns: repeat(4, 1fr); }
-    .t-path h2 { margin-bottom: 1rem; }
+    .t-path h2 { margin-bottom: 1rem; font-weight: 700; }
     .t-path__intro { max-width: 60ch; color: var(--t-ink-warm); margin-bottom: 2.5rem; font-size: 1.05rem; }
-    .t-path__step { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--t-orange-2); margin-bottom: 0.6rem; }
     .t-path .t-teach__card h3 { font-size: 1.3rem; }
+    .t-path + .t-offer { border-top: 0; }
     @media (max-width: 1100px) { .t-path .t-teach__grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 840px) { .t-work .t-archive__grid, .t-path .t-teach__grid { grid-template-columns: 1fr; } }
+    @media (max-width: 840px) { .t-path .t-teach__grid { grid-template-columns: 1fr; } }
 
     /* Footer now uses style.css */
 
