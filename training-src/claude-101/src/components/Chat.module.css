@@ -1,0 +1,59 @@
+.thread {
+  border: 1px solid var(--line);
+  border-radius: var(--r-modal);
+  background: var(--key);
+  box-shadow: var(--card-shadow);
+  overflow: hidden;
+}
+.threadTitle {
+  padding: var(--s-3) var(--s-4);
+  border-bottom: 1px solid var(--line);
+  font-size: var(--fs-14);
+  font-weight: 600;
+  background: var(--surface);
+}
+.messages { display: flex; flex-direction: column; gap: var(--s-4); padding: var(--s-4); }
+.youRow { display: flex; flex-direction: column; align-items: flex-end; gap: var(--s-2); }
+.you {
+  max-width: 88%;
+  padding: var(--s-3) var(--s-4);
+  border-radius: 16px 16px 4px 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  font-size: 15px;
+  white-space: pre-wrap;
+}
+.file {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--key);
+  font-size: var(--fs-12);
+  color: var(--ink-muted);
+}
+.claudeRow { display: grid; grid-template-columns: 20px 1fr; gap: var(--s-3); align-items: start; }
+.claudeMark { margin-top: 2px; }
+.claude { font-size: 14px; line-height: 1.55; min-width: 0; }
+.claude p { margin: 0 0 var(--s-2); }
+.claude p:last-child { margin-bottom: 0; }
+.typing { display: inline-flex; gap: 4px; padding: 6px 0; }
+.typing span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ink-muted);
+  animation: blink 1s infinite ease-in-out;
+}
+.typing span:nth-child(2) { animation-delay: 0.15s; }
+.typing span:nth-child(3) { animation-delay: 0.3s; }
+@keyframes blink {
+  0%, 80%, 100% { opacity: 0.25; }
+  40% { opacity: 1; }
+}
+.table { width: 100%; border-collapse: collapse; font-size: 13px; margin: var(--s-2) 0; }
+.table th { text-align: left; font-weight: 600; padding: 6px 8px; border-bottom: 1.5px solid var(--line); background: var(--surface); }
+.table td { padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.table tr[data-flag] td { background: color-mix(in srgb, var(--accent) 12%, transparent); }

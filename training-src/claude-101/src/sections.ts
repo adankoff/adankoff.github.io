@@ -1,6 +1,7 @@
 import type { SectionDef } from "./deck";
 import { Welcome, Words } from "./slides/Start";
 import { Tour, PlusButton, Models, SetUp, Usage, WhereCheck } from "./slides/Desktop";
+import { TwoPrompts, Anatomy, Missing, Steer, Documents, Checks, YourTurn } from "./slides/Prompts";
 import { makeComing } from "./slides/Coming";
 
 export const SECTIONS: SectionDef[] = [
@@ -33,21 +34,14 @@ export const SECTIONS: SectionDef[] = [
     num: "2",
     title: "Good prompts, bad prompts",
     blurb: "What separates a vague request from one that gets a usable answer.",
-    soon: true,
     slides: [
-      {
-        id: "soon",
-        title: "Coming soon",
-        Component: makeComing([
-          "Same request, two prompts",
-          "Anatomy: context, task, sources, output, checks",
-          "Spot what's missing",
-          "Steer an answer that isn't right yet",
-          "Working with documents",
-          "The four checks",
-          "Your turn: rewrite a weak prompt",
-        ]),
-      },
+      { id: "two", title: "Same file, two prompts", Component: TwoPrompts },
+      { id: "anatomy", title: "Anatomy of a strong prompt", Component: Anatomy },
+      { id: "missing", title: "Spot what's missing", Component: Missing },
+      { id: "steer", title: "Steer the answer", Component: Steer },
+      { id: "documents", title: "Working with documents", Component: Documents },
+      { id: "checks", title: "The four checks", Component: Checks },
+      { id: "rewrite", title: "Your turn: rewrite a prompt", Component: YourTurn },
     ],
   },
   {

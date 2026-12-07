@@ -136,8 +136,12 @@ button.region:hover { background: var(--app-hover); }
   font-weight: 500;
   box-shadow: 0 0 0 2px var(--app-bg);
   z-index: 3;
-  pointer-events: none;
+  cursor: inherit;
 }
+/* Clicks on a bubble reach its region's button; a wider invisible ring makes small bubbles easy to hit. */
+.badge::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; }
+button.region:hover .badge { transform: scale(1.12); }
+.badge { transition: transform var(--dur-hover) var(--ease); }
 
 .nav {
   display: flex;
