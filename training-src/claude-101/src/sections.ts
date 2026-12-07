@@ -4,6 +4,7 @@ import { Tour, PlusButton, Models, SetUp, Usage } from "./slides/Desktop";
 import { TwoPrompts, Anatomy, Missing, Steer, Documents, Checks, YourTurn } from "./slides/Prompts";
 import { Holds, Build, InOut, Loop, Library } from "./slides/Projects";
 import { WhatSkill, WorthIt, MakeSkill, SkillAnatomy, RunCheck, Sort } from "./slides/Skills";
+import { WhatArtifact, FromPrompt, Gallery, ChangeIt, Sharing } from "./slides/Artifacts";
 import { makeComing } from "./slides/Coming";
 
 export const SECTIONS: SectionDef[] = [
@@ -77,8 +78,13 @@ export const SECTIONS: SectionDef[] = [
     num: "5",
     title: "Artifacts",
     blurb: "Ask for a document, dashboard or small app, and change it by asking.",
-    soon: true,
-    slides: [{ id: "soon", title: "Coming soon", Component: makeComing(["What an Artifact is", "From prompt to Artifact", "What you can make", "Change it by asking", "Sharing safely"]) }],
+    slides: [
+      { id: "what", title: "What an Artifact is", Component: WhatArtifact },
+      { id: "build", title: "From prompt to Artifact", Component: FromPrompt },
+      { id: "kinds", title: "What you can make", Component: Gallery },
+      { id: "change", title: "Change it by asking", Component: ChangeIt },
+      { id: "share", title: "Where they live, sharing safely", Component: Sharing },
+    ],
   },
   {
     id: "wrap",
