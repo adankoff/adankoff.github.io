@@ -153,10 +153,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://alex.dankoff.ca/demos-mcp.html"/>
   </url>
   <url>
-    <loc>https://alex.dankoff.ca/tools/</loc>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://alex.dankoff.ca/tools/shortcuts/</loc>
     <priority>0.6</priority>
   </url>

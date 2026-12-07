@@ -5,15 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
   <meta name="googlebot" content="noindex, nofollow">
-  <title>Alex Dankoff | AI workflows built in an hour | Montreal</title>
-  <meta name="description" content="One-hour working sessions that automate a real workflow and save your team hours every week. Hands-on implementation, not slide decks. Montreal-based, on-site in Montreal, Ottawa, and Toronto.">
+  <title>Alex Dankoff | AI training and workflows for teams | Montreal</title>
+  <meta name="description" content="Your team hands research, summaries and first drafts to Copilot or Claude, on your own documents, and keeps the judgment and the final say. Hands-on training and shared workflows, in French or English.">
   <link rel="canonical" href="https://alex.dankoff.ca/">
   <link rel="alternate" hreflang="en" href="https://alex.dankoff.ca/">
   <link rel="alternate" hreflang="fr" href="https://alex.dankoff.ca/fr/">
   <link rel="alternate" hreflang="x-default" href="https://alex.dankoff.ca/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Alex Dankoff | AI workflows built in an hour | Montreal">
-  <meta property="og:description" content="One-hour working sessions that automate a real workflow and save your team hours every week. Hands-on implementation, not slide decks.">
+  <meta property="og:title" content="Alex Dankoff | AI training and workflows for teams | Montreal">
+  <meta property="og:description" content="Your team hands research, summaries and first drafts to Copilot or Claude, on your own documents, and keeps the judgment and the final say. Hands-on training and shared workflows, in French or English.">
   <meta property="og:url" content="https://alex.dankoff.ca/">
   <meta property="og:site_name" content="Alex Dankoff">
   <meta property="og:locale" content="en_CA">
@@ -21,23 +21,37 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Alex Dankoff | AI workflows built in an hour">
-  <meta name="twitter:description" content="One-hour working sessions that automate a real workflow and save your team hours every week. Hands-on implementation, not slide decks.">
+  <meta name="twitter:title" content="Alex Dankoff | AI training and workflows for teams | Montreal">
+  <meta name="twitter:description" content="Your team hands research, summaries and first drafts to Copilot or Claude, on your own documents, and keeps the judgment and the final say. Hands-on training and shared workflows, in French or English.">
   <meta name="twitter:image" content="https://alex.dankoff.ca/og-image.png">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="css/style.css">
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Alex Dankoff",
-    "url": "https://alex.dankoff.ca",
-    "jobTitle": "AI Consultant, Trainer & Builder",
-    "description": "Teaches teams and organizations of every size how to use AI. Based in Montreal.",
-    "knowsAbout": ["AI training", "AI consulting", "AI workflows", "engineering leadership"],
-    "address": { "@type": "PostalAddress", "addressLocality": "Montreal", "addressRegion": "QC", "addressCountry": "CA" },
-    "sameAs": ["https://www.linkedin.com/in/alexdankoff/"]
-  }
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Alex Dankoff",
+  "url": "https://alex.dankoff.ca",
+  "jobTitle": "AI Trainer and Builder",
+  "description": "Helps non-technical teams put AI to work on their real tasks: adoption, discovery and shared AI systems, in French or English. Based in Montreal.",
+  "knowsAbout": [
+    "AI training",
+    "AI discovery",
+    "Claude",
+    "Microsoft 365 Copilot",
+    "AI workflows",
+    "engineering leadership"
+  ],
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Montreal",
+    "addressRegion": "QC",
+    "addressCountry": "CA"
+  },
+  "sameAs": [
+    "https://www.linkedin.com/in/alexdankoff/"
+  ]
+}
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Caveat:wght@400;600&display=swap" rel="stylesheet">
@@ -565,6 +579,16 @@
       letter-spacing: 0.02em;
     }
 
+    /* ===== Path band ===== */
+    .t-path { background: var(--t-cream-2); border-top: 1px solid var(--t-border); border-bottom: 1px solid var(--t-border); }
+    .t-path .t-teach__grid { grid-template-columns: repeat(4, 1fr); }
+    .t-path h2 { margin-bottom: 1rem; font-weight: 700; }
+    .t-path__intro { max-width: 60ch; color: var(--t-ink-warm); margin-bottom: 2.5rem; font-size: 1.05rem; }
+    .t-path .t-teach__card h3 { font-size: 1.3rem; }
+    .t-path + .t-offer { border-top: 0; }
+    @media (max-width: 1100px) { .t-path .t-teach__grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 840px) { .t-path .t-teach__grid { grid-template-columns: 1fr; } }
+
     /* Footer now uses style.css */
 
     @media (max-width: 1100px) and (min-width: 841px) {
@@ -599,7 +623,6 @@
         <a href="services.html" class="nav__link">Services</a>
         <a href="workshops.html" class="nav__link">Workshops</a>
         <a href="demos.html" class="nav__link">Demos</a>
-        <a href="tools/" class="nav__link">Tools</a>
         <a href="verticals/" class="nav__link">Verticals</a>
         <a href="fr/" class="nav__link nav__lang" hreflang="fr" aria-label="Français">FR</a>
         <a href="contact.html" class="nav__cta">Get in touch</a>
@@ -611,11 +634,20 @@
   <section class="t-hero">
     <div class="container t-hero__grid">
       <div>
-        <h1>The best AI person on your team already works there.</h1>
-        <p class="t-hero__sub">They know the job better than any software vendor. I teach them to automate the parts they do by hand, using your own workflows.</p>
+        <!-- Hero alternatives (swap h1 and sub to use one):
+          2. h1: Do a week&rsquo;s work by Tuesday.
+             sub: same as current
+          3. h1: Grow the work, not the headcount.
+             sub: Your team takes on far more without new hires. AI does the reading, drafting and chasing, and your people decide what goes out.
+          4. h1: Same people. Far more done.
+             sub: Training and shared systems in the AI tools your team uses, built on your files, so the gain lasts after I leave.
+          Previous: The best AI person on your team already works there.
+        -->
+        <h1>What took your team a day now takes an hour.</h1>
+        <p class="t-hero__sub">Get work done faster by handing the repetitive tasks to AI, so your people spend their time on the expertise you hired them for.</p>
         <div class="t-hero__cta">
           <a href="https://calendly.com/alex-dankoff/screening-call" class="t-btn t-btn--primary">Book a call</a>
-          <a href="#how-it-works" class="t-btn t-btn--ghost">See how it works</a>
+          <a href="#path" class="t-btn t-btn--ghost">How it works</a>
         </div>
       </div>
       <div class="t-hero__photo">
@@ -624,70 +656,81 @@
     </div>
   </section>
 
-  <!-- Working session offer -->
-  <section class="t-offer" id="how-it-works">
+  <!-- The path: learn, find, build, own -->
+  <section class="t-teach t-path" id="path">
+    <div class="container">
+      <h2 data-animate="fade-up">Learn, find, build, own.</h2>
+      <p class="t-path__intro">Start at the step that matches where you are. Each one is scoped and quoted on its own, and you can stop after any of them. A team that starts with training can come back for a build.</p>
+      <div class="t-teach__grid">
+        <div class="t-teach__card" id="learn" data-animate="fade-up" style="--anim-delay:0.00s">
+          <div class="t-teach__num">01</div>
+          <h3>Learn by doing the real work</h3>
+          <p>Hands-on sessions in Claude, Microsoft 365 Copilot or ChatGPT, on your own documents, with a short set of actions for each role. The goal is a team that still uses it a month later.</p>
+          <a href="workshops.html" class="t-teach__link">See training &rarr;</a>
+        </div>
+        <div class="t-teach__card" id="find" data-animate="fade-up" style="--anim-delay:0.08s">
+          <div class="t-teach__num">02</div>
+          <h3>Find where AI pays off</h3>
+          <p>I map how a department works today and score every idea by time saved, effort and risk. Leadership gets an order to go in.</p>
+          <a href="services.html#discovery" class="t-teach__link">See discovery &rarr;</a>
+        </div>
+        <div class="t-teach__card" id="build" data-animate="fade-up" style="--anim-delay:0.16s">
+          <div class="t-teach__num">03</div>
+          <h3>Build one shared system</h3>
+          <p>Personal prompts become shared workflows connected to your email, calendar, CRM and files. They run on a schedule or when something arrives, and a person approves anything before it goes out.</p>
+          <a href="services.html#build" class="t-teach__link">See builds &rarr;</a>
+        </div>
+        <div class="t-teach__card" id="own" data-animate="fade-up" style="--anim-delay:0.24s">
+          <div class="t-teach__num">04</div>
+          <h3>Own it after I leave</h3>
+          <p>Each engagement ends with a guide per workflow and training hours. I plan the handover from the first week, so keeping things running doesn&rsquo;t depend on me.</p>
+          <a href="services.html#own" class="t-teach__link">See handover &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Worries, answered -->
+  <section class="t-offer" id="questions">
     <div class="t-offer__inner" data-animate="fade-up">
-      <div class="t-offer__label">How it works</div>
-      <h2>One hour. One workflow. Results you keep.</h2>
+      <h2>The questions I hear first.</h2>
       <div class="t-offer__steps">
-        <div class="t-offer__step" data-animate="fade-up" style="--anim-delay:0s">
-          <div class="t-offer__num">01 &middot; Bring the pain</div>
-          <h3>Tell me what&rsquo;s slow</h3>
-          <p>A weekly report. Candidate screening. Contract summaries. Content briefs. Anything eating hours every week. I come prepared.</p>
+        <div class="t-offer__step" data-animate="fade-up" style="--anim-delay:0.0s">
+          <h3>Your documents stay in your accounts</h3>
+          <p>I work inside the tools and accounts you already control, and I sign an NDA before I see anything.</p>
         </div>
         <div class="t-offer__step" data-animate="fade-up" style="--anim-delay:0.1s">
-          <div class="t-offer__num">02 &middot; Build together</div>
-          <h3>We wire it live</h3>
-          <p>Sixty minutes, screen-share or in your office in Montreal, Ottawa, or Toronto (pricing on request). I pick the tool, write the prompts, build the automation. You watch, ask, and leave with a working system you own.</p>
+          <h3>A person sends everything</h3>
+          <p>Every workflow stops at a draft. Someone on your team checks it and decides whether it goes out.</p>
         </div>
         <div class="t-offer__step" data-animate="fade-up" style="--anim-delay:0.2s">
-          <div class="t-offer__num">03 &middot; Yours to keep</div>
-          <h3>A working system you own</h3>
-          <p>You leave the session with the automation built, tested, and running on tools you already use. No license fee, no lock-in. Just a system that saves your team time every week from now on.</p>
+          <h3>Your people keep the client work</h3>
+          <p>AI does the first pass on research and drafts. Your people still talk to the clients and sign off on the work.</p>
+        </div>
+        <div class="t-offer__step" data-animate="fade-up" style="--anim-delay:0.0s">
+          <h3>It runs in the tool your team uses</h3>
+          <p>We work in Copilot, Claude or ChatGPT, whichever your team uses, so nobody learns another login.</p>
+        </div>
+        <div class="t-offer__step" data-animate="fade-up" style="--anim-delay:0.1s">
+          <h3>French or English</h3>
+          <p>Everything I deliver works in French or English, including Qu&eacute;bec French.</p>
+        </div>
+        <div class="t-offer__step" data-animate="fade-up" style="--anim-delay:0.2s">
+          <h3>Your team can run it alone</h3>
+          <p>Your team changes a workflow by editing plain-language instructions. Support after handover is optional.</p>
         </div>
       </div>
       <div class="t-offer__cta" data-animate="fade-up" style="--anim-delay:0.3s">
-        <span class="t-offer__guarantee">Built live &middot; Yours to keep</span>
         <a href="https://calendly.com/alex-dankoff/screening-call" class="t-btn t-btn--primary">Book a call</a>
       </div>
     </div>
   </section>
 
-
-
-  <!-- How I teach (editorial numerals, no photo repeats) -->
-  <section class="t-teach">
-    <div class="container">
-      <h2 data-animate="fade-up">Three ways to work together</h2>
-      <div class="t-teach__grid">
-        <div class="t-teach__card" data-animate="fade-up" style="--anim-delay:0s">
-          <div class="t-teach__num">01</div>
-          <h3>The working session</h3>
-          <p>One hour, screen-share or on-site in Montreal, Ottawa, or Toronto. We automate one of your real workflows together. You leave with a working system that saves your team time every week.</p>
-          <a href="https://calendly.com/alex-dankoff/screening-call" class="t-teach__link">Book a call</a>
-        </div>
-        <div class="t-teach__card" data-animate="fade-up" style="--anim-delay:0.08s">
-          <div class="t-teach__num">02</div>
-          <h3>Private workshops</h3>
-          <p>Half-day to two-day sessions built around your team&rsquo;s actual work: documents, spreadsheets, processes. In Montreal, Ottawa, Toronto, or remote.</p>
-          <a href="workshops.html" class="t-teach__link">See workshops &rarr;</a>
-        </div>
-        <div class="t-teach__card" data-animate="fade-up" style="--anim-delay:0.16s">
-          <div class="t-teach__num">03</div>
-          <h3>Consulting &amp; Orchestra Toolkit</h3>
-          <p>Hands-on design, build, and deployment, led personally by me. Powered by the Orchestra Toolkit I use to run my own practice.</p>
-          <a href="services.html" class="t-teach__link">See engagements &rarr;</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-
   <!-- Closing -->
   <section class="t-closing">
     <div class="container container--narrow" data-animate="scale-in">
-      <h2>Not sure where to start? Bring me one workflow.</h2>
-      <p class="t-closing__sub">A free 30-minute call. We&rsquo;ll find the one worth automating first.</p>
+      <h2>Tell me what your team still does by hand.</h2>
+      <p class="t-closing__sub">A free 30-minute call, in French or English. You leave with a first idea of the scope.</p>
       <a href="https://calendly.com/alex-dankoff/screening-call" class="t-btn t-btn--primary">Book a call</a>
     </div>
   </section>
@@ -698,7 +741,7 @@
       <div class="footer__grid">
         <div>
           <div class="footer__brand">Alex <span>Dankoff</span></div>
-          <p class="footer__desc">Helping teams and organizations of every size save real time and money with AI. Private workshops, consulting, and the Orchestra Toolkit. Montreal-based, remote across Canada, on-site in Montreal, Ottawa, and Toronto.</p>
+          <p class="footer__desc">Hands-on AI training, discovery and builds inside the tools your team already uses. French or English. Montreal-based, remote across Canada, on-site in Montreal, Ottawa and Toronto.</p>
         </div>
         <div>
           <div class="footer__heading">Site</div>
@@ -713,7 +756,6 @@
             <li><a href="services.html">Consulting</a></li>
             <li><a href="workshops.html">Workshops</a></li>
             <li><a href="demos.html">Demos</a></li>
-            <li><a href="tools/">Tools</a></li>
           </ul>
         </div>
         <div>
