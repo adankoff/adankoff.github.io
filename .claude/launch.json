@@ -4,8 +4,21 @@
     {
       "name": "claude-101",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["--prefix", "training-src/claude-101", "run", "dev"],
+      "runtimeArgs": [
+        "--prefix",
+        "training-src/claude-101",
+        "run",
+        "dev"
+      ],
       "port": 5190
+    },
+    {
+      "name": "next-courses",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "training-src/plans/review/server.mjs"
+      ],
+      "port": 5191
     }
   ]
 }
