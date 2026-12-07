@@ -50,9 +50,7 @@ export function Holds() {
   return (
     <div>
       <Head
-        kicker="Prompts in a Project"
         title="A Project is a home for work you repeat"
-        lede="Three things live inside it. Click each one."
       />
       <div className={u.split}>
         <div className={j.box} role="group" aria-label="Drawing of a Project">
@@ -122,7 +120,7 @@ export function Build() {
   const [step, setStep] = useState(0);
   return (
     <div>
-      <Head kicker="Prompts in a Project" title="Build one in four steps" lede="Step through the drawing. Each step fills in more of the Project." live />
+      <Head title="Build one in four steps" live />
       <div className={u.split}>
         <div className={j.page} role="group" aria-label="Drawing of the Project page">
           <div className={j.pageMain}>
@@ -197,7 +195,6 @@ export function Build() {
           )}
         </div>
       </div>
-      <p className={u.disclaimer}>A drawing. The Project page in your version of Claude may be laid out differently.</p>
     </div>
   );
 }
@@ -213,9 +210,7 @@ export function InOut() {
   return (
     <div>
       <Head
-        kicker="Prompts in a Project"
         title="Same task, a much shorter prompt"
-        lede="The weekly status report, asked for twice. Inside the Project, the instructions and files supply four of the five parts."
       />
       <div className={j.toggle} role="group" aria-label="Where you ask">
         <button type="button" aria-pressed={!inProject} onClick={() => setIn(false)}>
@@ -324,7 +319,7 @@ export function Loop() {
   const [n, setN] = useState(0);
   return (
     <div>
-      <Head kicker="Prompts in a Project" title="Bigger tasks: plan, question, build" lede="For anything longer than an email, don't ask for the finished thing first. Three short messages beat one long one." />
+      <Head title="Bigger tasks: plan, question, build" />
       <div className={j.loopNav}>
         {LOOP.map((l, i) => (
           <button key={l.id} type="button" className={j.loopStep} aria-pressed={n === i} data-done={i < n || undefined} onClick={() => setN(i)}>
@@ -387,7 +382,7 @@ export function Library() {
   const items = LIBRARY.filter((x) => kind === "All" || x.kind === kind);
   return (
     <div>
-      <Head kicker="Prompts in a Project" title="Prompts to keep" lede="Copy these into your own Projects. Replace anything in [brackets]." live />
+      <Head title="Prompts to keep" live />
       <div className={u.chips} role="group" aria-label="Filter prompts" style={{ marginBottom: "var(--s-6)" }}>
         {KINDS.map((k) => (
           <button key={k} type="button" className={u.chip} aria-pressed={kind === k} onClick={() => setKind(k)}>

@@ -1,5 +1,5 @@
-.hero { position: relative; max-width: 760px; padding: var(--s-6) 0 var(--s-8); }
-.heroMark { margin-bottom: var(--s-4); }
+.hero { position: relative; max-width: 760px; padding: var(--s-4) 0 var(--s-8); }
+.heroMark { margin-bottom: var(--s-3); }
 .heroTitle { font-size: clamp(44px, 7vw, 76px); line-height: 1; }
 .heroSub {
   display: block;

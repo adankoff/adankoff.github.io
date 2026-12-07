@@ -2,18 +2,12 @@ import { useState, type ReactNode } from "react";
 import { Icon } from "./Icon";
 import k from "./Kit.module.css";
 
-/** Slide heading block: kicker, Fraunces title, short lede. */
-export function Head({ kicker, title, lede, live }: { kicker?: string; title: ReactNode; lede?: ReactNode; live?: boolean }) {
+/** Slide heading: the title only, with an optional "Try it in Claude" tag. */
+export function Head({ title, live }: { title: ReactNode; live?: boolean }) {
   return (
     <header className={k.head}>
-      {(kicker || live) && (
-        <div className={k.kickRow}>
-          {kicker && <span className={k.kicker}>{kicker}</span>}
-          {live && <span className={k.pill}>Try it in Claude</span>}
-        </div>
-      )}
       <h1 className={k.title}>{title}</h1>
-      {lede && <p className={k.lede}>{lede}</p>}
+      {live && <span className={k.pill}>Try it in Claude</span>}
     </header>
   );
 }

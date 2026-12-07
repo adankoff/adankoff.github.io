@@ -31,7 +31,7 @@ export function Tour() {
   const item = TOUR[i];
   return (
     <div>
-      <Head kicker="Find your way around" title="Tour the window" lede="Click a number on the drawing, or an item in the list, to see what it does." />
+      <Head title="Tour the window" />
       <div className={u.split}>
         <div>
           <AppWindow numbers={numbers} active={item.region} onRegion={(r) => setI(TOUR.findIndex((t) => t.region === r))} />
@@ -90,11 +90,10 @@ export function PlusButton() {
   const info = PLUS_INFO[pick];
   return (
     <div>
-      <Head kicker="Find your way around" title="The + button: files, connectors and tools" lede="This menu decides what Claude can use in this chat. Click each item." />
+      <Head title="The + button: files, connectors and tools" />
       <div className={u.split}>
         <div>
           <AppWindow menu="plus" menuActive={pick} onMenuItem={setPick} active="plus" />
-          <p className={u.disclaimer}>{DISCLAIMER}</p>
         </div>
         <div className={u.stack}>
           <div className={u.chips} role="group" aria-label="Menu items">
@@ -146,14 +145,11 @@ export function Models() {
   return (
     <div>
       <Head
-        kicker="Find your way around"
         title="Pick a model, or leave the default"
-        lede="The default handles most work. Go lighter for quick jobs and stronger for hard ones. Model names change; the one-line descriptions tell you what each is for."
       />
       <div className={u.split}>
         <div>
           <AppWindow menu="model" menuActive={model} onMenuItem={setModel} active="model" />
-          <p className={u.disclaimer}>{DISCLAIMER}</p>
         </div>
         <div className={u.stack}>
           {model === "effort" ? (
@@ -252,9 +248,7 @@ export function SetUp() {
   return (
     <div>
       <Head
-        kicker="Make Claude yours"
         title="Set Claude up once: instructions and memory"
-        lede="A few sentences in Settings → Your Claude, and every chat starts knowing who you are. Build some below."
         live
       />
       <div className={u.split}>
@@ -290,7 +284,6 @@ export function SetUp() {
               </div>
             </div>
           </div>
-          <p className={u.disclaimer}>{DISCLAIMER}</p>
         </div>
 
         <div className={u.stack}>
@@ -378,9 +371,7 @@ export function Usage() {
   return (
     <div>
       <Head
-        kicker="Make Claude yours"
         title="Five habits that save your usage"
-        lede="Usage is measured by how much text Claude reads and writes. Settings → Usage shows where you stand. Click a habit to see why it helps."
       />
       <ul className={d.habits}>
         {HABITS.map((h, n) => (
@@ -449,11 +440,10 @@ export function WhereCheck() {
 
   return (
     <div>
-      <Head kicker="Check yourself" title="Where would you click?" lede="Click the spot on the drawing. First-try answers count toward your score." />
+      <Head title="Where would you click?" />
       <div className={u.split}>
         <div>
           <AppWindow onRegion={click} mark={mark} label="Drawing of the Claude desktop app: click the right spot" />
-          <p className={u.disclaimer}>{DISCLAIMER}</p>
         </div>
         <div className={u.stack}>
           {done ? (

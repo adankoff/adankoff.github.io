@@ -3,6 +3,7 @@ import { Welcome, Words } from "./slides/Start";
 import { Tour, PlusButton, Models, SetUp, Usage, WhereCheck } from "./slides/Desktop";
 import { TwoPrompts, Anatomy, Missing, Steer, Documents, Checks, YourTurn } from "./slides/Prompts";
 import { Holds, Build, InOut, Loop, Library } from "./slides/Projects";
+import { WhatSkill, WorthIt, MakeSkill, SkillAnatomy, RunCheck, Sort } from "./slides/Skills";
 import { makeComing } from "./slides/Coming";
 
 export const SECTIONS: SectionDef[] = [
@@ -63,8 +64,14 @@ export const SECTIONS: SectionDef[] = [
     num: "4",
     title: "From prompt to Skill",
     blurb: "Turn the chat that worked into a playbook anyone can run.",
-    soon: true,
-    slides: [{ id: "soon", title: "Coming soon", Component: makeComing(["What a Skill is", "When it's worth one", "Turn a chat into a Skill", "Anatomy of a good Skill", "Prompt, Project or Skill?"]) }],
+    slides: [
+      { id: "what", title: "A saved playbook", Component: WhatSkill },
+      { id: "worth", title: "When it's worth one", Component: WorthIt },
+      { id: "make", title: "Turn a chat into a Skill", Component: MakeSkill },
+      { id: "anatomy", title: "Anatomy of a good Skill", Component: SkillAnatomy },
+      { id: "run", title: "Run it, then check it", Component: RunCheck },
+      { id: "sort", title: "Prompt, Project or Skill?", Component: Sort },
+    ],
   },
   {
     id: "artifacts",

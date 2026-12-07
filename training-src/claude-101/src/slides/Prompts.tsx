@@ -66,9 +66,7 @@ export function TwoPrompts() {
   return (
     <div>
       <Head
-        kicker="Good prompts, bad prompts"
         title="Same file, same model, two prompts"
-        lede="Both chats attach the same vendor contract. The only difference is what was typed."
       />
       <div className={p.versus}>
         <div>
@@ -143,9 +141,7 @@ export function Anatomy() {
   return (
     <div>
       <Head
-        kicker="Good prompts, bad prompts"
         title="Anatomy of a strong prompt"
-        lede="Five parts. Switch any of them off and watch what happens to the answer."
       />
       <div className={p.anatomy}>
         <div className={u.stack}>
@@ -289,7 +285,7 @@ export function Missing() {
   const right = MISSING.filter((m, i) => answers[i] === m.answer).length;
   return (
     <div>
-      <Head kicker="Check yourself" title="Spot what's missing" lede="Each prompt is good except for one part. Which one?" />
+      <Head title="Spot what's missing" />
       <div className={p.missing}>
         {MISSING.map((m, i) => {
           const a = answers[i];
@@ -363,7 +359,7 @@ export function Steer() {
   const f = FOLLOWUPS.find((x) => x.id === pick);
   return (
     <div>
-      <Head kicker="Good prompts, bad prompts" title="The answer isn't right yet: steer it" lede="You asked for the action items from a meeting's notes. The list is fine but not usable. Pick a follow-up." />
+      <Head title="The answer isn't right yet: steer it" />
       <div className={u.split}>
         <Thread title="Meeting notes: warehouse weekly">
           <You file="Warehouse weekly, notes.docx">List the action items from these notes.</You>
@@ -471,7 +467,7 @@ export function Documents() {
   const m = DOC_MOVES.find((x) => x.id === id)!;
   return (
     <div>
-      <Head kicker="Good prompts, bad prompts" title="Working with documents" lede="Four moves cover most document work. Pick one to see a prompt you can copy." live />
+      <Head title="Working with documents" live />
       <div className={p.docTabs} role="tablist">
         {DOC_MOVES.map((x) => (
           <button key={x.id} type="button" role="tab" aria-selected={id === x.id} className={p.docTab} onClick={() => setId(x.id)}>
@@ -516,7 +512,7 @@ export function Checks() {
   const s = STAKES[level];
   return (
     <div>
-      <Head kicker="Good prompts, bad prompts" title="Check Claude's work: the four checks" lede="Claude can be confidently wrong. Check more as the stakes rise. Move the slider." />
+      <Head title="Check Claude's work: the four checks" />
       <div className={p.stakes}>
         <label htmlFor="stakes" className={p.stakesLabel}>
           Stakes: <strong>{s.label}</strong>
@@ -561,16 +557,13 @@ export function YourTurn() {
   return (
     <div>
       <Head
-        kicker="Your turn"
         title="Rewrite a weak prompt"
-        lede={
-          <>
-            The prompt: <em>“Write something about the new travel policy.”</em> Rewrite it below. The checklist updates as you type. It looks for the five parts by keyword; it doesn't judge quality.
-          </>
-        }
       />
       <div className={u.split}>
         <div className={u.stack}>
+          <p className={p.weak}>
+            <span className={p.weakLabel}>Rewrite this</span> “Write something about the new travel policy.”
+          </p>
           <label htmlFor="rewrite" className="visually-hidden">
             Your rewritten prompt
           </label>

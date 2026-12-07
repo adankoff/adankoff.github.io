@@ -20,9 +20,6 @@ export function Welcome() {
           Claude 101
           <span className={st.heroSub}>Work with Claude, from your first prompt to your first Artifact.</span>
         </h1>
-        <p className={st.heroLede}>
-          Five short sections. Every slide has something to click, and every prompt has a Copy button so you can try it in Claude straight away.
-        </p>
         <div className={st.heroActions}>
           <button type="button" className={u.btn} onClick={next}>
             Start the course <Icon name="arrowRight" />
@@ -67,9 +64,6 @@ export function Welcome() {
           );
         })}
       </ol>
-      <p className={u.disclaimer}>
-        Your progress is saved in this browser only. App screens are drawings, so your version of Claude may look slightly different.
-      </p>
     </div>
   );
 }
@@ -94,7 +88,7 @@ export function Words() {
     });
   return (
     <div>
-      <Head kicker="Before we start" title="Six words you'll hear all day" lede="Click a card to see an example. You'll meet each of these again later in the course." />
+      <Head title="Six words you'll hear all day" />
       <div className={st.words}>
         {WORDS.map((w, i) => {
           const on = flipped.has(w.word);

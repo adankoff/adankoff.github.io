@@ -1,4 +1,4 @@
-.head { margin-bottom: var(--s-8); max-width: 780px; }
+.head { display: flex; align-items: center; flex-wrap: wrap; gap: var(--s-2) var(--s-4); margin-bottom: var(--s-6); }
 .kickRow { display: flex; align-items: center; gap: var(--s-3); margin-bottom: var(--s-3); }
 .kicker {
   font-size: var(--fs-12);
@@ -16,7 +16,7 @@
   color: var(--accent-ink);
 }
 .title {
-  font-size: clamp(30px, 4vw, var(--fs-44));
+  font-size: clamp(26px, 3vw, 38px);
   text-wrap: balance;
 }
 .lede {

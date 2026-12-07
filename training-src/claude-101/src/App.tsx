@@ -3,6 +3,8 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { DeckContext, flatten, sectionProgress, type DeckApi } from "./deck";
 import { SECTIONS } from "./sections";
 import { useTheme } from "./hooks/useTheme";
+import { useMediaQuery } from "./hooks/useMediaQuery";
+import { useFit } from "./hooks/useFit";
 import { Icon } from "./components/Icon";
 import { Mark } from "./components/Mark";
 import s from "./App.module.css";
@@ -50,7 +52,11 @@ export default function App() {
   const { theme, toggle } = useTheme();
   const reduce = useReducedMotion();
   const mainRef = useRef<HTMLElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const fitRef = useRef<HTMLDivElement>(null);
+  const wide = useMediaQuery("(min-width: 900px)");
   const current = slides[index];
+  useFit(stageRef, fitRef, wide, current.key);
 
   const go = useCallback(
     (i: number) => {
@@ -76,6 +82,7 @@ export default function App() {
     });
     if (index > 0) store(LAST_KEY, key);
     mainRef.current?.scrollTo({ top: 0 });
+    stageRef.current?.scrollTo({ top: 0 });
   }, [current, index]);
 
   useEffect(() => {
@@ -220,7 +227,8 @@ export default function App() {
             <span style={{ width: `${((index + 1) / slides.length) * 100}%` }} />
           </div>
 
-          <div className={s.stage}>
+          <div className={s.stage} ref={stageRef}>
+            <div className={s.fit} ref={fitRef}>
             <AnimatePresence mode="wait" custom={dir} initial={false}>
               <motion.div
                 key={current.key}
@@ -235,6 +243,7 @@ export default function App() {
                 <current.Component />
               </motion.div>
             </AnimatePresence>
+            </div>
           </div>
 
           <nav className={s.pager} aria-label="Slide navigation">

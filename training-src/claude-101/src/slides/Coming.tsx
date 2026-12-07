@@ -8,7 +8,7 @@ export function makeComing(plan: string[]) {
     const { current } = useDeck();
     return (
       <div>
-        <Head kicker="Coming soon" title={current.section.title} lede={current.section.blurb} />
+        <Head title={current.section.title} />
         <div className={u.detail}>
           <span className={u.detailKicker}>What this section will cover</span>
           <ul>
