@@ -61,3 +61,12 @@ code, kbd {
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
+
+/* Print only the quick-reference card. */
+@media print {
+  body * { visibility: hidden; }
+  [data-print], [data-print] * { visibility: visible; }
+  [data-print] { position: fixed; inset: 0 auto auto 0; width: 100%; box-shadow: none; border: 0; }
+  * { overflow: visible !important; }
+  [style*="scale"] { transform: none !important; width: auto !important; }
+}
