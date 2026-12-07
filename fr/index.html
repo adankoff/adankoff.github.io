@@ -5,15 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
   <meta name="googlebot" content="noindex, nofollow">
-  <title>Alex Dankoff | Flux de travail IA bâtis en une heure | Montréal</title>
-  <meta name="description" content="Séances de travail d&rsquo;une heure qui automatisent un flux réel et font récupérer des heures à votre équipe, chaque semaine. Mise en œuvre concrète, pas des diapositives. Sur place à Montréal, Ottawa et Toronto.">
+  <title>Alex Dankoff | Formation et systèmes IA dans vos outils | Montréal</title>
+  <meta name="description" content="Formation IA pratique, diagnostics et systèmes sur mesure dans Claude, Microsoft 365 Copilot et les outils que votre équipe utilise déjà. En français ou en anglais. Montréal, Ottawa, Toronto ou à distance.">
   <link rel="canonical" href="https://alex.dankoff.ca/fr/">
   <link rel="alternate" hreflang="en" href="https://alex.dankoff.ca/">
   <link rel="alternate" hreflang="fr" href="https://alex.dankoff.ca/fr/">
   <link rel="alternate" hreflang="x-default" href="https://alex.dankoff.ca/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Alex Dankoff | Flux de travail IA bâtis en une heure | Montréal">
-  <meta property="og:description" content="Séances de travail d&rsquo;une heure qui automatisent un flux réel et font récupérer des heures à votre équipe, chaque semaine. Mise en œuvre concrète, pas des diapositives.">
+  <meta property="og:title" content="Alex Dankoff | Formation et systèmes IA dans vos outils | Montréal">
+  <meta property="og:description" content="Formation IA pratique, diagnostics et systèmes sur mesure dans Claude, Microsoft 365 Copilot et les outils que votre équipe utilise déjà. En français ou en anglais. Montréal, Ottawa, Toronto ou à distance.">
   <meta property="og:url" content="https://alex.dankoff.ca/fr/">
   <meta property="og:site_name" content="Alex Dankoff">
   <meta property="og:locale" content="fr_CA">
@@ -21,23 +21,37 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Alex Dankoff | Flux de travail IA bâtis en une heure">
-  <meta name="twitter:description" content="Séances de travail d&rsquo;une heure qui automatisent un flux réel et font récupérer des heures à votre équipe, chaque semaine. Mise en œuvre concrète, pas des diapositives.">
+  <meta name="twitter:title" content="Alex Dankoff | Formation et systèmes IA dans vos outils | Montréal">
+  <meta name="twitter:description" content="Formation IA pratique, diagnostics et systèmes sur mesure dans Claude, Microsoft 365 Copilot et les outils que votre équipe utilise déjà. En français ou en anglais. Montréal, Ottawa, Toronto ou à distance.">
   <meta name="twitter:image" content="https://alex.dankoff.ca/og-image.png">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <link rel="stylesheet" href="../css/style.css">
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Alex Dankoff",
-    "url": "https://alex.dankoff.ca",
-    "jobTitle": "Consultant, formateur et bâtisseur en IA",
-    "description": "Enseigne aux équipes et aux organisations de toutes tailles comment utiliser l’IA. Basé à Montréal.",
-    "knowsAbout": ["Formation en IA", "Consultation en IA", "Flux de travail IA", "Leadership en ingénierie"],
-    "address": { "@type": "PostalAddress", "addressLocality": "Montreal", "addressRegion": "QC", "addressCountry": "CA" },
-    "sameAs": ["https://www.linkedin.com/in/alexdankoff/"]
-  }
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Alex Dankoff",
+  "url": "https://alex.dankoff.ca",
+  "jobTitle": "Formateur et bâtisseur en IA",
+  "description": "Formation IA pratique, diagnostics et systèmes sur mesure pour les équipes, en français ou en anglais. Basé à Montréal.",
+  "knowsAbout": [
+    "AI training",
+    "AI discovery",
+    "Claude",
+    "Microsoft 365 Copilot",
+    "AI workflows",
+    "engineering leadership"
+  ],
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Montreal",
+    "addressRegion": "QC",
+    "addressCountry": "CA"
+  },
+  "sameAs": [
+    "https://www.linkedin.com/in/alexdankoff/"
+  ]
+}
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Caveat:wght@400;600&display=swap" rel="stylesheet">
@@ -565,6 +579,12 @@
       letter-spacing: 0.02em;
     }
 
+    /* ===== Recent work (2-up) ===== */
+    .t-work { background: var(--t-cream-2); border-top: 1px solid var(--t-border); border-bottom: 1px solid var(--t-border); }
+    .t-work .t-archive__grid { grid-template-columns: repeat(2, 1fr); }
+    .t-work .t-archive__all { font-size: 0.9rem; color: var(--t-ink-warm); }
+    @media (max-width: 840px) { .t-work .t-archive__grid { grid-template-columns: 1fr; } }
+
     /* Footer now uses style.css */
 
     @media (max-width: 1100px) and (min-width: 841px) {
@@ -611,10 +631,10 @@
     <div class="container t-hero__grid">
       <div>
         <h1>Votre meilleur expert en IA travaille déjà chez vous.</h1>
-        <p class="t-hero__sub">Personne ne connaît le travail mieux que votre équipe. Je lui montre à automatiser ce qu&rsquo;elle fait encore à la main, avec vos vrais dossiers.</p>
+        <p class="t-hero__sub">Cette personne connaît le travail mieux que n&rsquo;importe quel fournisseur. Je la forme aux outils d&rsquo;IA que vous payez déjà, sur vos propres documents, et je bâtis les systèmes que votre équipe fera rouler après mon départ.</p>
         <div class="t-hero__cta">
           <a href="https://calendly.com/alex-dankoff/screening-call" class="t-btn t-btn--primary">Réserver un appel</a>
-          <a href="#how-it-works" class="t-btn t-btn--ghost">Voir comment ça marche</a>
+          <a href="#offers" class="t-btn t-btn--ghost">Voir les trois mandats</a>
         </div>
       </div>
       <div class="t-hero__photo">
@@ -623,70 +643,99 @@
     </div>
   </section>
 
-  <!-- Working session offer -->
+  <!-- Three offers -->
+  <section class="t-teach" id="offers">
+    <div class="container">
+      <h2 data-animate="fade-up">Trois façons de travailler ensemble</h2>
+      <div class="t-teach__grid">
+        <div class="t-teach__card" data-animate="fade-up" style="--anim-delay:0.00s">
+          <div class="t-teach__num">01</div>
+          <h3>Formation d&rsquo;équipe</h3>
+          <p>Une formation pratique dans Claude, Microsoft 365 Copilot ou ChatGPT, sur les documents de votre équipe. Chaque étape montre la requête, pourquoi elle fonctionne et quoi vérifier. Votre équipe garde un aide-mémoire après la dernière séance.</p>
+          <a href="workshops.html" class="t-teach__link">Voir la formation &rarr;</a>
+        </div>
+        <div class="t-teach__card" data-animate="fade-up" style="--anim-delay:0.08s">
+          <div class="t-teach__num">02</div>
+          <h3>Diagnostic IA</h3>
+          <p>Un examen à durée fixe du fonctionnement actuel d&rsquo;un service, avec des rencontres de lancement auprès des gestionnaires et de courtes séances de travail avec le personnel. Vous obtenez une liste classée d&rsquo;occasions adaptées aux logiciels que vous utilisez déjà.</p>
+          <a href="services.html#discovery" class="t-teach__link">Voir le diagnostic &rarr;</a>
+        </div>
+        <div class="t-teach__card" data-animate="fade-up" style="--anim-delay:0.16s">
+          <div class="t-teach__num">03</div>
+          <h3>Un système IA partagé</h3>
+          <p>Pour une petite firme dont chaque associé a monté sa propre configuration IA. Je bâtis une base commune reliée à vos courriels, votre agenda, votre CRM et vos fichiers, puis les flux de travail par-dessus, une phase à la fois.</p>
+          <a href="services.html#build" class="t-teach__link">Voir les systèmes &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Recent work (anonymized) -->
+  <section class="t-archive t-work">
+    <div class="container">
+      <div class="t-archive__label">Mandats récents</div>
+      <h2 data-animate="fade-up">Ce que des clients ont demandé</h2>
+      <div class="t-archive__grid">
+        <div class="t-archive__card" data-animate="fade-up" style="--anim-delay:0.00s">
+          <h3>Formation Claude pour les équipes de baux</h3>
+          <p>Une société nationale d&rsquo;immobilier commercial. Une série en plusieurs parties pour l&rsquo;administration des baux et la location, avec des démonstrations en direct sur leurs propres baux et leur système documentaire.</p>
+          <div class="t-archive__meta">Formation &middot; Claude</div>
+        </div>
+        <div class="t-archive__card" data-animate="fade-up" style="--anim-delay:0.08s">
+          <h3>Un atelier de deux jours dans Copilot</h3>
+          <p>Une équipe internationale de recherche de cadres, cinq personnes aux niveaux variés en IA. Elle voulait une liste d&rsquo;actions plutôt qu&rsquo;une visite des outils, et garder le côté humain de son travail avec les candidats et les clients.</p>
+          <div class="t-archive__meta">Formation &middot; Microsoft 365 Copilot</div>
+        </div>
+        <div class="t-archive__card" data-animate="fade-up" style="--anim-delay:0.16s">
+          <h3>Un diagnostic dans cinq fonctions corporatives</h3>
+          <p>Une société de logiciels. Six semaines en finance, comptabilité et paie, affaires juridiques, gestion des risques et bureau de projets, avec des questionnaires en français québécois et un modèle de pointage pour classer les résultats.</p>
+          <div class="t-archive__meta">Diagnostic &middot; Microsoft d&rsquo;abord</div>
+        </div>
+        <div class="t-archive__card" data-animate="fade-up" style="--anim-delay:0.24s">
+          <h3>Un système IA pour une firme de trois associés</h3>
+          <p>Chaque associé avait sa propre configuration IA. Le mandat les réunit dans une base commune avec une douzaine de flux de travail, dont une synthèse quotidienne, des brouillons de réponses bilingues, la revue d&rsquo;ententes de confidentialité et des questions-réponses sur les fichiers de la firme. Un associé approuve tout avant l&rsquo;envoi.</p>
+          <div class="t-archive__meta">Construction &middot; Par phases</div>
+        </div>
+      </div>
+      <p class="t-archive__all">Les noms des clients restent confidentiels.</p>
+    </div>
+  </section>
+
+  <!-- How every engagement runs -->
   <section class="t-offer" id="how-it-works">
     <div class="t-offer__inner" data-animate="fade-up">
-      <div class="t-offer__label">Comment ça marche</div>
-      <h2>Une heure. Un flux de travail. Des résultats qui restent.</h2>
+      <div class="t-offer__label">Comment ça fonctionne</div>
+      <h2>Une portée fixe, vos outils, et une équipe qui continue sans moi.</h2>
       <div class="t-offer__steps">
-        <div class="t-offer__step" data-animate="fade-up" style="--anim-delay:0s">
-          <div class="t-offer__num">01 &middot; Le point de blocage</div>
-          <h3>Dites-moi ce qui traîne</h3>
-          <p>Un rapport hebdomadaire. Une présélection de candidats. Des résumés de contrats. Des briefs de contenu. Tout ce qui gruge des heures chaque semaine. J&rsquo;arrive préparé.</p>
+        <div class="t-offer__step" data-animate="fade-up" style="--anim-delay:0.0s">
+          <div class="t-offer__num">01 &middot; Portée</div>
+          <h3>Un appel, puis une portée écrite</h3>
+          <p>On se parle 30 minutes. Vous recevez une portée qui découpe le travail en phases, chacune avec sa soumission, et vous pouvez arrêter après n&rsquo;importe laquelle.</p>
         </div>
         <div class="t-offer__step" data-animate="fade-up" style="--anim-delay:0.1s">
-          <div class="t-offer__num">02 &middot; On bâtit ensemble</div>
-          <h3>On le construit en direct</h3>
-          <p>Soixante minutes, en partage d&rsquo;écran ou dans vos bureaux à Montréal, Ottawa ou Toronto (tarif sur demande). Je choisis l&rsquo;outil, j&rsquo;écris les prompts, je bâtis l&rsquo;automatisation. Vous regardez, vous posez vos questions et vous repartez avec un système qui fonctionne, que vous possédez.</p>
+          <div class="t-offer__num">02 &middot; Travail</div>
+          <h3>Dans les outils que vous possédez</h3>
+          <p>Claude, Microsoft 365 Copilot, votre CRM, vos fichiers. Vous n&rsquo;achetez aucune nouvelle plateforme, et vos documents restent dans des comptes que vous contrôlez.</p>
         </div>
         <div class="t-offer__step" data-animate="fade-up" style="--anim-delay:0.2s">
-          <div class="t-offer__num">03 &middot; À vous de le garder</div>
-          <h3>Un système qui fonctionne, à vous</h3>
-          <p>Vous quittez l&rsquo;appel avec l&rsquo;automatisation construite, testée et en marche sur les outils que vous utilisez déjà. Aucuns frais de licence, aucune dépendance à un fournisseur. Juste un système qui fait gagner du temps à votre équipe, chaque semaine à partir de maintenant.</p>
+          <div class="t-offer__num">03 &middot; Transfert</div>
+          <h3>Votre équipe prend le relais</h3>
+          <p>Chaque mandat se termine avec des guides, un aide-mémoire que votre équipe garde et des heures de formation. Le soutien par la suite est optionnel.</p>
         </div>
       </div>
       <div class="t-offer__cta" data-animate="fade-up" style="--anim-delay:0.3s">
-        <span class="t-offer__guarantee">Construit en direct &middot; À vous de le garder</span>
+        <span class="t-offer__guarantee">Portée et soumission propres à chaque mandat</span>
+        <span class="t-offer__guarantee">Français ou anglais</span>
         <a href="https://calendly.com/alex-dankoff/screening-call" class="t-btn t-btn--primary">Réserver un appel</a>
       </div>
     </div>
   </section>
 
-
-
-  <!-- How I teach (editorial numerals, no photo repeats) -->
-  <section class="t-teach">
-    <div class="container">
-      <h2 data-animate="fade-up">Trois façons de collaborer</h2>
-      <div class="t-teach__grid">
-        <div class="t-teach__card" data-animate="fade-up" style="--anim-delay:0s">
-          <div class="t-teach__num">01</div>
-          <h3>La séance de travail</h3>
-          <p>Une heure, en partage d&rsquo;écran ou sur place à Montréal, Ottawa ou Toronto. Nous automatisons ensemble l&rsquo;un de vos vrais flux de travail. Vous repartez avec un système qui fonctionne et qui fait gagner du temps à votre équipe, chaque semaine.</p>
-          <a href="https://calendly.com/alex-dankoff/screening-call" class="t-teach__link">Réserver un appel</a>
-        </div>
-        <div class="t-teach__card" data-animate="fade-up" style="--anim-delay:0.08s">
-          <div class="t-teach__num">02</div>
-          <h3>Ateliers privés</h3>
-          <p>Sessions d&rsquo;une demi-journée à deux jours, bâties autour du travail réel de votre équipe&nbsp;: documents, tableurs, processus. À Montréal, à Ottawa, à Toronto ou à distance.</p>
-          <a href="workshops.html" class="t-teach__link">Voir les ateliers &rarr;</a>
-        </div>
-        <div class="t-teach__card" data-animate="fade-up" style="--anim-delay:0.16s">
-          <div class="t-teach__num">03</div>
-          <h3>Consultation et Orchestra Toolkit</h3>
-          <p>Conception, construction et déploiement concrets, menés personnellement par moi. Propulsé par l&rsquo;Orchestra Toolkit que j&rsquo;utilise pour mener ma propre pratique.</p>
-          <a href="services.html" class="t-teach__link">Voir les mandats &rarr;</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-
   <!-- Closing -->
   <section class="t-closing">
     <div class="container container--narrow" data-animate="scale-in">
-      <h2>Vous ne savez pas par où commencer&nbsp;? Apportez-moi un flux de travail.</h2>
-      <p class="t-closing__sub">Un appel gratuit de 30 minutes. Nous trouverons celui qui vaut la peine d&rsquo;être automatisé en premier.</p>
+      <h2>Dites-moi ce que votre équipe fait encore à la main.</h2>
+      <p class="t-closing__sub">Un appel gratuit de 30 minutes, en français ou en anglais. Vous repartez avec une première idée de la portée.</p>
       <a href="https://calendly.com/alex-dankoff/screening-call" class="t-btn t-btn--primary">Réserver un appel</a>
     </div>
   </section>
@@ -697,7 +746,7 @@
       <div class="footer__grid">
         <div>
           <div class="footer__brand">Alex <span>Dankoff</span></div>
-          <p class="footer__desc">J&rsquo;aide les équipes et les organisations de toutes tailles à économiser du temps et de l&rsquo;argent grâce à l&rsquo;IA. Ateliers privés, consultation et l&rsquo;Orchestra Toolkit. Basé à Montréal, à distance partout au Canada, sur place à Montréal, Ottawa et Toronto.</p>
+          <p class="footer__desc">Formation IA pratique, diagnostics et systèmes sur mesure, dans les outils que votre équipe utilise déjà. En français ou en anglais. Basé à Montréal, à distance partout au Canada, sur place à Montréal, Ottawa et Toronto.</p>
         </div>
         <div>
           <div class="footer__heading">Site</div>
