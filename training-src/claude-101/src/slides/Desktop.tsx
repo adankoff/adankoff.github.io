@@ -131,16 +131,9 @@ type Tier = (typeof TIERS)[number]["id"];
 
 const MODEL_TIER: Record<string, Tier> = { fast: "fast", mid: "fast", default: "default", top: "top" };
 
-const QUIZ: { task: string; answer: Tier; why: string }[] = [
-  { task: "Turn these bullet points into a polite two-line email.", answer: "fast", why: "A short rewrite. Any model does it well; a faster one does it sooner." },
-  { task: "Summarize a 20-page vendor contract into a table of dates and obligations.", answer: "default", why: "Everyday document work: the default model is built for it." },
-  { task: "Compare three years of budgets, find the drivers of a cost increase and propose options.", answer: "top", why: "Many steps and judgment calls: worth the most capable model and more effort." },
-  { task: "Fix the spelling in this paragraph.", answer: "fast", why: "Quick and routine." },
-];
 
 export function Models() {
   const [model, setModel] = useState("default");
-  const [answers, setAnswers] = useState<Record<number, Tier>>({});
   const tier = model === "effort" ? null : MODEL_TIER[model];
   return (
     <div>
@@ -171,35 +164,6 @@ export function Models() {
         </div>
       </div>
 
-      <h2 className={d.quizTitle}>Which would you pick?</h2>
-      <div className={d.quiz}>
-        {QUIZ.map((q, n) => {
-          const a = answers[n];
-          return (
-            <div key={q.task} className={d.quizRow}>
-              <p className={d.quizTask}>“{q.task}”</p>
-              <div className={u.chips} role="group" aria-label="Pick a tier">
-                {TIERS.map((t) => (
-                  <button
-                    key={t.id}
-                    type="button"
-                    className={u.chip}
-                    aria-pressed={a === t.id}
-                    data-result={a === t.id ? (t.id === q.answer ? "ok" : "bad") : undefined}
-                    onClick={() => setAnswers((p) => ({ ...p, [n]: t.id }))}
-                  >
-                    {t.label}
-                  </button>
-                ))}
-              </div>
-              <p className={u.feedback} aria-live="polite">
-                {a && (a === q.answer ? <span className={u.ok}>Yes. </span> : <span className={u.bad}>Not quite. </span>)}
-                {a && q.why}
-              </p>
-            </div>
-          );
-        })}
-      </div>
     </div>
   );
 }
@@ -393,93 +357,6 @@ export function Usage() {
           </li>
         ))}
       </ul>
-    </div>
-  );
-}
-
-/* ---------------- 1.6 Check yourself ---------------- */
-
-const WHERE: { q: string; a: Region; hint: string }[] = [
-  { q: "Start a fresh conversation about a new topic.", a: "new", hint: "Top of the sidebar." },
-  { q: "Attach a PDF to your message.", a: "plus", hint: "Inside the message box." },
-  { q: "Write instructions Claude reads in every chat.", a: "account", hint: "Settings live behind your name." },
-  { q: "Find the dashboard Claude built for you last week.", a: "artifacts", hint: "Everything Claude built, in one list." },
-  { q: "Switch to a faster model for a quick rewrite.", a: "model", hint: "Under the message box, on the right." },
-  { q: "Open the workspace you use for the monthly report.", a: "projects", hint: "Workspaces for recurring work." },
-];
-
-export function WhereCheck() {
-  const [n, setN] = useState(0);
-  const [score, setScore] = useState(0);
-  const [tries, setTries] = useState(0);
-  const [mark, setMark] = useState<{ region: Region; ok: boolean } | null>(null);
-  const done = n >= WHERE.length;
-  const timer = useRef<number>();
-  useEffect(() => () => window.clearTimeout(timer.current), []);
-
-  const click = (r: Region) => {
-    if (done || mark?.ok) return;
-    const ok = r === WHERE[n].a;
-    setMark({ region: r, ok });
-    setTries((t) => t + 1);
-    if (ok) {
-      if (tries === 0) setScore((s) => s + 1);
-      timer.current = window.setTimeout(() => {
-        setN((x) => x + 1);
-        setMark(null);
-        setTries(0);
-      }, 900);
-    }
-  };
-  const reset = () => {
-    setN(0);
-    setScore(0);
-    setTries(0);
-    setMark(null);
-  };
-
-  return (
-    <div>
-      <Head title="Where would you click?" />
-      <div className={u.split}>
-        <div>
-          <AppWindow onRegion={click} mark={mark} label="Drawing of the Claude desktop app: click the right spot" />
-        </div>
-        <div className={u.stack}>
-          {done ? (
-            <div className={u.detail}>
-              <span className={u.detailKicker}>Section 1 complete</span>
-              <h2 className={u.detailTitle}>
-                {score} of {WHERE.length} on the first try
-              </h2>
-              <p>{score === WHERE.length ? "You know your way around. On to prompts." : "You'll find these quickly with a little use. Go round again, or move on to prompts."}</p>
-              <button type="button" className={`${u.btn} ${u.btnGhost}`} onClick={reset}>
-                <Icon name="refresh" /> Try again
-              </button>
-            </div>
-          ) : (
-            <div className={u.detail}>
-              <span className={u.detailKicker}>
-                Question {n + 1} of {WHERE.length} · score {score}
-              </span>
-              <h2 className={u.detailTitle}>{WHERE[n].q}</h2>
-              <p className={u.feedback} aria-live="polite">
-                {mark?.ok && <span className={u.ok}>Right.</span>}
-                {mark && !mark.ok && (
-                  <>
-                    <span className={u.bad}>Not there.</span> Hint: {WHERE[n].hint}
-                  </>
-                )}
-              </p>
-            </div>
-          )}
-          <div className={d.progressDots}>
-            {WHERE.map((w, i) => (
-              <span key={w.q} data-state={i < n ? "done" : i === n ? "now" : undefined} />
-            ))}
-          </div>
-        </div>
-      </div>
     </div>
   );
 }

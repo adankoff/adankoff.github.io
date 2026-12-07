@@ -183,3 +183,5 @@
 
 .weak { margin: 0; font-family: var(--font-display); font-size: var(--fs-20); }
 .weakLabel { display: inline-block; margin-right: var(--s-2); padding: 2px 10px; border-radius: var(--r-chip); background: var(--accent-soft); color: var(--accent-ink); font-family: var(--font-ui); font-size: var(--fs-12); font-weight: 600; vertical-align: middle; }
+.missWhy { margin: 0; font-size: var(--fs-14); color: var(--ink-muted); }
+.missWhy .youPart { margin-right: var(--s-2); color: var(--ink); }

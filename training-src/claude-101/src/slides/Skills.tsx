@@ -70,7 +70,7 @@ export function WhatSkill() {
           <You key={ask}>{a.q}</You>
           <Reply version={ask}>
             <UsingSkill name={a.skill} />
-            <p className={k.small}>Following the playbook's steps…</p>
+            <p className={k.small}>{SKILLS.find((sk) => sk.name === a.skill)?.desc}</p>
           </Reply>
         </Thread>
         <div className={u.stack}>
@@ -80,17 +80,6 @@ export function WhatSkill() {
               “{x.q}”
             </button>
           ))}
-          <ul className={k.skillList}>
-            {SKILLS.map((sk) => (
-              <li key={sk.name} data-on={sk.name === a.skill || undefined}>
-                <Icon name="sparkle" size={16} />
-                <span>
-                  <strong>{sk.name}</strong>
-                  <span className={k.small}>{sk.desc}</span>
-                </span>
-              </li>
-            ))}
-          </ul>
         </div>
       </div>
     </div>
@@ -388,42 +377,20 @@ const SORT: { s: string; a: Kind; why: string }[] = [
 ];
 
 export function Sort() {
-  const [ans, setAns] = useState<Record<number, Kind>>({});
-  const right = SORT.filter((x, i) => ans[i] === x.a).length;
   return (
     <div>
       <Head title="Prompt, Project or Skill?" />
       <div className={k.sort}>
-        {SORT.map((x, i) => {
-          const a = ans[i];
-          return (
-            <div key={x.s} className={k.sortCard}>
-              <p className={k.sortQ}>{x.s}</p>
-              <div className={u.chips}>
-                {(["Prompt", "Project", "Skill"] as Kind[]).map((kind) => (
-                  <button
-                    key={kind}
-                    type="button"
-                    className={u.chip}
-                    aria-pressed={a === kind}
-                    data-result={a === kind ? (kind === x.a ? "ok" : "bad") : undefined}
-                    onClick={() => setAns((o) => ({ ...o, [i]: kind }))}
-                  >
-                    {kind}
-                  </button>
-                ))}
-              </div>
-              <p className={u.feedback} aria-live="polite">
-                {a && (a === x.a ? <span className={u.ok}>Yes. </span> : <span className={u.bad}>Not quite. </span>)}
-                {a === x.a && x.why}
-              </p>
-            </div>
-          );
-        })}
+        {SORT.map((x) => (
+          <div key={x.s} className={k.sortCard}>
+            <p className={k.sortQ}>{x.s}</p>
+            <p className={k.sortA}>
+              <span className={k.sortKind}>{x.a}</span> {x.why}
+            </p>
+          </div>
+        ))}
       </div>
-      <p className={k.score}>
-        {right} of {SORT.length} · They stack: you can run a Skill inside a Project.
-      </p>
+      <p className={k.score}>They stack: you can run a Skill inside a Project.</p>
     </div>
   );
 }

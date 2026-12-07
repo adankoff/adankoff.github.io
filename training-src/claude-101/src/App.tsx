@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { DeckContext, flatten, sectionProgress, type DeckApi } from "./deck";
 import { SECTIONS } from "./sections";
 import { useTheme } from "./hooks/useTheme";
@@ -54,6 +54,7 @@ export default function App() {
   const mainRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const fitRef = useRef<HTMLDivElement>(null);
+  const firstSync = useRef(true);
   const wide = useMediaQuery("(min-width: 900px)");
   const current = slides[index];
   useFit(stageRef, fitRef, wide, current.key);
@@ -72,7 +73,12 @@ export default function App() {
   // Keep the hash, the "seen" set and the resume point in step with the slide on screen.
   useEffect(() => {
     const key = current.key;
-    if (decodeURIComponent(window.location.hash.slice(1)) !== key) history.replaceState(null, "", `#${key}`);
+    if (decodeURIComponent(window.location.hash.slice(1)) !== key) {
+      // First render fixes up the URL in place; every later move adds a history entry so Back/Forward work.
+      if (firstSync.current) history.replaceState(null, "", `#${key}`);
+      else history.pushState(null, "", `#${key}`);
+    }
+    firstSync.current = false;
     document.title = `${current.title} · Claude 101`;
     setSeen((prev) => {
       if (prev.has(key)) return prev;
@@ -88,7 +94,11 @@ export default function App() {
   useEffect(() => {
     const onHash = () => go(fromHash());
     window.addEventListener("hashchange", onHash);
-    return () => window.removeEventListener("hashchange", onHash);
+    window.addEventListener("popstate", onHash);
+    return () => {
+      window.removeEventListener("hashchange", onHash);
+      window.removeEventListener("popstate", onHash);
+    };
   }, [fromHash, go]);
 
   // Keyboard: ← → move, 0–6 jump to a section, C copies the slide's first prompt.
@@ -229,20 +239,18 @@ export default function App() {
 
           <div className={s.stage} ref={stageRef}>
             <div className={s.fit} ref={fitRef}>
-            <AnimatePresence mode="wait" custom={dir} initial={false}>
-              <motion.div
-                key={current.key}
-                custom={dir}
-                variants={variants}
-                initial="enter"
-                animate="center"
-                exit="exit"
-                transition={{ duration: 0.28, ease: [0.2, 0.8, 0.2, 1] }}
-                className={s.slide}
-              >
-                <current.Component />
-              </motion.div>
-            </AnimatePresence>
+            {/* Enter-only animation: an exit phase can stall when slides change quickly (Back/Forward, key repeat). */}
+            <motion.div
+              key={current.key}
+              custom={dir}
+              variants={variants}
+              initial="enter"
+              animate="center"
+              transition={{ duration: 0.28, ease: [0.2, 0.8, 0.2, 1] }}
+              className={s.slide}
+            >
+              <current.Component />
+            </motion.div>
             </div>
           </div>
 

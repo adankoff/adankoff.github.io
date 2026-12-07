@@ -281,42 +281,22 @@ const MISSING: { prompt: string; answer: PartId; why: string }[] = [
 ];
 
 export function Missing() {
-  const [answers, setAnswers] = useState<Record<number, PartId>>({});
-  const right = MISSING.filter((m, i) => answers[i] === m.answer).length;
   return (
     <div>
-      <Head title="Spot what's missing" />
+      <Head title="What each prompt forgot" />
       <div className={p.missing}>
-        {MISSING.map((m, i) => {
-          const a = answers[i];
+        {MISSING.map((m) => {
+          const part = PARTS.find((x) => x.id === m.answer)!;
           return (
-            <div key={i} className={p.missCard}>
+            <div key={m.prompt} className={p.missCard}>
               <p className={p.missPrompt}>“{m.prompt}”</p>
-              <div className={u.chips} role="group" aria-label="What's missing?">
-                {PARTS.map((x) => (
-                  <button
-                    key={x.id}
-                    type="button"
-                    className={u.chip}
-                    aria-pressed={a === x.id}
-                    data-result={a === x.id ? (x.id === m.answer ? "ok" : "bad") : undefined}
-                    onClick={() => setAnswers((o) => ({ ...o, [i]: x.id }))}
-                  >
-                    {x.name}
-                  </button>
-                ))}
-              </div>
-              <p className={u.feedback} aria-live="polite">
-                {a && (a === m.answer ? <span className={u.ok}>Yes. </span> : <span className={u.bad}>Look again. </span>)}
-                {a === m.answer && m.why}
+              <p className={p.missWhy} data-part={m.answer}>
+                <span className={p.youPart}>No {part.name.toLowerCase()}</span> {m.why}
               </p>
             </div>
           );
         })}
       </div>
-      <p className={p.score}>
-        {right} of {MISSING.length} found
-      </p>
     </div>
   );
 }
@@ -397,12 +377,11 @@ export function Steer() {
         <div className={u.stack}>
           <span className={u.detailKicker}>Your follow-up</span>
           {FOLLOWUPS.map((x) => (
-            <button key={x.id} type="button" className={p.option} aria-pressed={pick === x.id} data-good={pick === x.id ? String(x.good) : undefined} onClick={() => setPick(x.id)}>
+            <button key={x.id} type="button" className={p.option} aria-pressed={pick === x.id} onClick={() => setPick(x.id)}>
               “{x.text}”
             </button>
           ))}
           <p className={u.feedback} aria-live="polite">
-            {f && (f.good ? <span className={u.ok}>Best choice. </span> : <span className={u.bad}>Weak. </span>)}
             {f?.verdict}
           </p>
         </div>
@@ -539,74 +518,33 @@ export function Checks() {
 
 /* ---------------- 2.7 Your turn ---------------- */
 
-const DETECT: { id: PartId; test: RegExp }[] = [
-  { id: "ctx", test: /\b(i'?m|i am|i work|we'?re|we are|our (team|company|staff|employees)|my (team|role|manager|boss)|for (my|our|the) (team|manager|staff|employees|meeting|board)|audience)\b/i },
-  { id: "task", test: /\b(write|draft|summari[sz]e|list|compare|create|explain|rewrite|find|extract|outline|prepare|turn|make|give)\b/i },
-  { id: "src", test: /\b(attached|attachment|this (document|file|policy|pdf|email)|the policy (document|file)|only (use|from)|use only|based on|according to|from the)\b/i },
-  { id: "out", test: /\b(table|bullets?|email|memo|one[- ]pager|paragraphs?|sentences?|words|page|slides?|faq|list of|format|tone|friendly|formal|plain (english|language)|under \d+|\d+ (words|bullets|points|questions|items))\b/i },
-  { id: "chk", test: /\b(cite|citations?|sources?|sections?|flag|unsure|unclear|missing|assumptions?|verify|don'?t guess|not sure)\b/i },
-];
 
 const STRONG_EXAMPLE =
   "[[ctx:I'm an HR coordinator. Our 60 staff get the new travel policy next week, and most only travel twice a year.]] [[task:Write a short FAQ about what changes for them.]] [[src:Use only the attached policy (v3) and last year's version (v2).]] [[out:Six questions and answers, plain English, under 300 words.]] [[chk:Give the section number for each answer and flag anything the policy doesn't settle.]]";
 
 export function YourTurn() {
-  const [text, setText] = useState("");
-  const [show, setShow] = useState(false);
-  const found = new Set(DETECT.filter((d) => d.test.test(text)).map((d) => d.id));
   return (
     <div>
-      <Head
-        title="Rewrite a weak prompt"
-      />
-      <div className={u.split}>
-        <div className={u.stack}>
-          <p className={p.weak}>
-            <span className={p.weakLabel}>Rewrite this</span> “Write something about the new travel policy.”
-          </p>
-          <label htmlFor="rewrite" className="visually-hidden">
-            Your rewritten prompt
-          </label>
-          <textarea
-            id="rewrite"
-            className={p.textarea}
-            value={text}
-            onChange={(e) => setText(e.target.value)}
-            placeholder="I'm… (who you are and why). Write… (the job). Use… (the sources). As a… (format, length, audience). Flag… (checks)."
-            rows={8}
-          />
-          <div className={p.actions}>
-            <button type="button" className={`${u.btn} ${u.btnGhost}`} onClick={() => setShow((v) => !v)}>
-              {show ? "Hide the example" : "Show a strong example"}
-            </button>
-            {text && (
-              <button type="button" className={`${u.btn} ${u.btnGhost}`} onClick={() => setText("")}>
-                Clear
-              </button>
-            )}
-          </div>
-          <AnimatePresence>
-            {show && (
-              <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
-                <Prompt text={STRONG_EXAMPLE} label="One strong version" />
-              </motion.div>
-            )}
-          </AnimatePresence>
+      <Head title="Rewrite a weak prompt" />
+      <div className={p.versus}>
+        <div>
+          <span className={p.verdict} data-kind="bad">
+            <Icon name="x" size={14} /> Before
+          </span>
+          <p className={p.weak}>“Write something about the new travel policy.”</p>
         </div>
-        <div className={u.detail}>
-          <span className={u.detailKicker}>Checklist</span>
-          <ul className={p.checklist}>
+        <div>
+          <span className={p.verdict} data-kind="good">
+            <Icon name="check" size={14} /> After
+          </span>
+          <Prompt text={STRONG_EXAMPLE} label="Strong version" />
+          <div className={p.legend}>
             {PARTS.map((x) => (
-              <li key={x.id} data-on={found.has(x.id) || undefined} data-part={x.id}>
-                <span className={p.tick}>{found.has(x.id) && <Icon name="check" size={12} stroke={2.6} />}</span>
-                <span>
-                  <strong>{x.name}</strong>
-                  <span className={p.partQ}>{x.q}</span>
-                </span>
-              </li>
+              <span key={x.id} className={p.legendItem} data-part={x.id}>
+                {x.name}
+              </span>
             ))}
-          </ul>
-          <p className={p.score}>{found.size === 5 ? "All five parts. Now try it in Claude with a real file." : `${found.size} of 5 parts`}</p>
+          </div>
         </div>
       </div>
     </div>

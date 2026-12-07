@@ -1,6 +1,6 @@
 import type { SectionDef } from "./deck";
 import { Welcome, Words } from "./slides/Start";
-import { Tour, PlusButton, Models, SetUp, Usage, WhereCheck } from "./slides/Desktop";
+import { Tour, PlusButton, Models, SetUp, Usage } from "./slides/Desktop";
 import { TwoPrompts, Anatomy, Missing, Steer, Documents, Checks, YourTurn } from "./slides/Prompts";
 import { Holds, Build, InOut, Loop, Library } from "./slides/Projects";
 import { WhatSkill, WorthIt, MakeSkill, SkillAnatomy, RunCheck, Sort } from "./slides/Skills";
@@ -28,7 +28,6 @@ export const SECTIONS: SectionDef[] = [
       { id: "models", title: "Pick a model", Component: Models },
       { id: "setup", title: "Instructions and memory", Component: SetUp },
       { id: "usage", title: "Habits that save usage", Component: Usage },
-      { id: "check", title: "Where would you click?", Component: WhereCheck },
     ],
   },
   {
@@ -39,11 +38,11 @@ export const SECTIONS: SectionDef[] = [
     slides: [
       { id: "two", title: "Same file, two prompts", Component: TwoPrompts },
       { id: "anatomy", title: "Anatomy of a strong prompt", Component: Anatomy },
-      { id: "missing", title: "Spot what's missing", Component: Missing },
+      { id: "missing", title: "What each prompt forgot", Component: Missing },
       { id: "steer", title: "Steer the answer", Component: Steer },
       { id: "documents", title: "Working with documents", Component: Documents },
       { id: "checks", title: "The four checks", Component: Checks },
-      { id: "rewrite", title: "Your turn: rewrite a prompt", Component: YourTurn },
+      { id: "rewrite", title: "Rewrite a weak prompt", Component: YourTurn },
     ],
   },
   {
