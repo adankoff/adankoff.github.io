@@ -44,8 +44,8 @@
   font-weight: 500;
 }
 .step[aria-pressed="true"] .stepNum { background: var(--accent); color: var(--on-accent); }
-.stepTitle { font-weight: 600; font-size: 15px; }
-.stepBody { margin: var(--s-1) 0 0; font-size: var(--fs-14); color: var(--ink-muted); }
+.stepTitle { display: block; font-weight: 600; font-size: 15px; }
+.stepBody { display: block; margin: var(--s-1) 0 0; font-size: var(--fs-14); color: var(--ink-muted); }
 .step[aria-pressed="true"] .stepBody { color: var(--ink); }
 
 /* Detail panel */

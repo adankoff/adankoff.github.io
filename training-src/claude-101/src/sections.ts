@@ -2,6 +2,7 @@ import type { SectionDef } from "./deck";
 import { Welcome, Words } from "./slides/Start";
 import { Tour, PlusButton, Models, SetUp, Usage, WhereCheck } from "./slides/Desktop";
 import { TwoPrompts, Anatomy, Missing, Steer, Documents, Checks, YourTurn } from "./slides/Prompts";
+import { Holds, Build, InOut, Loop, Library } from "./slides/Projects";
 import { makeComing } from "./slides/Coming";
 
 export const SECTIONS: SectionDef[] = [
@@ -49,8 +50,13 @@ export const SECTIONS: SectionDef[] = [
     num: "3",
     title: "Prompts in a Project",
     blurb: "Keep instructions and files in one place for work you repeat.",
-    soon: true,
-    slides: [{ id: "soon", title: "Coming soon", Component: makeComing(["What a Project holds", "Build one, step by step", "Same task, in and out of a Project", "Plan, question, build", "Prompts to keep"]) }],
+    slides: [
+      { id: "holds", title: "What a Project holds", Component: Holds },
+      { id: "build", title: "Build one in four steps", Component: Build },
+      { id: "inout", title: "Same task, shorter prompt", Component: InOut },
+      { id: "loop", title: "Plan, question, build", Component: Loop },
+      { id: "library", title: "Prompts to keep", Component: Library },
+    ],
   },
   {
     id: "skills",
