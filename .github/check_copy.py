@@ -9,8 +9,8 @@ from html.parser import HTMLParser
 
 KICKER_CLASSES = {"t-archive__label", "tier__label", "t-offer__label", "t-path__step", "t-offer__num",
                   "t-offer__guarantee", "workshop-card__audience", "section__eyebrow", "eyebrow", "kicker"}
-WORDS_EN = r"delve|tapestry|testament|underscore[sd]?|pivotal|showcas\w*|seamless\w*|robust|leverag\w*|elevat\w*|unlock\w*|empower\w*|navigat\w*|landscape|game.changer|cutting.edge|transformative|transform\w*|journey|holistic|synerg\w*|streamlin\w*|crucial|vibrant|boasts?|nestled|foster\w*|multifaceted|additionally|moreover|furthermore|supercharg\w*|revolution\w*|next.level|10x|ten times|in today.s|at its core|worth noting|here.s (what|why|how|the)|let.s|really|truly|simply|genuinely|actually|quietly|deeply|effortless\w*|ever.evolving|harness\w*|realm|embark|bustling|state.of.the.art|best.in.class|world.class|one.stop"
-WORDS_FR = r"incontournable|révolution\w*|propuls\w*|véritable|au cœur de|non seulement|plutôt que|dans un monde où|n.hésitez pas|libérez|boostez|sans effort|de pointe|10 fois|dix fois"
+WORDS_EN = r"delve|tapestry|testament|underscore[sd]?|pivotal|showcas\w*|seamless\w*|robust|leverag\w*|elevat\w*|unlock\w*|empower\w*|navigat\w*|landscape|game.changer|cutting.edge|transformative|transform\w*|journey|holistic|synerg\w*|streamlin\w*|crucial|vibrant|boasts?|nestled|foster\w*|multifaceted|additionally|moreover|furthermore|supercharg\w*|revolution\w*|next.level|10x|ten times|in today.s|at its core|worth noting|here.s (what|why|how|the)|let.s|really|truly|simply|genuinely|actually|quietly|deeply|effortless\w*|ever.evolving|harness\w*|realm|embark|bustling|state.of.the.art|best.in.class|world.class|one.stop|already pay\w*"
+WORDS_FR = r"incontournable|révolution\w*|propuls\w*|véritable|au cœur de|non seulement|plutôt que|dans un monde où|n.hésitez pas|libérez|boostez|sans effort|de pointe|10 fois|dix fois|payez déjà|paie déjà|paient déjà"
 CONTRAST = r"\w, not (a |an |the )?\w|\bno [a-z]+ marathon|\binstead of\b|\bnot (just|only|merely)\b|\bisn.t [^.]{1,40}, it.s\b|\brather than\b|\bnot [^.,]{1,30}, but\b|\bit.s not [^.]{1,40}\. it.s\b"
 
 class P(HTMLParser):

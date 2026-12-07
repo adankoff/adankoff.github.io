@@ -32,4 +32,5 @@ It fails on rules 1 to 7. It only warns on rule 8, because some lists really do 
 - **Name who acts.** "Someone on your team checks it", not "it gets reviewed".
 - **Say each thing once per page.** If a heading already says it, the paragraph under it adds a new fact or gets cut.
 - **No client names, no prices,** and no results we can't show.
+- **Don't sell on "you already pay for it".** Alex cut it everywhere on 2026-12-07. Name the tool (Copilot, Claude) when it matters, and leave the licence out.
 - **Read it aloud.** If you stop halfway through a sentence to work out its structure, rewrite it.
