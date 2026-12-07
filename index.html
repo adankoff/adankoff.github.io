@@ -5,15 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
   <meta name="googlebot" content="noindex, nofollow">
-  <title>Alex Dankoff | AI training and builds in the tools you already use | Montreal</title>
-  <meta name="description" content="Hands-on AI training, discovery and builds inside Claude, Microsoft 365 Copilot and the tools your team already uses. French or English. Montreal, Ottawa, Toronto or remote.">
+  <title>Alex Dankoff | Get real use out of the AI your team already pays for | Montreal</title>
+  <meta name="description" content="For teams that pay for Claude or Microsoft 365 Copilot and get little from it: hands-on adoption, a ranked list of where AI pays off, and shared workflows your team runs itself. French or English.">
   <link rel="canonical" href="https://alex.dankoff.ca/">
   <link rel="alternate" hreflang="en" href="https://alex.dankoff.ca/">
   <link rel="alternate" hreflang="fr" href="https://alex.dankoff.ca/fr/">
   <link rel="alternate" hreflang="x-default" href="https://alex.dankoff.ca/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Alex Dankoff | AI training and builds in the tools you already use | Montreal">
-  <meta property="og:description" content="Hands-on AI training, discovery and builds inside Claude, Microsoft 365 Copilot and the tools your team already uses. French or English. Montreal, Ottawa, Toronto or remote.">
+  <meta property="og:title" content="Alex Dankoff | Get real use out of the AI your team already pays for | Montreal">
+  <meta property="og:description" content="For teams that pay for Claude or Microsoft 365 Copilot and get little from it: hands-on adoption, a ranked list of where AI pays off, and shared workflows your team runs itself. French or English.">
   <meta property="og:url" content="https://alex.dankoff.ca/">
   <meta property="og:site_name" content="Alex Dankoff">
   <meta property="og:locale" content="en_CA">
@@ -21,8 +21,8 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Alex Dankoff | AI training and builds in the tools you already use | Montreal">
-  <meta name="twitter:description" content="Hands-on AI training, discovery and builds inside Claude, Microsoft 365 Copilot and the tools your team already uses. French or English. Montreal, Ottawa, Toronto or remote.">
+  <meta name="twitter:title" content="Alex Dankoff | Get real use out of the AI your team already pays for | Montreal">
+  <meta name="twitter:description" content="For teams that pay for Claude or Microsoft 365 Copilot and get little from it: hands-on adoption, a ranked list of where AI pays off, and shared workflows your team runs itself. French or English.">
   <meta name="twitter:image" content="https://alex.dankoff.ca/og-image.png">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="css/style.css">
@@ -33,7 +33,7 @@
   "name": "Alex Dankoff",
   "url": "https://alex.dankoff.ca",
   "jobTitle": "AI Trainer and Builder",
-  "description": "Hands-on AI training, discovery and builds for teams, in French or English. Based in Montreal.",
+  "description": "Helps non-technical teams get real use out of the AI they already pay for: adoption, discovery and shared AI systems, in French or English. Based in Montreal.",
   "knowsAbout": [
     "AI training",
     "AI discovery",
@@ -579,11 +579,19 @@
       letter-spacing: 0.02em;
     }
 
-    /* ===== Recent work (2-up) ===== */
+    /* ===== Situations + path ===== */
     .t-work { background: var(--t-cream-2); border-top: 1px solid var(--t-border); border-bottom: 1px solid var(--t-border); }
     .t-work .t-archive__grid { grid-template-columns: repeat(2, 1fr); }
-    .t-work .t-archive__all { font-size: 0.9rem; color: var(--t-ink-warm); }
-    @media (max-width: 840px) { .t-work .t-archive__grid { grid-template-columns: 1fr; } }
+    .t-work .t-archive__card h3 { font-size: 1.35rem; }
+    .t-fam__go { display: inline-block; text-decoration: none; opacity: 0.9; color: var(--t-orange-2); }
+    .t-fam__go:hover { text-decoration: underline; }
+    .t-path .t-teach__grid { grid-template-columns: repeat(4, 1fr); }
+    .t-path h2 { margin-bottom: 1rem; }
+    .t-path__intro { max-width: 60ch; color: var(--t-ink-warm); margin-bottom: 2.5rem; font-size: 1.05rem; }
+    .t-path__step { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--t-orange-2); margin-bottom: 0.6rem; }
+    .t-path .t-teach__card h3 { font-size: 1.3rem; }
+    @media (max-width: 1100px) { .t-path .t-teach__grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 840px) { .t-work .t-archive__grid, .t-path .t-teach__grid { grid-template-columns: 1fr; } }
 
     /* Footer now uses style.css */
 
@@ -632,10 +640,10 @@
     <div class="container t-hero__grid">
       <div>
         <h1>The best AI person on your team already works there.</h1>
-        <p class="t-hero__sub">They know the work better than any vendor does. I train them in the AI tools you already pay for, on your own documents, and build the systems they keep running after I leave.</p>
+        <p class="t-hero__sub">They know the work better than any vendor. I help them get real use out of the AI you already pay for, then hand over a system they run and change without me.</p>
         <div class="t-hero__cta">
           <a href="https://calendly.com/alex-dankoff/screening-call" class="t-btn t-btn--primary">Book a call</a>
-          <a href="#offers" class="t-btn t-btn--ghost">See the three engagements</a>
+          <a href="#familiar" class="t-btn t-btn--ghost">Sound familiar?</a>
         </div>
       </div>
       <div class="t-hero__photo">
@@ -644,89 +652,115 @@
     </div>
   </section>
 
-  <!-- Three offers -->
-  <section class="t-teach" id="offers">
+  <!-- Situations buyers arrive with -->
+  <section class="t-archive t-work" id="familiar">
     <div class="container">
-      <h2 data-animate="fade-up">Three ways to work together</h2>
-      <div class="t-teach__grid">
-        <div class="t-teach__card" data-animate="fade-up" style="--anim-delay:0.00s">
-          <div class="t-teach__num">01</div>
-          <h3>Team training</h3>
-          <p>Hands-on training in Claude, Microsoft 365 Copilot or ChatGPT, on your team&rsquo;s own documents. Every step shows the prompt, why it works and what to check. Your team keeps a reference after the last session.</p>
-          <a href="workshops.html" class="t-teach__link">See training &rarr;</a>
-        </div>
-        <div class="t-teach__card" data-animate="fade-up" style="--anim-delay:0.08s">
-          <div class="t-teach__num">02</div>
-          <h3>AI discovery</h3>
-          <p>A fixed-length review of how a department works today, through manager kickoffs and short work sessions with staff. You get a ranked list of opportunities that fit the software you already run.</p>
-          <a href="services.html#discovery" class="t-teach__link">See discovery &rarr;</a>
-        </div>
-        <div class="t-teach__card" data-animate="fade-up" style="--anim-delay:0.16s">
-          <div class="t-teach__num">03</div>
-          <h3>A shared AI system</h3>
-          <p>For a small firm whose partners each built their own AI setup. I build one shared base connected to your email, calendar, CRM and files, then the workflows on top, one phase at a time.</p>
-          <a href="services.html#build" class="t-teach__link">See builds &rarr;</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Recent work (anonymized) -->
-  <section class="t-archive t-work">
-    <div class="container">
-      <div class="t-archive__label">Recent briefs</div>
-      <h2 data-animate="fade-up">Problems teams brought me</h2>
+      <div class="t-archive__label">Sound familiar?</div>
+      <h2 data-animate="fade-up">Most teams call me from one of these four places.</h2>
       <div class="t-archive__grid">
         <div class="t-archive__card" data-animate="fade-up" style="--anim-delay:0.00s">
-          <h3>Claude licences, put to work on real leases</h3>
-          <p>A national commercial real-estate firm had bought Claude, and its lease teams wanted to see it handle their own leases before trusting it. Each session takes one lease workflow, shows it live in their document system, then every person runs it on a file from their own desk.</p>
-          <div class="t-archive__meta">Training &middot; Claude</div>
+          <h3>&ldquo;We bought the licences. Usage is flat.&rdquo;</h3>
+          <p>People open Copilot or Claude, type a generic prompt, get a generic answer and go back to the old way. Nobody showed them what it does with their own documents, in their own role.</p>
+          <a class="t-archive__meta t-fam__go" href="#learn">Start with Learn &rarr;</a>
         </div>
         <div class="t-archive__card" data-animate="fade-up" style="--anim-delay:0.08s">
-          <h3>More searches, same five recruiters</h3>
-          <p>A global executive-search team of five, from daily AI users to people who barely open it. They asked for actions they could repeat on Monday and skipped the tool tour. The plan is two days inside Microsoft 365 Copilot on research and prep, with every candidate and client conversation left to the recruiters.</p>
-          <div class="t-archive__meta">Training &middot; Microsoft 365 Copilot &middot; Proposed</div>
+          <h3>&ldquo;Leadership keeps asking where AI fits.&rdquo;</h3>
+          <p>Every team has ideas, and nobody has put them in order. There&rsquo;s no estimate of time saved, no cost, and no answer to what comes first.</p>
+          <a class="t-archive__meta t-fam__go" href="#find">Start with Find &rarr;</a>
         </div>
         <div class="t-archive__card" data-animate="fade-up" style="--anim-delay:0.16s">
-          <h3>Five departments, one ranked list</h3>
-          <p>A software company wanted AI in finance, accounting and payroll, legal, risk and the project office, with no shared view of where to start. Six weeks of Qu&eacute;bec French questionnaires and work sessions feed a scoring model that ranks every idea by time saved and fit with the Microsoft tools they already own.</p>
-          <div class="t-archive__meta">Discovery &middot; Microsoft-first</div>
+          <h3>&ldquo;Everyone has their own AI setup.&rdquo;</h3>
+          <p>Good prompts live in personal chats. When someone leaves, their setup leaves too, and nothing runs until a person sits down and types.</p>
+          <a class="t-archive__meta t-fam__go" href="#build">Start with Build &rarr;</a>
         </div>
         <div class="t-archive__card" data-animate="fade-up" style="--anim-delay:0.24s">
-          <h3>Three partners, one AI system</h3>
-          <p>Each partner had built a private AI setup, so a good workflow helped one person. The proposal joins them into one shared base with about a dozen workflows on top: a daily brief, bilingual reply drafts, NDA review and Q&amp;A over the firm&rsquo;s own files. A partner approves anything before it goes out.</p>
-          <div class="t-archive__meta">Build &middot; Phased &middot; Proposed</div>
+          <h3>&ldquo;Volume is up. Headcount isn&rsquo;t.&rdquo;</h3>
+          <p>Your people spend the day on research, summaries and first drafts. The relationships, judgment and sign-off your clients pay for get whatever time is left.</p>
+          <a class="t-archive__meta t-fam__go" href="#learn">Start with Learn or Build &rarr;</a>
         </div>
       </div>
-      <p class="t-archive__all" style="font-size:0.9rem; color:var(--t-ink-warm);">I keep client names off this page, and yours would stay off too.</p>
     </div>
   </section>
 
-  <!-- How every engagement runs -->
-  <section class="t-offer" id="how-it-works">
+  <!-- The path: learn, find, build, own -->
+  <section class="t-teach t-path" id="path">
+    <div class="container">
+      <div class="t-archive__label">The path</div>
+      <h2 data-animate="fade-up">Learn, find, build, own.</h2>
+      <p class="t-path__intro">Start at the step that matches where you are. Each one is scoped and quoted on its own, and you can stop after any of them. A team that starts with training can come back for a build.</p>
+      <div class="t-teach__grid">
+        <div class="t-teach__card" id="learn" data-animate="fade-up" style="--anim-delay:0.00s">
+          <div class="t-teach__num">01</div>
+          <div class="t-path__step">Learn</div>
+          <h3>Your team uses it on Monday</h3>
+          <p>Hands-on sessions in Claude, Microsoft 365 Copilot or ChatGPT, on your own documents, with a short set of actions for each role. The goal is a team that still uses it a month later.</p>
+          <a href="workshops.html" class="t-teach__link">See training &rarr;</a>
+        </div>
+        <div class="t-teach__card" id="find" data-animate="fade-up" style="--anim-delay:0.08s">
+          <div class="t-teach__num">02</div>
+          <div class="t-path__step">Find</div>
+          <h3>A ranked list of where AI pays off</h3>
+          <p>I map how a department works today and score every idea by time saved, effort and risk. Leadership gets an order to go in, using software you already own.</p>
+          <a href="services.html#discovery" class="t-teach__link">See discovery &rarr;</a>
+        </div>
+        <div class="t-teach__card" id="build" data-animate="fade-up" style="--anim-delay:0.16s">
+          <div class="t-teach__num">03</div>
+          <div class="t-path__step">Build</div>
+          <h3>One shared system in place of ten personal ones</h3>
+          <p>Personal prompts become shared workflows connected to your email, calendar, CRM and files. They run on a schedule or when something arrives, and a person approves anything before it goes out.</p>
+          <a href="services.html#build" class="t-teach__link">See builds &rarr;</a>
+        </div>
+        <div class="t-teach__card" id="own" data-animate="fade-up" style="--anim-delay:0.24s">
+          <div class="t-teach__num">04</div>
+          <div class="t-path__step">Own</div>
+          <h3>Your team runs it without me</h3>
+          <p>Each engagement ends with a guide per workflow and training hours. I plan the handover from the first week, so keeping things running doesn&rsquo;t depend on me.</p>
+          <a href="services.html#own" class="t-teach__link">See handover &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Worries, answered -->
+  <section class="t-offer" id="questions">
     <div class="t-offer__inner" data-animate="fade-up">
-      <div class="t-offer__label">How it works</div>
-      <h2>Fixed scope, your tools, and a team that runs it without me.</h2>
+      <div class="t-offer__label">Before we start</div>
+      <h2>The questions I hear first.</h2>
       <div class="t-offer__steps">
         <div class="t-offer__step" data-animate="fade-up" style="--anim-delay:0.0s">
-          <div class="t-offer__num">01 &middot; Scope</div>
-          <h3>A call, then a written scope</h3>
-          <p>We talk for 30 minutes. You get a scope that splits the work into phases, each with its own quote, so you can stop after any phase.</p>
+          <div class="t-offer__num">Confidentiality</div>
+          <h3>Your documents stay in your accounts</h3>
+          <p>I work inside the tools and accounts you already control, and I sign an NDA before I see anything.</p>
         </div>
         <div class="t-offer__step" data-animate="fade-up" style="--anim-delay:0.1s">
-          <div class="t-offer__num">02 &middot; Work</div>
-          <h3>Inside the tools you own</h3>
-          <p>Claude, Microsoft 365 Copilot, your CRM, your files. You don&rsquo;t buy a new platform, and your documents stay in accounts you control.</p>
+          <div class="t-offer__num">Approval</div>
+          <h3>Nothing goes out without a person</h3>
+          <p>Workflows draft. Someone on your team reads, edits and approves each email, reply or document before it leaves.</p>
         </div>
         <div class="t-offer__step" data-animate="fade-up" style="--anim-delay:0.2s">
-          <div class="t-offer__num">03 &middot; Hand over</div>
-          <h3>Your team runs it</h3>
-          <p>Every engagement ends with guides, a reference your team keeps and training hours. Support after that is optional.</p>
+          <div class="t-offer__num">The human side</div>
+          <h3>Your people keep the work clients value</h3>
+          <p>AI takes the research, summaries and first drafts. Relationships, judgment and sign-off stay with your team.</p>
+        </div>
+        <div class="t-offer__step" data-animate="fade-up" style="--anim-delay:0.0s">
+          <div class="t-offer__num">Adoption</div>
+          <h3>No new tool to roll out</h3>
+          <p>We use the Copilot, Claude or ChatGPT you already pay for, so nobody learns another login.</p>
+        </div>
+        <div class="t-offer__step" data-animate="fade-up" style="--anim-delay:0.1s">
+          <div class="t-offer__num">Language</div>
+          <h3>French or English</h3>
+          <p>Sessions, questionnaires, guides and workflows run in either language, including Qu&eacute;bec French.</p>
+        </div>
+        <div class="t-offer__step" data-animate="fade-up" style="--anim-delay:0.2s">
+          <div class="t-offer__num">Dependence</div>
+          <h3>No consultant on retainer</h3>
+          <p>Your team changes a workflow by editing plain-language instructions. Support after handover is optional.</p>
         </div>
       </div>
       <div class="t-offer__cta" data-animate="fade-up" style="--anim-delay:0.3s">
         <span class="t-offer__guarantee">Scoped and quoted per engagement</span>
-        <span class="t-offer__guarantee">French or English</span>
+        <span class="t-offer__guarantee">Free 30-minute first call</span>
         <a href="https://calendly.com/alex-dankoff/screening-call" class="t-btn t-btn--primary">Book a call</a>
       </div>
     </div>
