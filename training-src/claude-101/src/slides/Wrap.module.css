@@ -50,3 +50,39 @@
 
 .noPrint {}
 @media print { .noPrint { display: none !important; } }
+
+/* 6.1 roles */
+.roles { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--s-2); margin-bottom: var(--s-6); }
+@media (max-width: 900px) { .roles { grid-template-columns: repeat(2, 1fr); } }
+.roleTab {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  padding: var(--s-3);
+  border-radius: var(--r-card);
+  border: 1px solid var(--line);
+  background: var(--key);
+  font-family: var(--font-display);
+  font-size: 17px;
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color var(--dur-hover) var(--ease);
+}
+.roleTab svg { color: var(--accent-ink); flex: none; }
+.roleTab:hover { border-color: var(--accent); }
+.roleTab[aria-selected="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.cases { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4); }
+@media (max-width: 1100px) { .cases { grid-template-columns: 1fr; } }
+.case { display: flex; flex-direction: column; gap: var(--s-2); padding: var(--s-6); border-radius: var(--r-card); border: 1px solid var(--line); background: var(--key); box-shadow: var(--card-shadow); }
+.caseTool { align-self: flex-start; padding: 2px 10px; border-radius: var(--r-chip); background: var(--accent-soft); color: var(--accent-ink); font-size: var(--fs-12); font-weight: 600; }
+.caseTitle { font-family: var(--font-display); font-size: var(--fs-28); line-height: 1.1; }
+.split2 { margin: 0 0 auto; display: flex; flex-direction: column; gap: var(--s-1); }
+.split2 > div { display: grid; grid-template-columns: 56px 1fr; gap: var(--s-2); }
+.split2 dt { font-size: var(--fs-12); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-muted); padding-top: 2px; }
+.split2 dd { margin: 0; font-size: var(--fs-14); }
+.fourD { display: grid; grid-template-columns: auto repeat(4, minmax(0, 1fr)); gap: var(--s-2) var(--s-4); align-items: baseline; margin-top: var(--s-4); padding-top: var(--s-3); border-top: 1px solid var(--line); }
+@media (max-width: 1100px) { .fourD { grid-template-columns: 1fr; } }
+.fourD p { margin: 0; font-size: 13px; color: var(--ink-muted); }
+.fourD b { color: var(--ink); }
+.fourDTitle { font-family: var(--font-display); font-size: 18px; font-weight: 400; }
+.credit { grid-column: 1 / -1; font-size: 11px; color: var(--ink-muted); }
