@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { DeckContext, flatten, sectionProgress, type DeckApi } from "./deck";
-import { SECTIONS } from "./sections";
+import { SECTIONS, BRAND } from "./sections";
 import { useTheme } from "./hooks/useTheme";
 import { useMediaQuery } from "./hooks/useMediaQuery";
 import { useFit } from "./hooks/useFit";
@@ -9,8 +9,8 @@ import { Icon } from "./components/Icon";
 import { Mark } from "./components/Mark";
 import s from "./App.module.css";
 
-const SEEN_KEY = "c101:seen";
-const LAST_KEY = "c101:last";
+const SEEN_KEY = `${BRAND.storage}:seen`;
+const LAST_KEY = `${BRAND.storage}:last`;
 
 function readSeen(): Set<string> {
   try {
@@ -79,7 +79,7 @@ export default function App() {
       else history.pushState(null, "", `#${key}`);
     }
     firstSync.current = false;
-    document.title = `${current.title} · Claude 101`;
+    document.title = `${current.title} · ${BRAND.name}`;
     setSeen((prev) => {
       if (prev.has(key)) return prev;
       const next = new Set(prev).add(key);
@@ -167,7 +167,7 @@ export default function App() {
           <button type="button" className={s.brand} onClick={() => go(0)}>
             <Mark size={26} />
             <span>
-              <span className={s.brandTitle}>Claude 101</span>
+              <span className={s.brandTitle}>{BRAND.name}</span>
               <span className={s.brandSub}>An interactive course</span>
             </span>
           </button>

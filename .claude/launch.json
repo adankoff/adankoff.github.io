@@ -19,6 +19,17 @@
         "training-src/plans/review/server.mjs"
       ],
       "port": 5191
+    },
+    {
+      "name": "claude-101-leasing",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "training-src/claude-101",
+        "run",
+        "dev:leasing"
+      ],
+      "port": 5192
     }
   ]
 }

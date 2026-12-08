@@ -12,7 +12,9 @@
     "isolatedModules": true,
     "skipLibCheck": true,
     "noEmit": true,
-    "types": ["vite/client"]
+    "types": ["vite/client", "node"],
+    "baseUrl": ".",
+    "paths": { "@variant/*": ["src/variants/generic/*"] }
   },
   "include": ["src", "vite.config.ts"]
 }
