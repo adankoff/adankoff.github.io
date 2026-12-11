@@ -6,7 +6,10 @@ import w from "./Wrap.module.css";
 
 /* ---------------- 6.1 Quick reference ---------------- */
 
-const REF: { title: string; items: [string, string][] }[] = [
+export type RefGroup = { title: string; items: [string, string][] };
+
+// Shared slides carry the generic course. A variant that teaches more passes its own lists.
+export const REF: RefGroup[] = [
   {
     title: "A strong prompt",
     items: [
@@ -28,23 +31,12 @@ const REF: { title: string; items: [string, string][] }[] = [
     ],
   },
   {
-    title: "Before you use it",
-    items: [
-      ["Risk", "What happens if this is wrong?"],
-      ["Reason", "Ask for the source or reasoning."],
-      ["Challenge", "Test the assumptions."],
-      ["Review", "A person checks it before it's shared."],
-    ],
-  },
-  {
     title: "Where it goes",
     items: [
       ["Prompt", "A one-off task."],
       ["Project", "Recurring work with the same files."],
       ["Skill", "A method many people run the same way."],
       ["Artifact", "Something to use, change and share."],
-      ["Hand-off", "A multi-step task that ends in a file."],
-      ["Scheduled task", "Work that repeats on a timetable."],
     ],
   },
   {
@@ -58,7 +50,7 @@ const REF: { title: string; items: [string, string][] }[] = [
   },
 ];
 
-export function QuickRef() {
+export function QuickRef({ groups = REF }: { groups?: RefGroup[] }) {
   return (
     <div>
       <Head title="Keep this: quick reference" />
@@ -70,7 +62,7 @@ export function QuickRef() {
           </button>
         </div>
         <div className={w.refGrid}>
-          {REF.map((g) => (
+          {groups.map((g) => (
             <section key={g.title} className={w.refCol}>
               <h2 className={w.refTitle}>{g.title}</h2>
               <dl className={w.refList}>
@@ -91,11 +83,10 @@ export function QuickRef() {
 
 /* ---------------- 6.2 Glossary ---------------- */
 
-const GLOSSARY: [string, string][] = [
+export const GLOSSARY: [string, string][] = [
   ["Artifact", "Something Claude builds beside the chat: a document, table, chart, diagram or small app."],
   ["Chat", "One conversation. Start a new one for each new topic."],
   ["Connector", "An approved link to another tool, such as email or file storage, using the access you already have."],
-  ["Cowork", "Where you hand Claude a multi-step task on your files. It shows its plan and each step, and you can stop it."],
   ["Context", "The background Claude needs: goal, role, documents, constraints, what good looks like."],
   ["Effort", "How long Claude thinks before answering. Higher for hard, multi-step problems."],
   ["Hallucination", "A confident answer that is made up. Ask for the source to catch it."],
@@ -110,12 +101,12 @@ const GLOSSARY: [string, string][] = [
   ["Usage limit", "How much you can use Claude in a period. Long chats and big files use more."],
 ];
 
-export function Glossary() {
+export function Glossary({ terms = GLOSSARY }: { terms?: [string, string][] }) {
   return (
     <div>
       <Head title="Glossary" />
       <dl className={w.glossary}>
-        {GLOSSARY.map(([term, def]) => (
+        {terms.map(([term, def]) => (
           <div key={term}>
             <dt>{term}</dt>
             <dd>{def}</dd>
@@ -146,12 +137,6 @@ const LEVELS: { icon: IconName; title: string; body: string; prompt: string }[] 
     title: "Automate it",
     body: "Have Claude run it on a schedule, using connectors to reach the files, and send you a draft to review.",
     prompt: "Every first Monday of the month at 8 am, run the Monthly vendor report Skill on the latest vendor spreadsheet and send me the draft to review.",
-  },
-  {
-    icon: "code",
-    title: "Build it",
-    body: "Propose a Skill or tool for your team's process, and build it with the people who run it. That's Claude 201.",
-    prompt: "Here is how my team handles [process] today, step by step. Suggest which steps a shared Skill could do, what stays with people, and what the Skill would need from us.",
   },
 ];
 

@@ -6,7 +6,8 @@ import { Tour, PlusButton, Models, SetUp, Usage } from "../../slides/Desktop";
 import { TwoPrompts, Anatomy, Steer, Documents, Checks, YourTurn } from "../../slides/Prompts";
 import { Holds, Build, Loop, Library } from "../../slides/Projects";
 import { WhatSkill, MakeSkill, SkillAnatomy, RunCheck } from "../../slides/Skills";
-import { QuickRef, Glossary, Done } from "../../slides/Wrap";
+import { Done } from "../../slides/Wrap";
+import { LeasingQuickRef, LeasingGlossary } from "./wrap";
 import { RightTool, Sources, HandOff, Schedule, Workbook, ExcelCheck } from "../../slides/More";
 import { HeatMap, Center3D, LeaseApp, InstallApp, DealCalc, FiveMore } from "./Possible";
 
@@ -120,8 +121,8 @@ export const SECTIONS: SectionDef[] = [
     title: "Wrap-up",
     blurb: "A quick-reference card and a glossary.",
     slides: [
-      { id: "reference", title: "Quick reference", Component: QuickRef },
-      { id: "glossary", title: "Glossary", Component: Glossary },
+      { id: "reference", title: "Quick reference", Component: LeasingQuickRef },
+      { id: "glossary", title: "Glossary", Component: LeasingGlossary },
       { id: "done", title: "Done", Component: Done },
     ],
   },

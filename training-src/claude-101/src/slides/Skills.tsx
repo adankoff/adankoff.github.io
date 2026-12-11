@@ -317,7 +317,8 @@ const FOLLOW: { id: string; check: string; you: string; claude: ReactNode }[] = 
   },
 ];
 
-export function RunCheck() {
+// tags: relabel the check names (the generic variant doesn't teach the four checks).
+export function RunCheck({ tags = {} }: { tags?: Record<string, string> }) {
   const [done, setDone] = useState<string[]>([]);
   return (
     <div>
@@ -350,7 +351,7 @@ export function RunCheck() {
               disabled={done.includes(f.id)}
               onClick={() => setDone((d) => [...d, f.id])}
             >
-              <span className={k.checkTag}>{f.check}</span> “{f.you}”
+              <span className={k.checkTag}>{tags[f.id] ?? f.check}</span> “{f.you}”
             </button>
           ))}
           {done.length === FOLLOW.length && (
