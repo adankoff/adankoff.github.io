@@ -1,0 +1,56 @@
+.diagram { display: grid; grid-template-columns: minmax(0, 1fr) 70px minmax(0, 1.15fr) 70px minmax(0, 1fr); align-items: center; height: 300px; }
+.node { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: var(--s-4); border-radius: var(--r-card); border: 1px solid var(--line); background: var(--key); box-shadow: var(--card-shadow); text-align: center; font-size: var(--fs-14); }
+.node > svg { color: var(--accent-ink); }
+.server { align-items: stretch; border: 2px solid var(--accent); gap: var(--s-2); }
+.serverHead { display: flex; align-items: center; justify-content: center; gap: 6px; font-weight: 600; margin-bottom: 4px; }
+.prim { display: flex; align-items: center; gap: 8px; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); font-weight: 600; font-size: var(--fs-14); cursor: pointer; }
+.prim:hover { border-color: var(--accent); }
+.prim[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-ink); }
+.wire { position: relative; height: 2px; background: repeating-linear-gradient(90deg, var(--accent) 0 6px, transparent 6px 11px); }
+.wire span { position: absolute; top: -22px; left: 0; right: 0; text-align: center; font-size: 11px; font-weight: 600; color: var(--ink-muted); }
+.items { height: 60px; display: flex; align-items: center; padding: 0 var(--s-4); border-radius: var(--r-card); border: 1px dashed var(--line); }
+.itemCode { padding: 4px 10px; border-radius: 8px; background: var(--surface); font-family: var(--font-mono); font-size: 13px; }
+
+.path { display: grid; grid-template-columns: minmax(0, 1fr) 40px minmax(0, 1fr) 40px minmax(0, 1fr); align-items: center; height: 220px; }
+.pathBox { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; height: 170px; padding: var(--s-4); border-radius: var(--r-card); border: 1px solid var(--line); background: var(--key); box-shadow: var(--card-shadow); text-align: center; font-size: var(--fs-14); }
+.pathBox svg { color: var(--accent-ink); }
+.pathBox[data-hi] { border: 2px solid var(--accent); }
+.arrow { height: 2px; margin: 0 6px; background: var(--accent); position: relative; }
+.arrow::after { content: ""; position: absolute; right: -2px; top: -4px; border: 5px solid transparent; border-left-color: var(--accent); }
+.facts { display: flex; flex-direction: column; gap: var(--s-2); }
+.fact { display: flex; align-items: center; gap: 8px; padding: 10px var(--s-4); border-radius: 10px; background: var(--key); border: 1px solid var(--line); font-size: 15px; }
+.fact svg { color: var(--ok); }
+
+.settings { display: grid; grid-template-columns: 150px minmax(0, 1fr); height: 100%; }
+.setSide { display: flex; flex-direction: column; gap: 2px; padding: 14px 10px; background: var(--app-side); border-right: 1px solid var(--app-line); font-size: 13px; }
+.setSide span { padding: 6px 10px; border-radius: 7px; }
+.setSide span[data-on] { background: var(--app-hover); font-weight: 600; }
+.setMain { position: relative; padding: 18px 22px; display: flex; flex-direction: column; gap: 8px; }
+.setHead { display: flex; align-items: center; justify-content: space-between; font-weight: 600; font-size: 16px; margin-bottom: 6px; }
+.addBtn { padding: 4px 12px; border-radius: 999px; border: 1px solid var(--app-line); font-size: 12px; transition: box-shadow 0.2s; }
+.addBtn[data-hi] { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.conn { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--app-line); font-size: 13.5px; }
+.conn > span:last-child { margin-left: auto; font-size: 12px; }
+.connIcon { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 7px; background: var(--app-hover); font-weight: 700; font-size: 12px; }
+.dialog { position: absolute; left: 40px; right: 40px; top: 70px; display: flex; flex-direction: column; gap: 10px; padding: 18px; border-radius: 14px; border: 1px solid var(--app-line); background: var(--app-bg); box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18); font-size: 13.5px; }
+.inp { padding: 8px 10px; border-radius: 8px; border: 1px solid var(--app-line); font-family: var(--font-mono); font-size: 12px; }
+.dlgBtns { display: flex; justify-content: flex-end; gap: 8px; }
+.dlgBtns span { padding: 6px 14px; border-radius: 999px; border: 1px solid var(--app-line); font-weight: 600; font-size: 12.5px; }
+.dlgBtns span[data-primary] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.scope { display: flex; align-items: center; gap: 8px; }
+.scope svg { color: var(--ok); }
+.scope[data-warn] { color: var(--bad); font-weight: 600; }
+.scope[data-warn] svg { color: var(--bad); }
+.plusMenu { left: auto; right: 40px; width: 280px; top: 120px; }
+.plusRow { display: flex; align-items: center; justify-content: space-between; }
+.miniSwitch { width: 28px; height: 16px; border-radius: 999px; background: var(--app-line); position: relative; }
+.miniSwitch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; border-radius: 50%; background: #fff; }
+.miniSwitch[data-on] { background: var(--accent); }
+.miniSwitch[data-on]::after { left: 14px; }
+
+.permTable { display: flex; flex-direction: column; padding: 10px 18px; }
+.permRow { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--app-line); }
+.permRow:last-child { border-bottom: 0; }
+.seg { display: inline-flex; padding: 2px; border-radius: 999px; border: 1px solid var(--app-line); }
+.seg button { padding: 4px 10px; border: 0; border-radius: 999px; background: none; font-size: 12px; color: var(--app-muted); cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); font-weight: 600; }
