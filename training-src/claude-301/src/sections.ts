@@ -9,6 +9,7 @@ import { BuildOrUse, ToolCall, AgentSdk } from "./slides/Api";
 import { DoneWhen, Eval, Transcript, Failures, Injection } from "./slides/Test";
 import { Design, Checks, RunWatch } from "./slides/Capstone";
 import { WhichTool, QuickRef, Done } from "./slides/Wrap";
+import { CheckAgent, CheckCowork, CheckChrome, CheckMcp, CheckCode, CheckApi, CheckTest } from "./slides/Checkpoint";
 
 export const SECTIONS: SectionDef[] = [
   {
@@ -32,6 +33,7 @@ export const SECTIONS: SectionDef[] = [
       { id: "tools", title: "Tools", Component: Tools },
       { id: "permissions", title: "Permissions", Component: Permissions },
       { id: "trust", title: "When to trust it", Component: Trust },
+      { id: "yourturn", title: "Your turn", Component: CheckAgent },
     ],
   },
   {
@@ -45,6 +47,7 @@ export const SECTIONS: SectionDef[] = [
       { id: "approvals", title: "Answer approvals", Component: Approvals },
       { id: "long", title: "Long tasks", Component: LongTasks },
       { id: "schedule", title: "Put it on a schedule", Component: Schedule },
+      { id: "yourturn", title: "Your turn", Component: CheckCowork },
     ],
   },
   {
@@ -57,6 +60,7 @@ export const SECTIONS: SectionDef[] = [
       { id: "sites", title: "Modes and sites", Component: Sites },
       { id: "injection", title: "Pages that give orders", Component: PageInjection },
       { id: "jobs", title: "Good and bad jobs", Component: GoodJobs },
+      { id: "yourturn", title: "Your turn", Component: CheckChrome },
     ],
   },
   {
@@ -69,6 +73,7 @@ export const SECTIONS: SectionDef[] = [
       { id: "remote", title: "Remote or local", Component: RemoteLocal },
       { id: "add", title: "Add a connector", Component: AddConnector },
       { id: "perms", title: "Tool permissions", Component: ToolPerms },
+      { id: "yourturn", title: "Your turn", Component: CheckMcp },
     ],
   },
   {
@@ -82,6 +87,7 @@ export const SECTIONS: SectionDef[] = [
       { id: "modes", title: "Permission modes", Component: CodeModes },
       { id: "review", title: "Review the change", Component: Review },
       { id: "setup", title: "Teach it your project", Component: ProjectSetup },
+      { id: "yourturn", title: "Your turn", Component: CheckCode },
     ],
   },
   {
@@ -93,6 +99,7 @@ export const SECTIONS: SectionDef[] = [
       { id: "build", title: "App or custom agent", Component: BuildOrUse },
       { id: "toolcall", title: "One tool call", Component: ToolCall },
       { id: "sdk", title: "The Agent SDK", Component: AgentSdk },
+      { id: "yourturn", title: "Your turn", Component: CheckApi },
     ],
   },
   {
@@ -106,6 +113,7 @@ export const SECTIONS: SectionDef[] = [
       { id: "log", title: "Read the run log", Component: Transcript },
       { id: "fail", title: "How automations fail", Component: Failures },
       { id: "injection", title: "Layers against injection", Component: Injection },
+      { id: "yourturn", title: "Your turn", Component: CheckTest },
     ],
   },
   {
