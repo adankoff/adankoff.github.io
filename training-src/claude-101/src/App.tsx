@@ -216,7 +216,7 @@ export default function App() {
               <Icon name={theme === "dark" ? "sun" : "moon"} />
             </button>
             <span className={s.keysHint}>
-              <kbd>←</kbd> <kbd>→</kbd> move · <kbd>1</kbd>–<kbd>6</kbd> sections
+              <kbd>←</kbd> <kbd>→</kbd> move · <kbd>0</kbd>–<kbd>{SECTIONS.length - 1}</kbd> sections
             </span>
           </div>
         </aside>

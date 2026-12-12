@@ -1,5 +1,6 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { sectionProgress, useDeck } from "../deck";
+import { BRAND } from "../sections";
 import { Head } from "../components/Kit";
 import { Icon } from "../components/Icon";
 import { Mark } from "../components/Mark";
@@ -17,7 +18,7 @@ export function Welcome() {
         <Mark size={44} className={st.heroMark} />
         <h1 className={st.heroTitle}>
           Claude 101
-          <span className={st.heroSub}>Work with Claude, from your first prompt to your first Artifact.</span>
+          <span className={st.heroSub}>{(BRAND as { tagline?: string }).tagline ?? "Work with Claude, from your first prompt to your first Artifact."}</span>
         </h1>
         <div className={st.heroActions}>
           <button type="button" className={u.btn} onClick={next}>
