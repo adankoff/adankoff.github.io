@@ -1,0 +1,27 @@
+.calc { display: flex; flex-direction: column; gap: var(--s-3); }
+.calcIn { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-4); }
+.zones { display: flex; gap: 6px; }
+.zones button { min-width: 40px; justify-content: center; }
+.results { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3); }
+.result { display: flex; flex-direction: column; gap: 2px; padding: var(--s-3) var(--s-4); border-radius: var(--r-card); border: 1px solid var(--line); background: var(--bg); font-size: 13px; }
+.result strong { font-family: var(--font-display); font-size: 26px; font-weight: 500; }
+.result span:last-child { align-self: flex-start; }
+.result[data-best] { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 8%, var(--key)); }
+.footer { margin: 0; font-size: 11px; font-family: var(--font-mono); color: var(--ink-muted); }
+.answer { padding: var(--s-3) var(--s-4); border-radius: var(--r-card); border: 1px dashed var(--line); background: var(--surface); }
+.answer p { margin: 0; }
+.stage { height: 300px; }
+.empty { height: 100%; display: grid; place-items: center; border-radius: var(--r-modal); border: 1.5px dashed var(--line); }
+.part { display: flex; flex-direction: column; gap: 2px; padding: var(--s-3) var(--s-4); border-radius: var(--r-card); border: 1px solid var(--line); border-left: 4px solid var(--pc); background: var(--key); }
+.part[data-part="ctx"] { --pc: var(--part-ctx); }
+.part[data-part="src"] { --pc: var(--part-src); }
+.part[data-part="out"] { --pc: var(--part-out); }
+.part[data-part="chk"] { --pc: var(--part-chk); }
+.ctrls { display: flex; flex-wrap: wrap; gap: var(--s-4); margin-bottom: var(--s-4); }
+.status { padding: 3px 10px; border-radius: var(--r-chip); border: 1px solid var(--line); background: var(--key); font-size: 12px; font-weight: 600; cursor: pointer; color: var(--ink); }
+.status:disabled { cursor: default; }
+.status[data-s="Reviewing"] { background: color-mix(in srgb, var(--part-out) 25%, var(--key)); }
+.status[data-s="Renewed"] { background: color-mix(in srgb, var(--ok) 18%, var(--key)); color: var(--ok); }
+.draft { min-height: 110px; margin-top: var(--s-4); padding: var(--s-3) var(--s-4); border-radius: var(--r-card); background: var(--surface); font-size: 14px; }
+.draft p { margin: 4px 0 0; }
+.roles { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }

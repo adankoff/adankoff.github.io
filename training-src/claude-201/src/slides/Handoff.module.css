@@ -1,0 +1,18 @@
+.ask { margin: 0 0 var(--s-3); padding: var(--s-3) var(--s-4); border-radius: 12px; background: var(--surface); font-size: 14px; }
+.out { display: flex; align-items: center; gap: var(--s-2); margin-top: var(--s-3); padding: var(--s-3) var(--s-4); border-radius: var(--r-card); border: 1px dashed var(--line); font-size: 14px; color: var(--ink-muted); }
+.out span { margin-left: auto; font-size: 12px; font-weight: 600; }
+.out[data-ready] { border-style: solid; border-color: var(--ok); color: var(--ink); }
+.out[data-ready] span { color: var(--ok); }
+.folderBar { display: flex; align-items: center; gap: var(--s-2); padding: var(--s-3) var(--s-4); border-radius: var(--r-card); border: 1px solid var(--line); background: var(--key); font-weight: 600; }
+.folderBar svg { color: var(--accent-ink); }
+.folderBar span { margin-left: auto; font-weight: 400; }
+.briefPart { border-left: 4px solid var(--pc); }
+.briefPart[data-part="src"] { --pc: var(--part-src); }
+.briefPart[data-part="task"] { --pc: var(--part-task); }
+.briefPart[data-part="out"] { --pc: var(--part-out); }
+.briefPart[data-part="chk"] { --pc: var(--part-chk); }
+.form { display: flex; flex-direction: column; gap: var(--s-3); }
+.freq, .where { display: flex; flex-wrap: wrap; gap: 6px; }
+.runs { display: flex; flex-direction: column; gap: 6px; }
+.run { display: flex; align-items: center; gap: var(--s-2); padding: 8px var(--s-3); border-radius: var(--r-key); border: 1px solid var(--line); background: var(--key); font-size: 13px; }
+.run svg { color: var(--ok); }
