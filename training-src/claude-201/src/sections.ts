@@ -7,6 +7,7 @@ import { ToolNotAnswer, BuildForOthers, KeepData, CallClaude, ShareTool } from "
 import { AskOrHand, FolderGoal, Steer, ReviewPoints, Schedule } from "./slides/Handoff";
 import { Owners, Versions, Rings, NeverIn, Retire } from "./slides/Safe";
 import { MapProcess, StagePrompt, StageSkill, StageSchedule } from "./slides/Capstone";
+import { CheckSkills, CheckProjects, CheckConnectors, CheckTools, CheckHandoff, CheckSafe } from "./slides/Checks";
 import { WhichOne, QuickRef, Glossary, Done } from "./slides/Wrap";
 
 export const SECTIONS: SectionDef[] = [
@@ -32,6 +33,7 @@ export const SECTIONS: SectionDef[] = [
       { id: "fix", title: "Fix what the test found", Component: FixIt },
       { id: "share", title: "Share it", Component: ShareSkill },
       { id: "breaks", title: "When it breaks", Component: WhenItBreaks },
+      { id: "check", title: "Your turn", Component: CheckSkills },
     ],
   },
   {
@@ -45,6 +47,7 @@ export const SECTIONS: SectionDef[] = [
       { id: "files", title: "What goes in", Component: InOrOut },
       { id: "share", title: "Who can change it", Component: WhoCan },
       { id: "test", title: "Test it with a newcomer", Component: TestProject },
+      { id: "check", title: "Your turn", Component: CheckProjects },
     ],
   },
   {
@@ -57,6 +60,7 @@ export const SECTIONS: SectionDef[] = [
       { id: "people", title: "Different people, different answers", Component: SameConnector },
       { id: "act", title: "Reading versus acting", Component: ReadAct },
       { id: "pick", title: "Only what the job needs", Component: PickConnectors },
+      { id: "check", title: "Your turn", Component: CheckConnectors },
     ],
   },
   {
@@ -70,6 +74,7 @@ export const SECTIONS: SectionDef[] = [
       { id: "data", title: "Tools that keep data", Component: KeepData },
       { id: "ai", title: "Tools that ask Claude", Component: CallClaude },
       { id: "share", title: "Share with the right role", Component: ShareTool },
+      { id: "check", title: "Your turn", Component: CheckTools },
     ],
   },
   {
@@ -83,6 +88,7 @@ export const SECTIONS: SectionDef[] = [
       { id: "steer", title: "Steer the plan", Component: Steer },
       { id: "stops", title: "Where it stops", Component: ReviewPoints },
       { id: "schedule", title: "Put it on a schedule", Component: Schedule },
+      { id: "check", title: "Your turn", Component: CheckHandoff },
     ],
   },
   {
@@ -96,6 +102,7 @@ export const SECTIONS: SectionDef[] = [
       { id: "rings", title: "Roll out in rings", Component: Rings },
       { id: "never", title: "What never goes in", Component: NeverIn },
       { id: "retire", title: "Retire what nobody uses", Component: Retire },
+      { id: "check", title: "Your turn", Component: CheckSafe },
     ],
   },
   {
