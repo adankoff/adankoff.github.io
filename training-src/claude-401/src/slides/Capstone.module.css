@@ -1,0 +1,53 @@
+.big { font-size: 20px; }
+.muted { color: var(--ink-muted); margin: 0; }
+
+/* 8.1 */
+.briefRow { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--s-6); }
+.facts { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3); align-content: start; }
+.company { grid-column: 1 / -1; display: flex; align-items: center; gap: var(--s-4); padding: var(--s-3) var(--s-4); border-radius: var(--r-card); background: var(--surface); border: 1px solid var(--line); }
+.company > span:last-child { display: flex; flex-direction: column; }
+.company strong { font-family: var(--font-display); font-weight: 500; font-size: 22px; }
+.company span span { font-size: 13px; color: var(--ink-muted); }
+.logo { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 12px; background: #2f5d50; color: #f4efe4; font-family: var(--font-display); font-size: 17px; }
+.fact { display: grid; grid-template-columns: 22px 1fr; gap: 2px var(--s-2); align-content: start; height: 98px; padding: var(--s-3) var(--s-4); border-radius: var(--r-card); border: 1px solid var(--line); background: var(--key); text-align: left; cursor: pointer; }
+.fact svg { color: var(--accent-ink); }
+.fact[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.factLabel { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-muted); }
+.factValue { grid-column: 1 / -1; font-size: 15px; }
+
+/* 8.2 */
+.buildRow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-8); align-items: start; }
+.builder { display: flex; flex-direction: column; gap: var(--s-4); }
+.qTabs { display: flex; gap: var(--s-2); }
+.qTab { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: var(--key); font-family: var(--font-mono); cursor: pointer; }
+.qTab[data-done] { background: var(--accent-soft); color: var(--accent-ink); }
+.qTab[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.q { font-size: 30px; }
+.opts { display: flex; flex-direction: column; gap: var(--s-2); }
+.opt { padding: var(--s-3) var(--s-4); border-radius: var(--r-card); border: 1px solid var(--line); background: var(--key); font-family: var(--font-display); font-size: 19px; text-align: left; cursor: pointer; }
+.opt:hover { border-color: var(--accent); }
+.opt[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.feedback { height: 96px; }
+.feedback p { margin: 0; }
+.builder > .feedback + button { align-self: flex-start; }
+.page { padding: var(--s-6); border-radius: 4px; background: var(--key); border: 1px solid var(--line); box-shadow: 0 2px 0 var(--key-edge), var(--card-shadow); }
+.pageHead { display: flex; justify-content: space-between; align-items: center; padding-bottom: var(--s-3); margin-bottom: var(--s-3); border-bottom: 2px solid var(--ink); font-family: var(--font-display); font-size: 20px; }
+.pageHead strong { font-weight: 500; }
+.planList { margin: 0; display: flex; flex-direction: column; }
+.planList > div { display: grid; grid-template-columns: 140px 1fr; gap: var(--s-3); padding: 10px 0; border-bottom: 1px solid var(--line); min-height: 60px; }
+.planList > div:last-child { border-bottom: 0; }
+.planList dt { font-weight: 600; font-size: 13px; }
+.planList dd { margin: 0; font-size: 15px; }
+.planList > div[data-score="0"] dd { color: var(--bad); }
+.planList > div[data-score="1"] dd { color: color-mix(in srgb, var(--cat-system) 60%, var(--ink)); }
+
+/* 8.3 */
+.checks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--s-2); }
+.checks li { display: flex; gap: var(--s-3); padding: var(--s-3) var(--s-4); border-radius: var(--r-key); border: 1px solid var(--line); background: var(--key); min-height: 62px; }
+.checks li[data-ok] { border-color: color-mix(in srgb, var(--ok) 45%, var(--line)); }
+.checks li > span:last-child { display: flex; flex-direction: column; }
+.checks strong { font-weight: 600; font-size: 15px; }
+.checkIcon { display: grid; place-items: center; flex: none; width: 22px; height: 22px; border-radius: 6px; background: color-mix(in srgb, var(--bad) 14%, var(--key)); color: var(--bad); }
+li[data-ok] .checkIcon { background: var(--ok); color: #fff; }
+.fix { font-size: 13px; color: var(--ink-muted); }
+.checks li.checkActions { border: 0; background: none; padding: var(--s-2) 0 0; gap: var(--s-3); min-height: 0; }

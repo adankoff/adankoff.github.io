@@ -1,0 +1,66 @@
+.hero { position: relative; max-width: 760px; padding: var(--s-4) 0 var(--s-8); }
+.heroMark { margin-bottom: var(--s-3); }
+.heroTitle { font-size: clamp(44px, 7vw, 76px); line-height: 1; }
+.heroSub {
+  display: block;
+  margin-top: var(--s-3);
+  font-size: clamp(22px, 2.6vw, 30px);
+  font-style: italic;
+  color: var(--ink-muted);
+  line-height: 1.2;
+}
+.heroLede { margin: var(--s-6) 0 0; font-size: 18px; max-width: 600px; text-wrap: pretty; }
+.heroActions { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-6); }
+
+.cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: var(--s-3);
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  width: 100%;
+  height: 100%;
+  padding: var(--s-4) var(--s-4) var(--s-3);
+  border-radius: var(--r-card);
+  border: 1px solid var(--line);
+  background: var(--key);
+  box-shadow: var(--card-shadow);
+  text-align: left;
+  cursor: pointer;
+  transition: transform var(--dur-hover) var(--ease), border-color var(--dur-hover) var(--ease);
+}
+.card:hover { transform: translateY(-2px); border-color: var(--accent); }
+.card[data-soon] { background: var(--surface); box-shadow: none; }
+.cardNum { font-family: var(--font-mono); font-size: var(--fs-12); color: var(--accent-ink); }
+.cardTitle { font-family: var(--font-display); font-size: var(--fs-20); line-height: 1.15; }
+.cardBlurb { font-size: 13px; color: var(--ink-muted); flex: 1; }
+.cardFoot { display: flex; align-items: center; gap: var(--s-2); font-size: var(--fs-12); color: var(--ink-muted); }
+.bar { flex: 1; height: 4px; border-radius: 4px; background: var(--line); overflow: hidden; }
+.bar span { display: block; height: 100%; background: var(--accent); }
+.soon { font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; font-size: 10px; }
+
+.cards { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+
+/* Roles */
+.roles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--s-3); margin-bottom: var(--s-6); }
+.role { display: flex; flex-direction: column; gap: var(--s-2); padding: var(--s-4); border-radius: var(--r-card); border: 1px solid var(--line); background: var(--key); text-align: left; cursor: pointer; transition: border-color var(--dur-hover) var(--ease); }
+.role:hover { border-color: var(--accent); }
+.role[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); box-shadow: var(--card-shadow); }
+.roleIcon { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: var(--surface); color: var(--accent-ink); }
+.role[aria-pressed="true"] .roleIcon { background: var(--accent); color: var(--on-accent); }
+.roleName { font-family: var(--font-display); font-size: 19px; line-height: 1.15; }
+.rolePerson { font-size: 12px; color: var(--ink-muted); }
+.roleBody { display: grid; grid-template-columns: 1.1fr 1fr; gap: var(--s-6); height: 300px; }
+.jobs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--s-2); }
+.jobs li { display: flex; gap: var(--s-3); padding: var(--s-3) var(--s-4); border-radius: var(--r-key); background: var(--key); border: 1px solid var(--line); font-size: 15px; }
+.jobs li svg { flex: none; margin-top: 3px; color: var(--accent-ink); }
+.secMap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-2); align-content: start; }
+.secCell { display: flex; align-items: center; gap: var(--s-2); padding: var(--s-2) var(--s-3); border-radius: var(--r-key); border: 1px solid var(--line); font-size: 13px; color: var(--ink-muted); background: var(--surface); transition: all var(--dur-hover) var(--ease); }
+.secCell[data-on] { color: var(--ink); background: var(--key); border-color: var(--accent); font-weight: 600; }
+.secCell b { font-family: var(--font-mono); font-weight: 500; font-size: 12px; color: var(--accent-ink); }
