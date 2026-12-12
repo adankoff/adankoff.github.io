@@ -1,0 +1,47 @@
+/* Answer or act */
+.chatPad, .agentPad { display: flex; flex-direction: column; gap: 14px; padding: 20px 24px; height: 100%; }
+.goal { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 10px; background: var(--app-hover); font-size: 13px; font-weight: 600; }
+.taskRow { display: flex; align-items: center; gap: 10px; font-size: 14px; }
+.taskDot { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: color-mix(in srgb, var(--ok) 18%, transparent); color: var(--ok); flex: none; }
+.taskDot[data-s="ask"] { background: var(--accent-soft); color: var(--accent-ink); }
+
+/* Loop */
+.loopBox { display: grid; grid-template-columns: 1fr; gap: var(--s-3); }
+.loopSvg { width: 100%; height: 300px; }
+.loopPath { fill: none; stroke: var(--line); stroke-width: 2; }
+.loopFlow { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-dasharray: 7 9; opacity: 0; }
+.loopFlow[data-on] { opacity: 1; animation: flow 1.2s linear infinite; }
+@keyframes flow { to { stroke-dashoffset: -32; } }
+@media (prefers-reduced-motion: reduce) { .loopFlow[data-on] { animation: none; } }
+.node circle, .node rect { fill: var(--key); stroke: var(--line); stroke-width: 2; transition: fill 0.25s, stroke 0.25s; }
+.node text { font-family: var(--font-ui); font-size: 15px; font-weight: 600; fill: var(--ink-muted); }
+.node[data-on] circle, .node[data-on] rect { fill: var(--accent-soft); stroke: var(--accent); }
+.node[data-on] text { fill: var(--accent-ink); }
+
+/* Tools */
+.toolPick { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-2); }
+.toolPick button { padding: 8px 12px; font-size: 13px; }
+.flow { display: grid; grid-template-columns: minmax(0, 1fr) 22px 130px 22px minmax(0, 1fr); align-items: center; gap: var(--s-2); color: var(--ink-muted); }
+.flowBox { display: flex; flex-direction: column; gap: 8px; height: 210px; padding: var(--s-4); border-radius: var(--r-card); border: 1px solid var(--line); background: var(--key); box-shadow: var(--card-shadow); color: var(--ink); }
+.flowBox[data-sys] { align-items: center; text-align: center; }
+.sys { flex: 1; display: grid; place-items: center; width: 64px; border-radius: 50%; color: var(--accent-ink); }
+.flowCode { font-family: var(--font-mono); font-size: 12.5px; white-space: pre-wrap; word-break: break-word; }
+.toolDef { display: flex; flex-direction: column; gap: 6px; padding: var(--s-3) var(--s-4); border-radius: var(--r-card); border: 1px dashed var(--line); font-size: var(--fs-14); }
+
+/* Permissions */
+.permList { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: var(--r-card); background: var(--key); overflow: hidden; }
+.permRow { display: flex; align-items: center; justify-content: space-between; padding: 12px var(--s-4); border-bottom: 1px solid var(--line); font-size: 15px; }
+.permRow:last-child { border-bottom: 0; }
+
+/* Trust grid */
+.grid { position: relative; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 205px 205px; gap: var(--s-2); padding: 0 0 26px 26px; }
+.axisY { position: absolute; left: 0; top: 50%; transform: translate(-40%, -50%) rotate(-90deg); font-size: var(--fs-12); font-weight: 600; color: var(--ink-muted); white-space: nowrap; }
+.axisX { position: absolute; bottom: 0; left: 50%; transform: translateX(-40%); font-size: var(--fs-12); font-weight: 600; color: var(--ink-muted); }
+.quad { display: flex; flex-direction: column; gap: 4px; padding: var(--s-3) var(--s-4); border-radius: var(--r-card); border: 1px solid var(--line); background: var(--surface); transition: background 0.2s, border-color 0.2s; }
+.quad[data-on] { background: var(--accent-soft); border-color: var(--accent); }
+.quadTitle { font-family: var(--font-display); font-size: 19px; }
+.quadSub { font-size: var(--fs-12); color: var(--ink-muted); }
+.quadJobs { display: flex; flex-direction: column; gap: 6px; margin-top: auto; }
+.job { padding: 7px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--key); text-align: left; font-size: 13.5px; cursor: pointer; }
+.job:hover { border-color: var(--accent); }
+.job[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); font-weight: 600; }

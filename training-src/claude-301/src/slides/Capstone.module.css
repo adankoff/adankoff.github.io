@@ -1,0 +1,15 @@
+.brief { display: flex; flex-direction: column; gap: 6px; height: 460px; padding: var(--s-4) var(--s-6); border-radius: var(--r-card); border: 1px solid var(--line); background: var(--key); box-shadow: var(--card-shadow); overflow: hidden; }
+.briefHead { display: flex; align-items: center; gap: 8px; padding-bottom: var(--s-3); border-bottom: 1px solid var(--line); font-family: var(--font-display); font-size: 19px; }
+.briefHead svg { color: var(--accent-ink); }
+.briefRow { display: grid; grid-template-columns: 96px 1fr; gap: var(--s-3); padding: 9px 10px; border-radius: 10px; border: 1px solid transparent; font-size: 14.5px; }
+.briefRow[data-state="now"] { background: var(--accent-soft); border-color: var(--accent); }
+.briefRow[data-state="todo"] .briefVal { color: var(--ink-muted); }
+.briefField { font-size: var(--fs-12); font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--accent-ink); padding-top: 2px; }
+.caught { margin-left: auto; font-size: var(--fs-14); color: var(--ink-muted); }
+.caught b { font-family: var(--font-display); font-weight: 400; font-size: 26px; color: var(--ink); }
+.risk { display: flex; align-items: center; gap: var(--s-3); padding: 10px var(--s-4); border-radius: var(--r-card); border: 1px solid color-mix(in srgb, var(--bad) 50%, var(--line)); background: color-mix(in srgb, var(--bad) 7%, var(--key)); font-size: 14.5px; transition: all 0.2s; }
+.risk svg { flex: none; color: var(--bad); }
+.risk[data-ok] { border-color: color-mix(in srgb, var(--ok) 50%, var(--line)); background: color-mix(in srgb, var(--ok) 8%, var(--key)); }
+.risk[data-ok] svg { color: var(--ok); }
+.runs { padding: var(--s-3) var(--s-4); border-radius: var(--r-card); border: 1px solid var(--line); background: var(--key); box-shadow: var(--card-shadow); height: 420px; }
+.runs .table td { padding: 14px 8px; font-size: 14.5px; }

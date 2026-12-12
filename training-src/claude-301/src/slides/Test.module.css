@@ -1,0 +1,19 @@
+.goalBox { height: 128px; }
+.casesBox { display: flex; flex-direction: column; gap: 6px; padding: var(--s-3) var(--s-4); border-radius: var(--r-card); border: 1px solid var(--line); background: var(--key); }
+.score { margin-left: auto; font-size: var(--fs-14); color: var(--ink-muted); }
+.score b { display: inline-block; font-family: var(--font-display); font-size: 30px; font-weight: 400; color: var(--ink); }
+.evalBox { padding: var(--s-2) var(--s-3); border-radius: var(--r-card); border: 1px solid var(--line); background: var(--key); }
+.logLine { border-radius: 4px; padding: 1px 4px; margin: 0 -4px; transition: background 0.2s; }
+.logLine[data-hi] { background: rgba(217, 119, 87, 0.28); outline: 1px solid #d97757; }
+.fixBox { opacity: 0.35; transition: opacity 0.25s; }
+.fixBox[data-on] { opacity: 1; }
+.failCard { flex-direction: row; align-items: center; gap: var(--s-3); padding: var(--s-4) var(--s-4); height: 92px; }
+.mail { padding: 16px 22px; display: flex; flex-direction: column; gap: 10px; font-size: 14px; }
+.mail p { margin: 0; }
+.mailHead { font-size: 12.5px; color: var(--app-muted); padding-bottom: 8px; border-bottom: 1px solid var(--app-line); }
+.hidden { padding: 8px 10px; border: 1px dashed var(--bad); border-radius: 8px; color: var(--app-muted); font-size: 13px; }
+.outcome { display: flex; flex-direction: column; gap: var(--s-2); height: 232px; overflow: hidden; padding: var(--s-4); border-radius: var(--r-card); border: 1px solid var(--bad); background: color-mix(in srgb, var(--bad) 10%, var(--key)); font-size: 15px; }
+.outLine { display: flex; gap: var(--s-3); align-items: flex-start; font-size: 14px; }
+.outcome svg { flex: none; color: var(--bad); margin-top: 2px; }
+.outcome[data-safe] { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 10%, var(--key)); }
+.outcome[data-safe] svg { color: var(--ok); }
