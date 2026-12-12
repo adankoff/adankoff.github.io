@@ -1,0 +1,6 @@
+.promptBox { min-height: 0; }
+.week { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-3); margin-bottom: var(--s-4); }
+.slot { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: var(--s-4); border-radius: var(--r-card); border: 1px solid var(--line); border-top: 4px solid var(--line); background: var(--key); text-align: left; cursor: pointer; box-shadow: var(--card-shadow); }
+.slot:hover { border-color: var(--accent); }
+.slot[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.time { font-family: var(--font-mono); font-size: 13px; color: var(--accent-ink); }

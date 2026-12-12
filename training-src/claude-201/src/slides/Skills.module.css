@@ -1,0 +1,6 @@
+.skillRow { display: flex; align-items: center; gap: var(--s-2); padding: var(--s-3) var(--s-4); border-radius: var(--r-card); border: 1px solid var(--line); background: var(--bg); font-size: 14px; }
+.skillRow svg { color: var(--accent-ink); }
+.shareBox { display: flex; flex-direction: column; gap: var(--s-2); }
+.shareRow { display: flex; align-items: center; gap: var(--s-2); padding: var(--s-2) var(--s-3); border-radius: var(--r-key); border: 1px solid var(--line); background: var(--bg); font-size: 14px; }
+.shareRow svg { color: var(--accent-ink); }
+.shareWin { min-height: 420px; }
