@@ -1,0 +1,53 @@
+.muted { color: var(--ink-muted); font-size: var(--fs-14); }
+.adminSplit { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: var(--s-6); align-items: start; }
+
+/* 4.1 */
+.needs { display: flex; flex-direction: column; gap: 6px; }
+.need { display: flex; align-items: center; gap: var(--s-3); padding: 9px var(--s-4); border-radius: var(--r-key); border: 1px solid var(--line); background: var(--key); text-align: left; cursor: pointer; }
+.need[aria-pressed="true"] { border-color: var(--accent); }
+.needText { flex: 1; font-size: 15px; }
+.box { display: grid; place-items: center; flex: none; width: 20px; height: 20px; border-radius: 5px; border: 2px solid var(--line); }
+.need[aria-pressed="true"] .box { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+
+/* console content */
+.kv { display: flex; flex-direction: column; gap: var(--s-2); }
+.kvRow { display: grid; grid-template-columns: minmax(90px, auto) 1fr; justify-items: end; align-items: center; gap: var(--s-4); padding: var(--s-2) var(--s-3); border-radius: var(--r-key); background: var(--bg); border: 1px solid var(--line); font-size: 14px; }
+.kvRow > span:first-child { color: var(--ink-muted); justify-self: start; }
+.kvRow strong { font-weight: 600; text-align: right; }
+.consoleNote { display: flex; gap: var(--s-2); margin: var(--s-4) 0 0; padding: var(--s-3); border-radius: var(--r-key); background: var(--accent-soft); font-size: 14px; }
+.consoleNote svg { flex: none; margin-top: 2px; color: var(--accent-ink); }
+
+/* 4.3 */
+.members { width: 100%; border-collapse: collapse; font-size: 14px; }
+.members th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-muted); padding: 4px var(--s-2); }
+.members td { padding: 5px var(--s-2); border-top: 1px solid var(--line); }
+.members td span { display: block; font-size: 12px; color: var(--ink-muted); }
+.members tr[data-on] td { background: var(--accent-soft); }
+.roleBtn { padding: 4px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--key); font-size: 13px; cursor: pointer; }
+.roleBtn[aria-pressed="true"] { border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
+.canList { list-style: none; margin: 0 0 var(--s-4); padding: 0; display: flex; flex-direction: column; gap: var(--s-2); }
+.canList li { display: flex; gap: var(--s-2); }
+.canList svg { flex: none; margin-top: 4px; color: var(--ok); }
+
+/* 4.4 */
+.phaseRow { display: flex; align-items: center; gap: var(--s-4); margin-bottom: var(--s-4); }
+.toggles { display: flex; flex-direction: column; gap: 2px; }
+.toggleWrap { border-radius: var(--r-key); border: 1px solid transparent; }
+.toggleWrap[data-sel] { border-color: var(--accent); background: var(--accent-soft); }
+
+/* 4.5 */
+.connRow { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 0.9fr); gap: var(--s-4); align-items: start; }
+.connList { display: flex; flex-direction: column; gap: 6px; }
+.conn { display: flex; align-items: center; gap: var(--s-3); padding: var(--s-3); border-radius: var(--r-card); border: 1px solid var(--line); background: var(--key); text-align: left; cursor: pointer; }
+.conn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.connName { flex: 1; display: flex; flex-direction: column; font-weight: 600; font-size: 15px; }
+.connName span { font-weight: 400; font-size: 12px; color: var(--ink-muted); }
+.connCard { display: flex; flex-direction: column; gap: var(--s-2); height: 380px; padding: var(--s-4); border-radius: var(--r-card); border: 1px solid var(--line); background: var(--surface); }
+.questions { padding: var(--s-4); border-radius: var(--r-card); border: 1px solid var(--line); background: var(--key); }
+.questions ol { margin: var(--s-2) 0 var(--s-3); padding-left: 20px; display: flex; flex-direction: column; gap: var(--s-2); font-size: 14px; }
+
+/* 4.6 */
+.dataRows { display: flex; flex-direction: column; gap: 6px; }
+.dataRow { display: flex; justify-content: space-between; align-items: center; padding: 10px var(--s-3); border-radius: var(--r-key); border: 1px solid var(--line); background: var(--bg); font-size: 15px; text-align: left; cursor: pointer; }
+.dataRow[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.kvRow strong { min-width: 0; overflow-wrap: anywhere; }

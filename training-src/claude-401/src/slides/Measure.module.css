@@ -1,0 +1,49 @@
+/* 6.1 */
+.baseCard { display: flex; flex-direction: column; gap: var(--s-4); height: 420px; padding: var(--s-6); border-radius: var(--r-card); border: 1px solid var(--line); background: var(--key); box-shadow: var(--card-shadow); }
+.baseSwitch { max-width: 360px; }
+.chart { flex: 1; min-height: 0; display: flex; align-items: flex-end; justify-content: center; gap: var(--s-12); padding-bottom: 44px; }
+.col { position: relative; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; width: 110px; height: 100%; }
+.colBar { width: 100%; border-radius: 8px 8px 0 0; background: var(--ink-muted); }
+.colBar[data-after] { background: var(--accent); }
+.colVal { margin-bottom: var(--s-2); font-family: var(--font-display); font-size: 22px; }
+.colBar { flex: none; }
+.colLabel { position: absolute; bottom: -30px; font-size: 13px; color: var(--ink-muted); }
+.verdict { display: flex; align-items: center; gap: var(--s-3); margin: 0; min-height: 28px; }
+.way { display: flex; flex-direction: column; padding: var(--s-3) var(--s-4); border-radius: var(--r-card); border: 1px solid var(--line); background: var(--key); }
+.way span { font-size: var(--fs-14); color: var(--ink-muted); }
+
+/* 6.2 */
+.ladderRow { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--s-8); }
+.ladder { display: flex; flex-direction: column; align-items: center; gap: var(--s-2); }
+.rung { display: flex; align-items: center; gap: var(--s-4); height: 86px; padding: 0 var(--s-6); border-radius: var(--r-card); border: 1px solid var(--line); background: var(--key); text-align: left; cursor: pointer; }
+.rung:hover { border-color: var(--accent); }
+.rung[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); box-shadow: var(--card-shadow); }
+.rungNum { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-family: var(--font-mono); }
+.rungTitle { display: block; font-family: var(--font-display); font-size: 22px; }
+.rungQ { display: block; font-size: 13px; color: var(--ink-muted); }
+.dl { margin: 0; display: grid; grid-template-columns: 150px 1fr; gap: var(--s-2) var(--s-4); }
+.dl dt { font-weight: 600; font-size: var(--fs-14); }
+.dl dd { margin: 0; }
+
+/* 6.3 */
+.dash { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 0.9fr); gap: var(--s-4); align-items: start; }
+.panel { display: flex; flex-direction: column; gap: 6px; height: 300px; padding: var(--s-4); border-radius: var(--r-card); border: 1px solid var(--line); background: var(--key); box-shadow: var(--card-shadow); }
+.panelTitle { font-size: 12px; font-weight: 600; color: var(--ink-muted); margin-bottom: var(--s-2); }
+.spark { flex: 1; display: flex; align-items: flex-end; gap: 5px; border-bottom: 1px solid var(--line); }
+.spark span { position: relative; flex: 1; border-radius: 3px 3px 0 0; background: color-mix(in srgb, var(--accent) 45%, var(--surface)); }
+.spark span[data-last] { background: var(--accent); }
+.spark em { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); font-style: normal; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.axis { display: flex; justify-content: space-between; font-size: 11px; color: var(--ink-muted); }
+.dept { display: grid; grid-template-columns: 130px 1fr 40px; align-items: center; gap: var(--s-3); padding: 8px var(--s-2); border: 1px solid transparent; border-radius: var(--r-key); background: none; font-size: 13px; text-align: left; cursor: pointer; }
+.dept:hover { background: var(--surface); }
+.dept[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.deptPct { font-family: var(--font-mono); font-size: 12px; text-align: right; }
+
+/* 6.4 */
+.calc { display: flex; flex-direction: column; gap: var(--s-2); padding: var(--s-4); border-radius: var(--r-card); border: 1px solid var(--line); background: var(--key); }
+.calcRow { display: grid; grid-template-columns: 220px 1fr 70px; align-items: center; gap: var(--s-4); padding: var(--s-2) var(--s-3); font-size: 15px; }
+.calcRow input { accent-color: var(--accent); }
+.calcRow strong { font-family: var(--font-mono); font-weight: 500; text-align: right; }
+.result { display: flex; flex-direction: column; gap: var(--s-2); height: 360px; padding: var(--s-6); border-radius: var(--r-card); background: var(--surface); border: 1px solid var(--line); }
+.big { font-family: var(--font-display); font-size: 84px; line-height: 1; }
+.compare { margin: 0; color: var(--ink-muted); min-height: 48px; }

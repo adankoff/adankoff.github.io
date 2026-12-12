@@ -1,0 +1,44 @@
+.answer { font-size: 18px; }
+
+/* 7.1 */
+.champTop { display: flex; align-items: center; gap: var(--s-4); margin-bottom: var(--s-4); }
+.org { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-2) var(--s-6); padding: var(--s-4); border-radius: var(--r-card); border: 1px solid var(--line); background: var(--key); }
+.dept { display: grid; grid-template-columns: 140px 1fr 30px; align-items: center; gap: var(--s-3); height: 44px; }
+.deptName { font-size: 14px; font-weight: 600; }
+.deptN { font-family: var(--font-mono); font-size: 12px; color: var(--ink-muted); text-align: right; }
+.dots { display: flex; flex-wrap: wrap; gap: 3px; }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
+.dot[data-champ] { background: var(--accent); }
+.champMsg { height: 90px; margin-top: var(--s-4); padding: var(--s-4) var(--s-6); border-radius: var(--r-card); background: var(--surface); border: 1px solid var(--line); }
+.champMsg p { margin: 0; font-size: 18px; }
+
+/* 7.2 */
+.road { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin-bottom: var(--s-4); }
+.stage { position: relative; display: flex; flex-direction: column; gap: 2px; padding: var(--s-4) var(--s-6) var(--s-4) var(--s-8); background: var(--surface); border: 0; text-align: left; cursor: pointer; clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 50%, calc(100% - 18px) 100%, 0 100%, 18px 50%); }
+.stage:first-child { clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 50%, calc(100% - 18px) 100%, 0 100%); padding-left: var(--s-6); border-radius: var(--r-card) 0 0 var(--r-card); }
+.stage[data-past] { background: color-mix(in srgb, var(--accent) 22%, var(--surface)); }
+.stage[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+.stageT { font-family: var(--font-display); font-size: 21px; }
+.stageG { font-size: 13px; opacity: .8; }
+.checklist { list-style: none; margin: 0; padding: var(--s-4) var(--s-6); display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3) var(--s-6); height: 230px; align-content: start; border-radius: var(--r-card); border: 1px solid var(--line); background: var(--key); }
+.checklist li { display: flex; gap: var(--s-2); font-size: 16px; }
+.checklist svg { flex: none; margin-top: 4px; color: var(--ok); }
+
+/* 7.3 */
+.courses { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-3); margin-top: var(--s-4); }
+.course { position: relative; display: flex; flex-direction: column; gap: 4px; height: 130px; padding: var(--s-4); border-radius: var(--r-card); border: 1px solid var(--line); background: var(--surface); color: var(--ink-muted); transition: all var(--dur-press) var(--ease); }
+.course[data-on] { background: var(--key); color: var(--ink); border-color: var(--accent); box-shadow: var(--card-shadow); }
+.courseStep { position: absolute; top: var(--s-3); right: var(--s-3); display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; font-family: var(--font-mono); font-size: 12px; }
+.course[data-on] .courseStep { background: var(--accent); color: var(--on-accent); }
+.courseName { font-family: var(--font-display); font-size: 20px; line-height: 1.15; padding-right: 30px; }
+.courseWhat { font-size: 13px; }
+.pathNote { height: 70px; margin-top: var(--s-4); padding: var(--s-4) var(--s-6); border-radius: var(--r-card); background: var(--accent-soft); }
+.pathNote p { margin: 0; font-size: 17px; }
+
+/* 7.5 */
+.cal { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-3); margin-bottom: var(--s-4); }
+.calCol { display: flex; flex-direction: column; gap: var(--s-2); height: 250px; padding: var(--s-3); border-radius: var(--r-card); border: 1px solid var(--line); background: var(--surface); }
+.calHead { font-family: var(--font-display); font-size: 20px; padding-bottom: var(--s-2); border-bottom: 1px solid var(--line); }
+.event { display: flex; align-items: center; gap: var(--s-2); padding: var(--s-3); border-radius: var(--r-key); border: 1px solid var(--line); background: var(--key); font-size: 15px; font-weight: 600; text-align: left; cursor: pointer; }
+.event svg { color: var(--accent-ink); }
+.event[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
